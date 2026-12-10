@@ -1,6 +1,6 @@
 # Protocol (pre-registration)
 
-Status: DRAFT until the pilot freeze (`protocol-v1` tag, plan task 7). After the freeze, changes follow section 14.
+Status: FROZEN at tag `protocol-v1` (2026-12-10, after the pilot in `docs/pilot.md`). Changes follow section 14.
 Date: 2026-12-10. Binding inputs: `docs/charter.md`, `docs/novelty-decision.md`, `docs/related-work.md`, `docs/adversarial-review.md` (cited as AR-nn), `docs/threat-model.md`, plan `~/.claude/plans/research-24/2026-12-10-study.md` (Revision 1 cited as RVn, Revision 2 as R2-n; Revision 2 wins where they differ). Source facts carry file:line at agentgateway v1.8.1 (b22a72a0), Docker MCP Gateway v0.44.3 (7e0f3427) and ContextForge v1.1.2 (ddc60dad), as read in the lead's `prior-art.md` (cited as lead-pa) and `prior-art-cycle4.md` (lead-pa4) and in R1. Harness references are to branch `r4-harness` at d485774 (`analysis/score.py`, `analysis/parsers.py`), which is still being built; section 13 lists what the harness must match before the pilot.
 
 Labelling (RV11): the confirmatory work is a pre-registered replication and extension of the exploratory probe in `exploration/probe-2026-12-10/`, not a discovery. Probe runs are never pilot or confirmatory data.
@@ -104,7 +104,7 @@ A gateway that cannot run offline after the bounded bring-up (D5, RV9) has its c
 
 ## 7. Sample size
 
-Placeholders, fixed at the pilot freeze and not changed after: 30 draws per primary cell, 10 per secondary cell. That is 4 primary and 14 secondary cells (section 6), 260 draws if all three gateways run. Reason for 30: with 30 of 30 concordant draws the Wilson 95% upper bound on the mismatch rate is 11.4% (3.8416 / 30 / (1 + 3.8416 / 30)); a smaller n would leave a bound too wide to say anything. If pilot runtime projects confirmatory wall time above 4 hours (plan target), secondary cells are cut to 5 draws first, primary cells keep 30, and the change is written here before the freeze.
+Fixed at the pilot freeze: **30 draws per primary cell, 5 per secondary cell**, 4 primary and 14 secondary cells (section 6), **190 draws**; all three gateways run (`harness/cells.json` `n`). The R3 placeholder was 10 per secondary cell (260 draws). Pilot projection (`docs/pilot.md`): mean wall time per draw including load-gate waits, times n, gives 7.13 h at 30/10 and 4.86 h at 30/5; runtime without waits gives 3.08 h at 30/10. Applying the rule below to wall time (load waits are part of the wall time a batch takes), secondary cells were cut to 5. Primary cells keep 30; no further cut is written, so the 4.86 h projection stands above the 4 h target. Reason for 30: with 30 of 30 concordant draws the Wilson 95% upper bound on the mismatch rate is 11.4% (3.8416 / 30 / (1 + 3.8416 / 30)); a smaller n would leave a bound too wide to say anything. If pilot runtime projects confirmatory wall time above 4 hours (plan target), secondary cells are cut to 5 draws first, primary cells keep 30, and the change is written here before the freeze.
 
 ## 8. Endpoints
 
@@ -163,8 +163,9 @@ Pilot: 3 draws per runnable cell with `pilot` seeds, never reused. Go for a cell
 2. Oracle and log captured: `stub.jsonl` executed count equals the expected count for the arm; `gw-pre.log` and `gw-all.log` present; restart line count matches the arm (2 for K, T, G; 1 for C); the file sink exists where the cell has one.
 3. Load gate held: 1-minute load average at or below 10 at run start, logged with any wait (charter, RV10).
 4. Runtime per draw recorded; the projection of total confirmatory wall time is written into section 7.
-5. Positive control: removing one known pre per-call line raises the scored loss by exactly 1 (score.py `positive_control_ok`).
+5. Positive control: removing one known pre per-call line raises the scored loss by exactly 1 (score.py `positive_control_ok`). Not applicable where the config writes no per-call line (ContextForge default, P2).
 6. For agentgateway cells: the M + 2 check holds.
+7. Criterion 2's restart line count is not applicable to ContextForge default `LOG_LEVEL`, which writes no start line at ERROR (P2); decided at the pilot, before the freeze.
 
 Egress or isolation test failure blocks the whole batch. A harness bug found in the pilot is fixed with a test and the cell's pilot is rerun on new pilot seeds. A cell that fails is excluded before the freeze, listed here with the failing criterion, and gets no confirmatory run.
 
@@ -208,6 +209,8 @@ Stated now so that a null reads as a result, not a failure:
 
 | Date | Change |
 |---|---|
+| 2026-12-10 | R5 pre-pilot: P1 to P4 (section 10a). |
+| 2026-12-10 | R5 pilot: stub readiness wait added after a pilot draw failed with the gateway starting before the stub listened (docs/pilot.md); a draw the load gate never starts is retried with the same index and is not a failed draw; failed draws are not scored (no capture to score) and stay in the failure ledger; n fixed at 30 primary, 5 secondary (section 7); go/no-go criterion 7 added for ContextForge default. Status FROZEN. |
 | 2026-12-10 | DRAFT written at R3 from plan Revision 1 and Revision 2. Decisions: τ = 1 s for J4b and D2 (fixed before any run; a change at the pilot is allowed only for harness timing reasons and is logged here); agentgateway default `info` and ContextForge default `LOG_LEVEL` added as secondary K cells so the loss result names its configuration; duplicate draws rejected at generation. |
 
 antislop: PASS | docs/protocol.md, docs/charter.md (load gate and J2 lines) | fixed: protocol.md "The words silent and no duplicate are not used" -> "Earlier wording that called the binding unwarned is dropped"; charter.md "the rule for silent" -> "the J2 definition" | kept: "No silent binding" in section 16: the brief requires that not-claimed item by name | unsourced numbers 0 (counts are design choices, or cite probe files, source file:line, plan or AR rows)

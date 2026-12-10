@@ -43,8 +43,8 @@ class TestValidity(unittest.TestCase):
 class TestPlan(unittest.TestCase):
     def test_frozen_targets(self):
         t = batch.targets(run.load_cells(), "confirm")
-        self.assertEqual((t["agw.debug.kill"], t["cf.info.term"], len(t)), (30, 10, 18))
-        self.assertEqual(sum(t.values()), 260)  # protocol section 7
+        self.assertEqual((t["agw.debug.kill"], t["cf.info.term"], len(t)), (30, 5, 18))
+        self.assertEqual(sum(t.values()), 190)  # protocol section 7, frozen at the pilot
 
     def test_stop_after_three_consecutive_failures_and_replacement_cap(self):
         st = {"a": {"next": 4, "valid": 1, "consec_fail": 3}, "b": {"next": 2, "valid": 1, "consec_fail": 1},
