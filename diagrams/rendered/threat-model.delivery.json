@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d6e01fb9-bad8-41fd-9ace-741cbd14f9bd",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/src/threat-model.json",
+  "output": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/threat-model.html",
+  "specification": {
+    "sha256": "49feddacb5fcb7d85cce58486b882048216b81dd87087da48d414af9099529ab",
+    "bytes": 2892
+  },
+  "artifact": {
+    "sha256": "6f549ea47e94d580fbf962b16d2fc02dc8007fa7efe1a0e50d80bb4ad8fe21c6",
+    "bytes": 935248
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f740219c-4867-4ab1-9bb8-8297e12b5002",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/src/aliasing-sequence.json",
+  "output": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/aliasing-sequence.html",
+  "specification": {
+    "sha256": "2fc7ec4325e53a462edee6785e03f09a8a7386e6e63264a4ef50f5a0613cca51",
+    "bytes": 4599
+  },
+  "artifact": {
+    "sha256": "78b6da2cddf5ae27c88826f5358715f508e599c90811d2a60d6360cf0adb88b1",
+    "bytes": 930409
+  }
+}

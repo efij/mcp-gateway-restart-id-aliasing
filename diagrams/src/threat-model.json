@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "MCP gateway restart threat model",
+    "output": "diagrams/rendered/threat-model.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "driver", "type": "external", "label": "MCP client (driver)", "sublabel": "session A, then session B" },
+    { "id": "fault", "type": "security", "label": "Process fault", "sublabel": "SIGKILL, SIGTERM, restart", "tag": "a crash, not an attacker" },
+    { "id": "gateway", "type": "backend", "label": "MCP gateway process", "sublabel": "agentgateway, Docker MCP GW, ContextForge", "tag": "per-process id counter" },
+    { "id": "stub", "type": "backend", "label": "Stub MCP server", "sublabel": "one inert tool, record_note" },
+    { "id": "oracle", "type": "database", "label": "Upstream effect record", "sublabel": "stub.jsonl, fsync per call", "tag": "asset A2" },
+    { "id": "gwlog", "type": "database", "label": "Gateway log sinks", "sublabel": "docker logs, bind-mounted file", "tag": "asset A1: evidence" },
+    { "id": "side", "type": "messagebus", "label": "Other id sinks", "sublabel": "headers, /metrics, traces", "tag": "H-leak" },
+    { "id": "investigator", "type": "external", "label": "Investigator", "sublabel": "joins log lines to effects" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "r24 internal Docker network, no egress", "wraps": ["driver", "gateway", "stub", "oracle", "gwlog", "side"] }
+  ],
+  "connections": [
+    { "id": "calls", "from": "driver", "to": "gateway", "label": "tools/call", "variant": "emphasis" },
+    { "id": "forward", "from": "gateway", "to": "stub", "label": "forward" },
+    { "id": "record", "from": "stub", "to": "oracle", "label": "fsync" },
+    { "id": "write-log", "from": "gateway", "to": "gwlog", "label": "per-call line" },
+    { "id": "leak", "from": "gateway", "to": "side", "label": "ids?", "variant": "dashed" },
+    { "id": "kill", "from": "fault", "to": "gateway", "label": "kill", "variant": "security" },
+    { "id": "join", "from": "investigator", "to": "gwlog", "label": "join by id", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Trust boundaries", "items": ["T1 gateway process: counter state lives in memory only", "T2 gateway to log sink: written at call start or completion", "T3 gateway to upstream: executed effects, outside the log", "T4 log to investigator: lines read after the fact"] },
+    { "dot": "rose", "title": "Actors", "items": ["A crash or restart, not an attacker", "An attacker who can kill the gateway gains no new capability", "Investigator who joins on request.id at debug level"] },
+    { "dot": "slate", "title": "Out of scope", "items": ["Attacker-forced crash techniques", "Hosted gateways, third-party servers", "Host or VM power loss (no fsync test)"] }
+  ]
+}

@@ -34,7 +34,7 @@ In scope:
 
 Out of scope: hosted gateways, third-party MCP servers, any attacker-forced crash technique, any payload beyond benign canary strings and integers, performance claims.
 
-R3 pre-registers kill points, concurrency levels, log configs, run counts, join rules (id-only, session plus id, incarnation-aware) and the rule for "silent" (exactly one matching line, no duplicate visible).
+R3 pre-registers kill points, concurrency levels, log configs, run counts, join rules (id-only, session plus id, incarnation-aware) and the J2 definition (protocol section 3, which replaces the earlier wording per plan Revision 2 item 1).
 
 ## Targets and authorization
 
@@ -64,7 +64,7 @@ Docker MCP Gateway v0.44.3 and ContextForge v1.1.2 images are not pulled yet; R4
 ## Safety and isolation
 
 - Containers, networks and volumes are named `r24-*` only. Networks are `--internal`. Each container runs with `--cpus 1 --memory 256m --pids-limit 256 --cap-drop ALL`; memory goes up to at most 1g only for a gateway that provably needs it, and the raise is logged.
-- Host-load gate: before each run, wait while the 1-minute load average is above 16; log every wait.
+- Host-load gate: before each run, wait while the 1-minute load average is above 10; log the load of every run and every wait (R3, AR-17: changed from 16 to match plan RV10).
 - Nothing outside `r24-*` is stopped, removed or pruned.
 - No exploit code, no weaponized steps, no attacker-forced crash technique in any deliverable.
 
@@ -122,3 +122,4 @@ Gates that need a human (the owner), never done by an agent:
 | 2026-12-10 | Engine investigate job | leased | `job-fc25b5fa3906cd86` by `human:efij`; lead state `investigating` |
 | 2026-12-10 | G01 number | BLOCKED (owner) | research-24 used internally |
 | 2026-12-10 | G02 part 2 human challenge | BLOCKED (owner) | not started |
+| 2026-12-10 | R3 protocol and threat model | draft | `docs/protocol.md` (DRAFT until pilot freeze), `docs/threat-model.md`, diagrams in `diagrams/`; load gate set to 10 (AR-17) |

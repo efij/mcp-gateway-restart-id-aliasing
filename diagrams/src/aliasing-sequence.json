@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Post-restart id aliasing in agentgateway v1.8.1 (global debug)",
+    "output": "diagrams/rendered/aliasing-sequence.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "dashed": {
+          "label": "log write"
+        },
+        "security": {
+          "label": "investigator lookup"
+        },
+        "emphasis": {
+          "label": "tools/call"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "sa",
+      "type": "external",
+      "label": "Client session A",
+      "sublabel": "pre-crash"
+    },
+    {
+      "id": "sb",
+      "type": "external",
+      "label": "Client session B",
+      "sublabel": "post-restart"
+    },
+    {
+      "id": "gw",
+      "type": "backend",
+      "label": "agentgateway",
+      "sublabel": "v1.8.1, global debug"
+    },
+    {
+      "id": "stub",
+      "type": "backend",
+      "label": "Stub MCP server",
+      "sublabel": "fsyncs each call"
+    },
+    {
+      "id": "log",
+      "type": "database",
+      "label": "Gateway log",
+      "sublabel": "docker logs"
+    },
+    {
+      "id": "inv",
+      "type": "external",
+      "label": "Investigator",
+      "sublabel": "after the fact"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 360,
+      "label": "Incarnation 1"
+    },
+    {
+      "from": 370,
+      "to": 430,
+      "label": "Kill and restart"
+    },
+    {
+      "from": 440,
+      "to": 580,
+      "label": "Incarnation 2"
+    },
+    {
+      "from": 590,
+      "to": 710,
+      "label": "Lookup"
+    }
+  ],
+  "messages": [
+    {
+      "id": "a-early",
+      "from": "sa",
+      "to": "gw",
+      "y": 165,
+      "label": "requests 1 to 10",
+      "note": "initialize, initialized, N=8 calls"
+    },
+    {
+      "id": "a-lines",
+      "from": "gw",
+      "to": "log",
+      "y": 215,
+      "label": "access lines, request.id 1 to 10",
+      "variant": "dashed"
+    },
+    {
+      "id": "a-inflight",
+      "from": "sa",
+      "to": "gw",
+      "y": 245,
+      "label": "tools/call, request.id 11",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a-forward",
+      "from": "gw",
+      "to": "stub",
+      "y": 275,
+      "label": "forward call 11",
+      "note": "stub records it and holds it 8 s"
+    },
+    {
+      "id": "a-events",
+      "from": "gw",
+      "to": "log",
+      "y": 345,
+      "label": "debug events tagged request.id 11",
+      "variant": "dashed"
+    },
+    {
+      "id": "kill",
+      "from": "gw",
+      "to": "sa",
+      "y": 385,
+      "label": "SIGKILL: connection drops",
+      "variant": "return",
+      "note": "no access line for id 11"
+    },
+    {
+      "id": "restart",
+      "from": "gw",
+      "to": "log",
+      "y": 420,
+      "label": "version: 1.8.1 (restart line)",
+      "variant": "dashed"
+    },
+    {
+      "id": "b-early",
+      "from": "sb",
+      "to": "gw",
+      "y": 455,
+      "label": "new session, requests 1 to 10",
+      "note": "counter restarts at 1"
+    },
+    {
+      "id": "b-call",
+      "from": "sb",
+      "to": "gw",
+      "y": 510,
+      "label": "tools/call, request.id 11",
+      "variant": "emphasis"
+    },
+    {
+      "id": "b-line",
+      "from": "gw",
+      "to": "log",
+      "y": 545,
+      "label": "access line request.id 11, 200, session B",
+      "variant": "dashed"
+    },
+    {
+      "id": "lookup",
+      "from": "inv",
+      "to": "log",
+      "y": 610,
+      "label": "access lines where request.id = 11",
+      "variant": "security"
+    },
+    {
+      "id": "answer",
+      "from": "log",
+      "to": "inv",
+      "y": 640,
+      "label": "one line: session B, 200, 49ms",
+      "variant": "return",
+      "note": "D1 session, D2 duration, D3 restart line each expose it"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Probe evidence",
+      "items": [
+        "exploration/probe-2026-12-10, runs debug-rep1 to rep5",
+        "gw-all.log:172 killed call event, :178 restart line, :357 bound access line",
+        "5 of 5 debug crash runs, 0 of 5 at info,request=debug, 0 of 2 controls"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Mechanism",
+      "items": [
+        "telemetry.rs:45-46, :73-77: static counter starts at 1 per process",
+        "log.rs:1945-1956: ids appear only when target request is at DEBUG"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Scope",
+      "items": [
+        "Extends CWE-694 and identifier reuse in arXiv 2610.35151",
+        "A whole-stream id search also returns 7 pre-crash events with id 11"
+      ]
+    }
+  ]
+}
