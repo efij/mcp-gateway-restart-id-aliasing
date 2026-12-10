@@ -1,0 +1,18 @@
+# agentgateway v1.8.1 probe config. request=debug makes the access log emit request.id
+# (crates/agentgateway/src/telemetry/log.rs:1945-1956 at b22a72a0).
+config:
+  adminAddr: "off"
+  statsAddr: "off"
+  logging:
+    level: "info,request=debug"
+    format: json
+binds:
+- port: 3000
+  listeners:
+  - routes:
+    - backends:
+      - mcp:
+          targets:
+          - name: stub
+            mcp:
+              host: http://r24probe-stub:8000/mcp
