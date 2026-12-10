@@ -135,7 +135,7 @@ def main_run(cell, index, phase, spec):
     gname, lname = cell.split(".")[:2]
     cd = cell_draw(cell, phase, index)
     seed, d = cd["seed"], cd["draw"]
-    d["k_applied"] = d["k"] if arm in ("kill", "term", "none") else 0  # planned restart: nothing in flight
+    d["k_applied"] = d["k"] if arm in ("kill", "term") else 0  # planned and no restart: nothing in flight (protocol 5)
     run_id = f"{cell}-{phase}{index}-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}"
     R = os.path.abspath(os.path.join(os.environ.get("R24_RAW", os.path.join(ROOT, "runs", "raw")), run_id))
     for sub in ("", "gwlog", "data"):
