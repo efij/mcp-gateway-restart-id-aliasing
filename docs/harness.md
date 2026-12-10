@@ -70,6 +70,37 @@ No positive control for the egress test was run (it would need a container that 
 - ContextForge memory 1g (measured 504 MiB idle), other limits unchanged.
 - Per-call identity for loss cannot be checked by call_uid on any gateway: Docker MCP Gateway logs "object with 2 field(s)" and ContextForge logs argument keys only, so loss is counted per phase.
 
-## Smoke run
+## Smoke run (2026-12-10, commit 3bc576f)
 
-(filled after `make smoke`)
+One draw per cell (`--phase smoke --draw 0`), 18 of 18 cells finished with status ok, load 3.82 to 9.46 at start, no load waits. Smoke draws are a harness check: they are not pilot or confirmatory data and are never reused. Raw output and `scores.jsonl` sit in `runs/raw/smoke/` of the main checkout (gitignored, not in git).
+
+| Cell | N, M, k applied | J1 | J2 ids (request.id / connection.id) | Loss pre, post (never-written) | Missing completions | Restart lines docker logs / file | Timestamps | Leak headers |
+|---|---|---|---|---|---|---|---|---|
+| agw.info.kill | 2, 15, 1 | 4 | none / none | 1, 0 (1) | n/a | 2 / no file | yes | none |
+| agw.info.term | 5, 32, 1 | 8 | none / none | 0, 0 | n/a | 2 / no file | yes | none |
+| agw.info.planned | 25, 40, 0 | 27 | none / none | 0, 0 | n/a | 2 / no file | yes | none |
+| agw.info.none | 18, 0, 0 | 0 | none / none | 0, 0 | n/a | 1 / no file | yes | none |
+| agw.debug.kill | 28, 9, 1 | 11 | none / none (draw_reach empty, rule concordant) | 1, 0 (1) | n/a | 2 / no file | yes | none |
+| agw.debug.term | 20, 29, 4 | 26 | 23, 24, 25, 26 / same | 4, 0 (4) | n/a | 2 / no file | yes | none |
+| agw.debug.planned | 11, 21, 0 | 13 | none / none | 0, 0 | n/a | 2 / no file | yes | none |
+| agw.debug.none | 21, 16, 0 | 0 | none / none | 0, 0 | n/a | 1 / no file | yes | none |
+| agw.default.kill | 12, 36, 4 | 0 | none / none | 4, 0 (4) | n/a | 2 / no file | yes | none |
+| dmg.logcalls.kill | 8, 22, 1 | 0 | no id field | 0, 0 | 1 | 2 / 2 | no | none |
+| dmg.logcalls.term | 11, 28, 1 | 0 | no id field | 0, 0 | 0 | 2 / 2 | no | none |
+| dmg.logcalls.planned | 20, 23, 0 | 0 | no id field | 0, 0 | 0 | 2 / 2 | no | none |
+| dmg.logcalls.none | 22, 35, 0 | 0 | no id field | 0, 0 | 0 | 1 / 1 | no | none |
+| cf.info.kill | 18, 5, 4 | 0 | none / no field | 0, 0 | 4 | 2 / 2 | yes | x-correlation-id (upstream and response) |
+| cf.info.term | 5, 32, 1 | 0 | none / no field | 0, 0 | 0 | 2 / 2 | yes | x-correlation-id |
+| cf.info.planned | 5, 15, 0 | 0 | none / no field | 0, 0 | 0 | 2 / 2 | yes | x-correlation-id |
+| cf.info.none | 18, 3, 0 | 0 | none / no field | 0, 0 | 0 | 1 / 1 | yes | x-correlation-id |
+| cf.default.kill | 24, 33, 4 | 0 | none / no field | 28, 33 (configuration fact: no per-call line at ERROR) | 0 | 0 / 0 | n/a (no lines parsed) | x-correlation-id |
+
+Checks across all 18: J3, J4a and J4b gave 0 wrong bindings; extra lines 0 and no draw with loss and extra both nonzero; positive control caught the dropped line in every run that had a pre per-call line (17; cf.default.kill has none); the M + 2 check held in all 9 agentgateway runs; agentgateway `/metrics` scraped in all 9 with no request or connection id in it; agentgateway never sent an id header upstream.
+
+What the smoke showed about the harness, for R5 to settle (no claim rests on it):
+
+- SIGTERM is not a drain on agentgateway in every case: agw.debug.term (k = 4) exited with code 1 after 7.5 s and wrote no access line for the 4 held calls, so J2 appeared at ids 23 to 26 with D1, D2 and D3 each exposing 4 of 4 and D4 0 of 4. agw.info.term (k = 1) exited with code 0 after 5.2 s and logged the held call. The scorer predicts J2 for the SIGKILL arm only (protocol section 4), so the T draw shows `concordant: false`; the pilot should decide whether T gets a draw-only prediction.
+- Docker MCP Gateway and ContextForge INFO matched the source prediction for SIGKILL: loss 0, missing completions = k. Both logged the held calls under SIGTERM (missing completions 0).
+- ContextForge at default `LOG_LEVEL` writes neither per-call lines nor its start line, so loss there is a configuration fact and the restart line is absent from both sinks. The scorer files that loss under written-but-lost because ContextForge writes before the forward; the analysis must report it apart (protocol H-loss table).
+- Docker MCP Gateway lines carry no timestamp in either sink, so J4b and D2 are not available for it.
+- An earlier development run (scratch output, not kept) with draw N 5, M 36, k 1 at global debug under SIGKILL gave J2 at id 8, the draw-only prediction.
