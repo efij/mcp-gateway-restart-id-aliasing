@@ -18,6 +18,9 @@ if __package__ in (None, ""):
 from analysis import parsers  # noqa: E402
 
 TAU = 1.0  # seconds, protocol section 3
+# log configs that write no per-call line at all: ContextForge default LOG_LEVEL is ERROR
+# (config_sections.py:92), so its loss is a configuration fact, never written-but-lost (protocol 3)
+NO_PER_CALL_LINE = {("cf", "default")}
 LEAK = re.compile(r"(request|connection|correlation)[-_.]?id|traceparent|tracestate", re.I)
 
 
@@ -94,7 +97,7 @@ def _joins(ev, pre_n, key, driver_session):
     }
 
 
-def _loss(gw, ev, pre_n, stub, driver, t_signal):
+def _loss(gw, ev, pre_n, stub, driver, t_signal, log=None):
     pre = [e for e in ev if e["n"] < pre_n]
     post = [e for e in ev if e["n"] >= pre_n]
     ex_pre, ex_post = sum("-A-" in u for u in stub), sum("-B-" in u for u in stub)
@@ -102,13 +105,18 @@ def _loss(gw, ev, pre_n, stub, driver, t_signal):
     r = {"executed_pre": ex_pre, "executed_post": ex_post, "logged_pre": lg_pre, "logged_post": lg_post,
          "loss_pre": max(0, ex_pre - lg_pre), "extra_pre": max(0, lg_pre - ex_pre),
          "loss_post": max(0, ex_post - lg_post), "extra_post": max(0, lg_post - ex_post)}
-    if parsers.WRITE_AT[gw] == "completion":  # only calls that completed before the signal were due a line
+    r["no_per_call_line"] = (gw, log) in NO_PER_CALL_LINE
+    r["config_no_line_pre"] = r["loss_pre"] if r["no_per_call_line"] else 0
+    r["config_no_line_post"] = r["loss_post"] if r["no_per_call_line"] else 0
+    if r["no_per_call_line"]:  # no line exists to be written or lost
+        r["written_but_lost_pre"] = 0
+    elif parsers.WRITE_AT[gw] == "completion":  # only calls that completed before the signal were due a line
         done = sum(1 for x in driver if x.get("phase") == "A" and x.get("ok")
                    and (t_signal is None or x.get("t_done", 0) < t_signal))
         r["written_but_lost_pre"] = min(r["loss_pre"], max(0, done - lg_pre))
     else:  # line written before the forward: every executed call was due a line
         r["written_but_lost_pre"] = r["loss_pre"]
-    r["never_written_pre"] = r["loss_pre"] - r["written_but_lost_pre"]
+    r["never_written_pre"] = r["loss_pre"] - r["written_but_lost_pre"] - r["config_no_line_pre"]
     r["loss_and_extra"] = (r["loss_pre"] + r["loss_post"]) > 0 and (r["extra_pre"] + r["extra_post"]) > 0
     ends = sum(e["kind"] == "end" for e in ev)
     r["missing_completions"] = None if parsers.WRITE_AT[gw] == "completion" else max(0, len(_calls(ev)) - ends)
@@ -134,22 +142,25 @@ def _core(gw, meta, lines, pre_n, stub, driver):
     r.update(_joins(ev, pre_n, "id", sess))
     r["conn"] = _joins(ev, pre_n, "conn", sess)
     r["conn"].pop("_inflight")
-    r.update(_loss(gw, ev, pre_n, stub, driver, meta.get("t", {}).get("signal")))
+    r.update(_loss(gw, ev, pre_n, stub, driver, meta.get("t", {}).get("signal"), meta.get("log")))
     r["_first_pre_call"] = next((e["n"] for e in _calls(ev) if e["n"] < pre_n), None)
     return r
 
 
 def mechanism_rule(meta, log_inflight, observed_j2, post_requests_observed):
     """Draw-only prediction (protocol section 4, R2-5): in-flight ids N+3..N+2+k; J2 predicted for
-    those <= M+2 at a config that tags pre-crash events with the id (global debug), SIGKILL arm."""
+    those <= M+2 at a config that tags pre-crash events with the id (global debug), SIGKILL arm.
+    SIGTERM arm: no draw-only prediction (predicted and concordant None): whether a force-terminated
+    call's access line is written races process exit (docs/protocol.md pre-pilot decision a)."""
     d = meta["draw"]
     k = d.get("k_applied", d["k"])
     post_requests = d["M"] + 2  # initialize + notifications/initialized + M calls
     draw_ids = list(range(d["N"] + 3, d["N"] + 3 + k))
     reach = [i for i in draw_ids if i <= post_requests]
-    predicted = reach if meta.get("log") == "debug" and meta.get("arm") == "kill" else []
+    predicted = None if meta.get("arm") == "term" else (
+        reach if meta.get("log") == "debug" and meta.get("arm") == "kill" else [])
     return {"draw_inflight_ids": draw_ids, "post_requests": post_requests, "draw_reach": reach,
-            "predicted_j2": predicted, "observed_j2": observed_j2, "concordant": predicted == observed_j2,
+            "predicted_j2": predicted, "observed_j2": observed_j2, "concordant": None if predicted is None else predicted == observed_j2,
             "log_inflight_ids": _ids(log_inflight),
             "post_requests_observed": post_requests_observed, "m2_ok": post_requests_observed == post_requests}
 

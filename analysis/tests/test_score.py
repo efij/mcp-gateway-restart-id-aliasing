@@ -205,6 +205,26 @@ class TestSyntheticJoins(unittest.TestCase):
         self.assertEqual(r["j1_post_access_matching_pre_id"], 0)
         self.assertEqual(r["logged_pre"], 2)
 
+    def test_cf_default_loss_is_configuration_fact(self):
+        # default LOG_LEVEL writes no per-call line: not written-but-lost, not never-written (pre-pilot decision b)
+        r = self.run_score([], [], ["r24-x-A-001", "r24-x-B-001"],
+                           {"gateway": "cf", "log": "default", "arm": "kill", "draw": {"N": 1, "M": 1, "k": 1}})
+        self.assertTrue(r["no_per_call_line"])
+        self.assertEqual((r["loss_pre"], r["written_but_lost_pre"], r["never_written_pre"]), (1, 0, 0))
+        self.assertEqual((r["config_no_line_pre"], r["config_no_line_post"]), (1, 1))
+
+    def test_cf_info_loss_stays_written_but_lost(self):
+        r = self.run_score(CF_LINES[:1], [], ["r24-x-A-001"],
+                           {"gateway": "cf", "log": "info", "arm": "kill", "draw": {"N": 1, "M": 0, "k": 1}})
+        self.assertFalse(r["no_per_call_line"])
+        self.assertEqual((r["written_but_lost_pre"], r["config_no_line_pre"]), (1, 0))
+
+    def test_term_arm_has_no_draw_only_prediction(self):
+        r = score.score(os.path.join(PROBE, "debug-rep1"), dict(PROBE_META, arm="term"))
+        self.assertIsNone(r["rule"]["predicted_j2"])
+        self.assertIsNone(r["rule"]["concordant"])
+        self.assertEqual(r["rule"]["draw_reach"], [11])
+
     def test_file_log_capture_compared(self):
         with tempfile.TemporaryDirectory() as d:
             write_run(d, DMG_LINES[:5], [], ["r24-x-A-001"], {"gateway": "dmg", "arm": "none",

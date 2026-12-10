@@ -8,6 +8,16 @@
     "planned",
     "none"
   ],
+  "primary": [
+    "agw.info.kill",
+    "agw.debug.kill",
+    "dmg.logcalls.kill",
+    "cf.info.kill"
+  ],
+  "n": {
+    "primary": 30,
+    "secondary": 10
+  },
   "gateways": {
     "agw": {
       "name": "agentgateway v1.8.1",

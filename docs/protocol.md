@@ -35,10 +35,10 @@ Terms are defined in section 3. "k" is the number of calls in flight at the sign
 
 | Gateway and config | Where the per-call line is written | SIGKILL prediction | SIGTERM then restart | Planned restart, no call in flight | No restart |
 |---|---|---|---|---|---|
-| agentgateway, `info,request=debug`, global `debug`, default `info` | At request end, `impl Drop for DropOnLog` (log.rs:1563), through a 10,000-line non-blocking queue to stdout (telemetry.rs:245-248) | loss = k per draw, all never-written (the calls never completed). Written-but-lost: 0 expected at these rates, not excluded by source. Extra: 0. | No prediction from source on drain; reported two-sided. | loss 0, extra 0 | loss 0, extra 0 |
+| agentgateway, `info,request=debug`, global `debug`, default `info` | At request end, `impl Drop for DropOnLog` (log.rs:1563), through a 10,000-line non-blocking queue to stdout (telemetry.rs:245-248) | loss = k per draw, all never-written (the calls never completed). Written-but-lost: 0 expected at these rates, not excluded by source. Extra: 0. | Per held call, either an error-status access line or none; loss between 0 and k, not fixed by source (pre-pilot decision P1); reported two-sided. | loss 0, extra 0 | loss 0, extra 0 |
 | Docker MCP Gateway, `--log-calls --log <file>` | Before forwarding: "Calling tool" (log_calls.go:33), unbuffered `fmt.Fprintf` to stderr (log.go:10, :25-29), tee to file with `--log` (run.go:150-160); "took" line only on success (:43) | loss 0. Missing "took" completion lines = k, counted as missing completions, not loss. Extra: 0 in this design, because the signal is sent only after the stub has recorded every in-flight call (a call killed before reaching the server would be extra, lead-pa "Implications"). | Two-sided. | loss 0, extra 0 | loss 0, extra 0 |
 | ContextForge, `LOG_LEVEL=INFO` | "MCP tool call started" before `invoke_mcp_transport` (tool_service.py:7027-7033, :7036); "completed" after (:7040) | loss 0; missing "completed" lines = k, counted as missing completions. Extra 0. | Two-sided. | loss 0, extra 0 | loss 0, extra 0 |
-| ContextForge, default `LOG_LEVEL` (ERROR, config_sections.py:92) | No per-call line (INFO lines off) | Every executed call lacks a per-call line, crash or not: a configuration fact, reported apart from crash loss (lead red-team finding 3). | same | same | same |
+| ContextForge, default `LOG_LEVEL` (ERROR, config_sections.py:92) | No per-call line (INFO lines off) | No per-call line exists for any executed call, crash or not: a configuration fact, scored as `config_no_line`, never as written-but-lost or never-written (pre-pilot decision P2), reported apart from crash loss (lead red-team finding 3). | same | same | same |
 
 ### Source facts, not tests (RV7)
 
@@ -76,6 +76,7 @@ For agentgateway, ids count requests since process start (telemetry.rs:45-46, :7
 - post-restart request count: M + 2 (score.py `post_requests`); the harness checks per draw that the counted post-restart requests equal M + 2 and logs every draw where they do not;
 - predicted J2 ids: in-flight ids i with i ≤ M + 2 (score.py `draw_reach`), at a config that tags pre-crash events with the id (global `debug`); none at `info,request=debug`.
 - **Concordant** draw: observed J2 ids equal predicted J2 ids. The concordance field compares `draw_reach` with observed J2, never ids read from the log being scored (AR-05).
+- SIGTERM arm: no draw-only prediction (P1). `predicted_j2` and `concordant` are null; observed J2 ids are reported per draw as a descriptive count, next to `draw_reach`.
 
 Time to reissue (R2-6), labelled derived in every copy: a call in flight after the crashed process served R requests carries id R + 1 and is reissued after R + 1 post-restart requests, so at a steady request rate r the reissue comes about (R + 1) / r after restart. Checked against runs: per draw, the time from the restart line to the bound access line against (N + 3) over the observed phase B rate. Any statement about long-running gateways is derived from this rule, not measured (AR-06).
 
@@ -134,6 +135,25 @@ Decided before any outcome is scored and never on a J or loss value. Every exclu
 - The post-restart request count differs from M + 2 (section 4): the draw is kept for loss, excluded from concordance, and listed.
 
 An excluded draw is replaced by the next seed index in that cell until the cell reaches its n or the stop rule fires.
+
+## 10a. Pre-pilot decisions (2026-12-10, R5, before any pilot draw)
+
+**P1. SIGTERM prediction for agentgateway (source read after the R4 smoke; the smoke informed it).** The R4 smoke T draws showed the behavior first, and this prediction was written after reading the source to explain it, so it is not independent of those two draws. Source at v1.8.1 (b22a72a0):
+
+- SIGTERM ends `Shutdown::wait` (crates/core/src/signal.rs:66) and `wait_termination` starts a graceful drain (crates/agentgateway/src/app.rs:316-324).
+- The drain deadline defaults to 5 s when neither `CONNECTION_TERMINATION_DEADLINE`, `connectionTerminationDeadline` nor `TERMINATION_GRACE_PERIOD_SECONDS` is set (crates/agentgateway/src/config.rs:347-367); the harness sets none. Minimum drain defaults to 0 (config.rs:344-346).
+- At the deadline the drain logs "drain duration expired with pending connections, forcefully shutting down" and fires force shutdown (crates/core/src/drain.rs:61-78). Each connection task then drops its request future and logs "connection forcefully terminated" (crates/agentgateway/src/proxy/gateway.rs:355-359).
+- The access line is written when the request's `DropOnLog` drops (crates/agentgateway/src/telemetry/log.rs:1563), so a force-terminated call can still get a line, with an error status.
+- In parallel, `wait_termination` returns once the binds are drained and telemetry is flushed (app.rs:325-341, gateway.rs:263-269), and the process exits after `wait_termination` (crates/agentgateway-app/src/commands/run.rs:211); the log guard flushes only lines already queued (run.rs:45, crates/core/src/telemetry.rs:245-248).
+- The harness holds each in-flight call 8 s (`hold_s`, harness/cells.json) and signals 0.5 s after the stub records it, so every held call outlasts the 5 s deadline.
+
+Prediction for every agentgateway T cell: the gateway exits about 5 s after SIGTERM with exit code 0; each held call is force-terminated; its access line is written (level `error`) only if the connection task's drop runs before process exit, and source fixes no order between the two. Loss per draw is between 0 and k, never-written; extra 0. No draw-only J2 prediction for T (section 4); J2 under T at global debug is reported per draw, descriptively. Smoke evidence that shaped this (not data): `agw.info.term` (k = 1) wrote the held call's access line at level `error` 4 ms after "binds drained"; `agw.debug.term` (k = 4) wrote none of the four; both `run.json` records show exit code 0 and 5.2 to 5.3 s from signal to exit. `docs/harness.md` had said exit code 1 after 7.5 s for the debug draw; that was wrong against its own `run.json` and is corrected there.
+
+**P2. ContextForge default `LOG_LEVEL`.** At the default level ContextForge writes no per-call line (config_sections.py:92, ERROR). Missing lines in `cf.default.kill` are a configuration fact: "no per-call line exists". The scorer reports them as `config_no_line_pre` and `config_no_line_post` with `no_per_call_line: true`, and sets written-but-lost and never-written to 0 for that config (analysis/score.py `NO_PER_CALL_LINE`, test `test_cf_default_loss_is_configuration_fact`). The R4 scorer had filed them as written-but-lost.
+
+**P3. Egress test positive control.** `make egress-test` now also starts the stub on `r24-net` and passes only if the test container reaches the stub (TCP to `r24-stub:8000`) while IP and DNS egress both fail (harness/run.py `egress_ok`, test `test_egress_needs_blocked_outside_and_reachable_stub`). Output 2026-12-10 before the pilot: `{"stub": "CONNECTED", "ip": "blocked: OSError [Errno 101] Network is unreachable", "dns": "blocked: gaierror [Errno -3] Temporary failure in name resolution"}`, PASS.
+
+**P4. Run record.** Every run record stores `protocol_sha256`, the sha256 of this file at run time (harness/run.py `protocol_sha256`). A `confirm` run refuses to start unless this file says `Status: FROZEN` and the working tree is clean (`confirm_blocker`).
 
 ## 11. Pilot go/no-go
 

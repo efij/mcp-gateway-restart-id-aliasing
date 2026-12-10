@@ -8,7 +8,7 @@ gwlog/gw-file.log (bind-mounted file log when the gateway has one), stub-request
 upstream request's headers), metrics.txt (gateway /metrics after phase B, when it has one),
 run.json (run record).
 Only containers and networks named r24-* are created or removed."""
-import argparse, json, os, random, subprocess, sys, time
+import argparse, hashlib, json, os, random, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NET = "r24-net"
@@ -111,6 +111,20 @@ def git_state():
     return {"sha": sha, "dirty": bool(sh(["git", "-C", ROOT, "status", "--porcelain"]).stdout.strip())}
 
 
+def protocol_sha256(path=os.path.join(ROOT, "docs", "protocol.md")):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def confirm_blocker(protocol_text, dirty):
+    """Reason a confirmatory run may not start, or None (protocol section 14: runs only at the frozen commit)."""
+    if "Status: FROZEN" not in protocol_text:
+        return "docs/protocol.md is not FROZEN"
+    if dirty:
+        return "working tree is dirty; confirmatory runs need the committed harness"
+    return None
+
+
 def cf_register(rec):
     """ContextForge: wait for /health, mint a synthetic admin JWT inside the container, register
     the stub as a gateway and one virtual server. Returns (url, auth)."""
@@ -133,6 +147,11 @@ def cf_register(rec):
 def main_run(cell, index, phase, spec):
     gw, logc, arm = parse_cell(spec, cell)
     gname, lname = cell.split(".")[:2]
+    if phase == "confirm":
+        with open(os.path.join(ROOT, "docs", "protocol.md")) as f:
+            why = confirm_blocker(f.read(), git_state()["dirty"])
+        if why:
+            sys.exit(f"confirm run refused: {why}")
     cd = cell_draw(cell, phase, index)
     seed, d = cd["seed"], cd["draw"]
     d["k_applied"] = d["k"] if arm in ("kill", "term") else 0  # planned and no restart: nothing in flight (protocol 5)
@@ -143,7 +162,7 @@ def main_run(cell, index, phase, spec):
         os.chmod(os.path.join(R, sub), 0o777)  # gateway images run as other uids
     rec = {"run_id": run_id, "cell": cell, "gateway": gname, "log": lname, "arm": arm, "phase": phase, "index": index,
            "seed": seed, "seeds_skipped": cd["skipped"], "draw": d,
-           "hold_s": spec["hold_s"], "commit": git_state(), "protocol_sha256": None,
+           "hold_s": spec["hold_s"], "commit": git_state(), "protocol_sha256": protocol_sha256(),
            "images": {"gateway": gw["image"], "python": spec["python_image"]},
            "memory": gw.get("memory", "256m"), "memory_reason": gw.get("memory_reason"),
            "file_log": bool(gw.get("file_log")), "t": {}, "status": "running"}
@@ -230,8 +249,12 @@ def main_run(cell, index, phase, spec):
     return rec["status"] == "ok"
 
 
-EGRESS = """import socket
+EGRESS = """import json, socket
 r = {}
+try:
+    socket.create_connection(("r24-stub", 8000), timeout=5).close(); r["stub"] = "CONNECTED"
+except OSError as e:
+    r["stub"] = "blocked: " + type(e).__name__ + " " + str(e)
 try:
     socket.create_connection(("1.1.1.1", 443), timeout=3); r["ip"] = "CONNECTED"
 except OSError as e:
@@ -240,20 +263,33 @@ try:
     socket.getaddrinfo("example.com", 443); r["dns"] = "RESOLVED"
 except OSError as e:
     r["dns"] = "blocked: " + type(e).__name__ + " " + str(e)
-print(r)
-raise SystemExit(0 if all(v.startswith("blocked") for v in r.values()) else 1)
+print(json.dumps(r))
 """
+
+
+def egress_ok(r):
+    """Outside reach (IP and DNS) blocked, and the positive control (the stub on the same internal
+    network) reachable; without the control a broken container would pass as 'blocked'."""
+    return (r.get("stub") == "CONNECTED" and all(str(r.get(k, "")).startswith("blocked") for k in ("ip", "dns")))
 
 
 def egress_test(spec):
     """Runs a container on the harness network (created exactly as for runs) that tries to reach
-    1.1.1.1:443 and resolve example.com. Passes only when both fail."""
+    1.1.1.1:443 and resolve example.com, and reach the stub on the same network (positive control).
+    Passes only when both outside attempts fail and the stub answers."""
     teardown()
     try:
         sh(network_create_args())
-        p = sh(docker_run_args("r24-egress", spec["python_image"], detach=False, ro=True, cmd=["python", "-I", "-c", EGRESS]), check=False)
+        sh(docker_run_args(STUB, spec["python_image"], ro=True, mounts=[(os.path.join(ROOT, "harness", "stub_mcp.py"), "/app/stub_mcp.py", "ro")],
+                           cmd=["python", "-I", "/app/stub_mcp.py", "8000"]))
+        time.sleep(2)
+        p = sh(docker_run_args("r24-egress", spec["python_image"], detach=False, ro=True,
+                               cmd=["python", "-I", "-c", EGRESS]), check=False)
         print(p.stdout.strip() or p.stderr.strip())
-        return p.returncode == 0
+        try:
+            return egress_ok(json.loads(p.stdout.strip().splitlines()[-1]))
+        except (ValueError, IndexError):
+            return False
     finally:
         teardown()
 

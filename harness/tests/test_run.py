@@ -91,6 +91,25 @@ class TestIsolation(unittest.TestCase):
         with self.assertRaises(ValueError):
             run.docker_run_args("r24-x", "img", memory="2g")
 
+    def test_egress_needs_blocked_outside_and_reachable_stub(self):
+        b, ok = "blocked: OSError", "CONNECTED"
+        self.assertTrue(run.egress_ok({"ip": b, "dns": b, "stub": ok}))
+        self.assertFalse(run.egress_ok({"ip": ok, "dns": b, "stub": ok}))
+        self.assertFalse(run.egress_ok({"ip": b, "dns": b, "stub": b}))  # positive control failed: test proves nothing
+        self.assertFalse(run.egress_ok({"ip": b, "dns": b}))
+
+
+class TestFreeze(unittest.TestCase):
+    def test_protocol_sha_is_file_sha(self):
+        import hashlib
+        with open(os.path.join(ROOT, "docs", "protocol.md"), "rb") as f:
+            self.assertEqual(run.protocol_sha256(), hashlib.sha256(f.read()).hexdigest())
+
+    def test_confirm_needs_frozen_protocol_and_clean_tree(self):
+        self.assertIsNone(run.confirm_blocker("Status: FROZEN at protocol-v1", False))
+        self.assertIn("FROZEN", run.confirm_blocker("Status: DRAFT until", False))
+        self.assertIn("dirty", run.confirm_blocker("Status: FROZEN", True))
+
     def test_network_create_is_internal(self):
         self.assertIn("--internal", run.network_create_args())
 

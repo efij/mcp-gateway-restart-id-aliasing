@@ -12,9 +12,9 @@ The answer is no if every executed call is logged at every kill point and no id-
 
 **Post-restart id aliasing** extends CWE-694 (https://cwe.mitre.org/data/definitions/694.html) and identifier reuse as stated in arXiv 2610.35151 (https://arxiv.org/abs/2610.35151), applied to MCP gateway audit logs.
 
-- Definition: after an MCP gateway crash and restart, its per-process request counter reissues pre-crash request ids, so a join on request id binds an executed pre-crash call to a different post-restart call's success line with no duplicate to warn the investigator.
+- Definition (plan Revision 2 item 1): after a gateway restart, a lookup of the in-flight call's id over access lines returns exactly one access line, and it belongs to a different session. The concept extends CWE-694 and identifier reuse in arXiv 2610.35151.
 - Domain: MCP gateway access logs across a gateway crash and restart.
-- Measure: share of crash runs in which an id-only join binds the executed in-flight call to a post-restart access line of a different session, against no-kill controls.
+- Measure: per randomized draw, whether the observed wrong bindings match the draw-only source rule (concordance x of n draws, docs/protocol.md section 4), with no-restart and planned-restart controls; no prevalence rate (Revision 2 item 4).
 - Copy rule: every text that names the concept says it extends CWE-694 and credits arXiv 2610.35151. The loss half of the question measures the orphaned effect already published in arXiv 2611.23353 and is reported under that name.
 
 Known topics carried from the engine (each with a verified source there): OWASP MCP08:2025 Lack of Audit and Telemetry, CWE-778 Insufficient Logging, NIST security log management, OWASP Security Logging and Monitoring Failures, crash consistency, CWE-694. R1 re-verifies each ID on the official source.

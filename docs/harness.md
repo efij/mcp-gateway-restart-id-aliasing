@@ -9,7 +9,8 @@ Status: built 2026-12-10 on branch `r4-harness`. Grown from `exploration/probe-2
 | `harness/stub_mcp.py` | Inert MCP server. One tool, `record_note`, appends an fsynced oracle line per executed call to `stub.jsonl` (synthetic `call_uid`), can hold a call for `delay_s`; every upstream request's method and headers go to `stub-requests.jsonl` |
 | `harness/driver.py` | MCP client. One session, N sequential calls, then k concurrent held calls; one line per call in `driver.jsonl` with response headers |
 | `harness/run.py` | Orchestrator: `--cell <gateway.log.arm> --draw <index> --phase smoke\|pilot\|confirm`; `--list`; `--egress-test` |
-| `harness/cells.json` | Gateways (image digests, URLs, log configs, arms per log config). 18 cells, protocol section 6 |
+| `harness/cells.json` | Gateways (image digests, URLs, log configs, arms per log config), primary cells and frozen n. 18 cells, protocol sections 6 and 7 |
+| `harness/batch.py` | Pilot and confirmatory batches: round robin over cells, exclusions (protocol 10) with replacement by the next draw index, stop after 3 consecutive failures in a cell (protocol 12), `batch-log.jsonl` of every attempt; `--manifest` writes `runs/manifest.csv` |
 | `harness/gateways/` | agentgateway configs (`info,request=debug`, global `debug`, default `info`), Docker MCP Gateway catalog, ContextForge env file and registration script |
 | `analysis/parsers.py`, `analysis/score.py` | Per-gateway parsers; J1, J2, J3, J4a, J4b for `request.id` and `connection.id`; D1 to D4; loss and extra per phase with never-written and written-but-lost; draw-only mechanism rule with the M + 2 check; positive control; sink and leak checks |
 | `scripts/kill-switch.sh` | Removes every container, network and volume matching `name=^r24-` |
@@ -57,7 +58,14 @@ Sinks: docker logs and the file sink hold the same per-call lines for Docker MCP
 egress-test: PASS (egress blocked)
 ```
 
-No positive control for the egress test was run (it would need a container that reaches the internet). `scripts/kill-switch.sh` uses anchored filters; a check on 2026-12-10 showed `name=^r24-` matching only r24 containers and networks while r22 containers were running.
+Positive control (added at R5, protocol P3): the egress test also starts the stub on `r24-net` and passes only if the test container reaches it. Output on 2026-12-10 before the pilot:
+
+```
+{"stub": "CONNECTED", "ip": "blocked: OSError [Errno 101] Network is unreachable", "dns": "blocked: gaierror [Errno -3] Temporary failure in name resolution"}
+egress-test: PASS (egress blocked)
+```
+
+`scripts/kill-switch.sh` uses anchored filters; a check on 2026-12-10 showed `name=^r24-` matching only r24 containers and networks while r22 containers were running.
 
 ## Tests
 
@@ -99,8 +107,8 @@ Checks across all 18: J3, J4a and J4b gave 0 wrong bindings; extra lines 0 and n
 
 What the smoke showed about the harness, for R5 to settle (no claim rests on it):
 
-- SIGTERM is not a drain on agentgateway in every case: agw.debug.term (k = 4) exited with code 1 after 7.5 s and wrote no access line for the 4 held calls, so J2 appeared at ids 23 to 26 with D1, D2 and D3 each exposing 4 of 4 and D4 0 of 4. agw.info.term (k = 1) exited with code 0 after 5.2 s and logged the held call. The scorer predicts J2 for the SIGKILL arm only (protocol section 4), so the T draw shows `concordant: false`; the pilot should decide whether T gets a draw-only prediction.
+- SIGTERM is not a drain on agentgateway in every case: agw.debug.term (k = 4) exited with code 0 about 5.2 s after the signal (`run.json` `exit_code` 0, `term_exit_s` 5.216; an earlier version of this line said code 1 after 7.5 s, which its own run record contradicts) and wrote no access line for the 4 held calls, so J2 appeared at ids 23 to 26 with D1, D2 and D3 each exposing 4 of 4 and D4 0 of 4. agw.info.term (k = 1) exited with code 0 after 5.2 s and logged the held call. The scorer predicts J2 for the SIGKILL arm only (protocol section 4), so the T draw shows `concordant: false`; the pilot should decide whether T gets a draw-only prediction.
 - Docker MCP Gateway and ContextForge INFO matched the source prediction for SIGKILL: loss 0, missing completions = k. Both logged the held calls under SIGTERM (missing completions 0).
-- ContextForge at default `LOG_LEVEL` writes neither per-call lines nor its start line, so loss there is a configuration fact and the restart line is absent from both sinks. The scorer files that loss under written-but-lost because ContextForge writes before the forward; the analysis must report it apart (protocol H-loss table).
+- ContextForge at default `LOG_LEVEL` writes neither per-call lines nor its start line, so loss there is a configuration fact and the restart line is absent from both sinks. The R4 scorer filed that loss under written-but-lost; since R5 it is `config_no_line` ("no per-call line exists", protocol P2).
 - Docker MCP Gateway lines carry no timestamp in either sink, so J4b and D2 are not available for it.
 - An earlier development run (scratch output, not kept) with draw N 5, M 36, k 1 at global debug under SIGKILL gave J2 at id 8, the draw-only prediction.
