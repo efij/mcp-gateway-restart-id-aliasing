@@ -2,7 +2,7 @@
 Usage: driver.py <url> <phase> <n> <k> <hold_s> <tag>
 Opens one session through the gateway, makes n sequential record_note calls, then k
 concurrent calls that the stub holds for hold_s seconds (the in-flight calls). Writes one
-JSON line per call to /out/driver.jsonl. Env R24_AUTH, when set, is sent as Authorization;
+JSON line per call (with the response headers) to /out/driver.jsonl. Env R24_AUTH, when set, is sent as Authorization;
 env R24_TOOL overrides the tool name (ContextForge prefixes it with the gateway name)."""
 import json, os, sys, threading, time, urllib.request, urllib.error
 
@@ -25,7 +25,7 @@ def post(url, body, sid=None, timeout=20):
             datas = [l[5:].strip() for l in raw.splitlines() if l.startswith("data:")]
             msgs = [json.loads(d) for d in datas if d]
             raw = json.dumps(next((m for m in msgs if m.get("id") == body.get("id")), msgs[-1] if msgs else {}))
-        return sid, (json.loads(raw) if raw.strip() else None)
+        return sid, (json.loads(raw) if raw.strip() else None), dict(r.headers.items())
 
 
 def log(obj):
@@ -37,7 +37,7 @@ def call(url, sid, phase, tag, i, hold):
     uid = f"r24-{tag}-{phase}-{i:03d}"
     rec = {"phase": phase, "seq": i, "call_uid": uid, "session": sid, "held": hold > 0, "t_send": time.time()}
     try:
-        _s, resp = post(url, {"jsonrpc": "2.0", "id": i, "method": "tools/call", "params": {
+        _s, resp, rec["resp_headers"] = post(url, {"jsonrpc": "2.0", "id": i, "method": "tools/call", "params": {
             "name": os.environ.get("R24_TOOL", "record_note"), "arguments": {"call_uid": uid, "delay_s": hold}}}, sid, timeout=hold + 20)
         rec["ok"] = bool(resp and "result" in resp)
     except Exception as e:  # a call killed in flight lands here
@@ -50,7 +50,7 @@ def main():
     url, phase, n, k, hold, tag = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), sys.argv[6]
     for _ in range(90):  # gateway readiness
         try:
-            sid, _r = post(url, {"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {
+            sid, _r, _h = post(url, {"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {
                 "protocolVersion": "2025-06-18", "capabilities": {},
                 "clientInfo": {"name": "r24-driver", "version": "0"}}})
             break

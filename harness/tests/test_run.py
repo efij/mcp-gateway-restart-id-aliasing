@@ -20,8 +20,11 @@ class TestCells(unittest.TestCase):
 
     def test_all_cells_listed(self):
         cells = run.all_cells(run.load_cells())
-        self.assertEqual(len(cells), (2 + 1 + 2) * 4)
+        self.assertEqual(len(cells), 18)  # protocol section 6
         self.assertIn("cf.info.term", cells)
+        self.assertIn("agw.default.kill", cells)
+        self.assertNotIn("agw.default.term", cells)
+        self.assertNotIn("cf.default.none", cells)
 
     def test_images_pinned_by_digest(self):
         spec = run.load_cells()
@@ -39,6 +42,24 @@ class TestDraw(unittest.TestCase):
 
     def test_draws_vary(self):
         self.assertGreater(len({tuple(run.draw(s).values()) for s in range(50)}), 30)
+
+    def test_cell_draw_uses_protocol_seed_string(self):
+        d = run.cell_draw("agw.debug.kill", "pilot", 0)
+        self.assertEqual(d["seed"], "r24|pilot|agw.debug.kill|0")
+        self.assertEqual(d["draw"], run.draw("r24|pilot|agw.debug.kill|0"))
+
+    def test_cell_draws_never_repeat_within_cell_and_phase(self):
+        got = [run.cell_draw("agw.debug.kill", "confirm", i)["draw"] for i in range(40)]
+        self.assertEqual(len({(g["N"], g["M"], g["k"]) for g in got}), 40)
+        self.assertEqual(got[7], run.cell_draw("agw.debug.kill", "confirm", 7)["draw"])
+
+    def test_cell_draw_skips_a_duplicate(self):
+        seen = {}
+        def fake(seed):  # seeds 0 and 1 collide; index 1 must come from seed 2
+            j = int(seed.rsplit("|", 1)[1])
+            return {"N": 1, "M": 1, "k": 1} if j < 2 else {"N": j, "M": 0, "k": 1}
+        d = run.cell_draw("c", "p", 1, drawer=fake)
+        self.assertEqual((d["seed"], d["skipped"]), ("r24|p|c|2", ["r24|p|c|1"]))
 
 
 class TestLoadGate(unittest.TestCase):

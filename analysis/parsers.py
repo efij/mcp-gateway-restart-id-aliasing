@@ -1,9 +1,28 @@
 """Per-gateway log parsers. Each returns one normalized event per relevant line:
-{"n": line index, "kind": start|access|end|event, "id", "session", "method"}.
+{"n": line index, "kind": start|access|end|event, "id", "conn", "session", "method",
+ "t": epoch seconds or None, "dur": seconds or None, "hdr_session": mcp-session-id request header seen
+ in the line (agentgateway debug events) or None}.
 start = a process start line (incarnation boundary); access = the per-call record an
 investigator would cite; end = completion line when it is separate from access;
 event = any other line that carries the gateway's per-request id."""
-import json, re
+import datetime, json, re
+
+# where the per-call line is written (protocol H-loss table): at completion, or before the forward
+WRITE_AT = {"agw": "completion", "dmg": "start", "cf": "start"}
+UNITS = {"ns": 1e-9, "us": 1e-6, "µs": 1e-6, "ms": 1e-3, "s": 1.0}
+HDR_SESSION = re.compile(r'"mcp-session-id": "([^"]+)"')
+
+
+def ts(v):
+    try:
+        return datetime.datetime.fromisoformat(v.replace("Z", "+00:00")).timestamp()
+    except (AttributeError, ValueError):
+        return None
+
+
+def dur(v):
+    m = re.fullmatch(r"([0-9.]+)(ns|us|µs|ms|s)", str(v or ""))
+    return float(m.group(1)) * UNITS[m.group(2)] if m else None
 
 
 def _json(line):
@@ -14,8 +33,9 @@ def _json(line):
     return d if isinstance(d, dict) else None
 
 
-def _ev(n, kind, id=None, session=None, method=None):
-    return {"n": n, "kind": kind, "id": id, "session": session, "method": method}
+def _ev(n, kind, id=None, session=None, method=None, t=None, d=None, conn=None, hdr=None):
+    return {"n": n, "kind": kind, "id": id, "conn": conn, "session": session, "method": method,
+            "t": t, "dur": d, "hdr_session": hdr}
 
 
 def agw(lines):
@@ -25,12 +45,15 @@ def agw(lines):
         d = _json(line)
         if d is None:
             continue
-        if str(d.get("message", "")).startswith("version:"):
-            out.append(_ev(n, "start"))
+        t, msg = ts(d.get("time")), str(d.get("message", ""))
+        if msg.startswith("version:"):
+            out.append(_ev(n, "start", t=t))
         elif d.get("scope") == "request":
-            out.append(_ev(n, "access", d.get("request.id"), d.get("mcp.session.id"), d.get("mcp.method.name")))
-        elif "request.id" in d:
-            out.append(_ev(n, "event", d["request.id"]))
+            out.append(_ev(n, "access", d.get("request.id"), d.get("mcp.session.id"), d.get("mcp.method.name"),
+                           t, dur(d.get("duration")), d.get("connection.id")))
+        elif "request.id" in d or "connection.id" in d:
+            h = HDR_SESSION.search(msg)
+            out.append(_ev(n, "event", d.get("request.id"), t=t, conn=d.get("connection.id"), hdr=h and h.group(1)))
     return out
 
 
@@ -61,14 +84,16 @@ def cf(lines):
         if d is None:
             continue
         msg, cid = str(d.get("message", "")), d.get("correlation_id") or d.get("request_id")
+        t = ts(d.get("@timestamp"))
         if msg.startswith("Starting ContextForge services"):
-            out.append(_ev(n, "start"))
+            out.append(_ev(n, "start", t=t))
         elif "MCP tool call started" in msg:
-            out.append(_ev(n, "access", cid, method="tools/call"))
+            out.append(_ev(n, "access", cid, method="tools/call", t=t))
         elif "MCP tool call completed" in msg:
-            out.append(_ev(n, "end", cid, method="tools/call"))
+            ms = d.get("duration_ms")
+            out.append(_ev(n, "end", cid, method="tools/call", t=t, d=ms / 1000 if isinstance(ms, (int, float)) else None))
         elif cid:
-            out.append(_ev(n, "event", cid))
+            out.append(_ev(n, "event", cid, t=t))
     return out
 
 

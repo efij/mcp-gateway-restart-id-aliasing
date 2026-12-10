@@ -2,7 +2,7 @@
 # (crates/agentgateway/src/telemetry/log.rs:1945-1956 at b22a72a0).
 config:
   adminAddr: "off"
-  statsAddr: "off"
+  statsAddr: "[::]:15020"  # /metrics, scraped once per run after phase B (protocol H-leak)
   logging:
     level: "debug"
     format: json

@@ -1,17 +1,20 @@
 """Inert MCP stub (Streamable HTTP, JSON responses). One tool, record_note, which only
 appends a line to an fsynced JSONL file (the upstream oracle) and optionally sleeps so a
-call can be held in flight. No network egress, no file access beyond OUT."""
+call can be held in flight. Every request's method and headers also go to REQ (does the gateway
+forward its own ids upstream?). No network egress, no file access beyond OUT and REQ.
+Grown from exploration/probe-2026-12-10/stub_mcp.py."""
 import json, os, sys, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 OUT = os.environ.get("STUB_OUT", "/out/stub.jsonl")
+REQ = os.environ.get("STUB_REQ", "/out/stub-requests.jsonl")
 TOOL = {"name": "record_note", "description": "Records a synthetic note id.",
         "inputSchema": {"type": "object", "properties": {"call_uid": {"type": "string"},
                         "delay_s": {"type": "number"}}, "required": ["call_uid"]}}
 
 
-def record(obj):
-    with open(OUT, "a") as f:
+def record(obj, path=OUT):
+    with open(path, "a") as f:
         f.write(json.dumps(obj) + "\n")
         f.flush()
         os.fsync(f.fileno())
@@ -32,10 +35,16 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _seen(self, method, mid=None):
+        record({"t": time.time(), "http": self.command, "method": method, "jsonrpc_id": mid,
+                "headers": {k.lower(): v for k, v in self.headers.items()}}, REQ)
+
     def do_GET(self):
+        self._seen(None)
         self._send(405)
 
     def do_DELETE(self):
+        self._seen(None)
         self._send(200)
 
     def do_POST(self):
@@ -45,6 +54,7 @@ class H(BaseHTTPRequestHandler):
         except ValueError:
             return self._send(400)
         method, mid = msg.get("method"), msg.get("id")
+        self._seen(method, mid)
         if mid is None:  # notification
             return self._send(202)
         if method == "initialize":

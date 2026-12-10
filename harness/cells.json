@@ -1,8 +1,13 @@
 {
-  "comment": "Cell id = <gateway>.<log config>.<restart arm>. Images pinned by digest (linux/amd64 manifests).",
+  "comment": "Cell id = <gateway>.<log config>.<restart arm> (docs/protocol.md section 6); a log config without 'arms' runs all arms. Images pinned by digest (linux/amd64 manifests).",
   "python_image": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
   "hold_s": 8,
-  "arms": ["kill", "term", "planned", "none"],
+  "arms": [
+    "kill",
+    "term",
+    "planned",
+    "none"
+  ],
   "gateways": {
     "agw": {
       "name": "agentgateway v1.8.1",
@@ -10,21 +15,71 @@
       "url": "http://r24-gw:3000/mcp",
       "file_log": null,
       "logs": {
-        "info": {"mounts": {"harness/gateways/agw-info.yaml": "/cfg/config.yaml"}, "args": ["-f", "/cfg/config.yaml"]},
-        "debug": {"mounts": {"harness/gateways/agw-debug.yaml": "/cfg/config.yaml"}, "args": ["-f", "/cfg/config.yaml"]}
-      }
+        "info": {
+          "mounts": {
+            "harness/gateways/agw-info.yaml": "/cfg/config.yaml"
+          },
+          "args": [
+            "-f",
+            "/cfg/config.yaml"
+          ]
+        },
+        "debug": {
+          "mounts": {
+            "harness/gateways/agw-debug.yaml": "/cfg/config.yaml"
+          },
+          "args": [
+            "-f",
+            "/cfg/config.yaml"
+          ]
+        },
+        "default": {
+          "mounts": {
+            "harness/gateways/agw-default.yaml": "/cfg/config.yaml"
+          },
+          "args": [
+            "-f",
+            "/cfg/config.yaml"
+          ],
+          "arms": [
+            "kill"
+          ]
+        }
+      },
+      "metrics_url": "http://r24-gw:15020/metrics"
     },
     "dmg": {
       "name": "Docker MCP Gateway v0.44.3",
       "image": "docker/mcp-gateway@sha256:4f935397bbd90049c41d6d0672a1a2eb116181ec1ffe63ea1e2df2fdee1d611f",
       "url": "http://r24-gw:8811/mcp",
       "auth": "Bearer r24synthetictoken",
-      "env": {"MCP_GATEWAY_AUTH_TOKEN": "r24synthetictoken", "DOCKER_MCP_ALLOW_INSECURE_REMOTE_URLS": "1"},
+      "env": {
+        "MCP_GATEWAY_AUTH_TOKEN": "r24synthetictoken",
+        "DOCKER_MCP_ALLOW_INSECURE_REMOTE_URLS": "1"
+      },
       "file_log": "/gwlog/gw-file.log",
       "logs": {
-        "logcalls": {"mounts": {"harness/gateways/dmg-catalog.yaml": "/root/.docker/mcp/catalogs/r24.yaml"},
-                     "args": ["--transport", "streaming", "--port", "8811", "--catalog", "/root/.docker/mcp/catalogs/r24.yaml",
-                              "--servers", "r24stub", "--static", "--secrets", "/dev/null", "--log-calls", "--log", "/gwlog/gw-file.log"]}
+        "logcalls": {
+          "mounts": {
+            "harness/gateways/dmg-catalog.yaml": "/root/.docker/mcp/catalogs/r24.yaml"
+          },
+          "args": [
+            "--transport",
+            "streaming",
+            "--port",
+            "8811",
+            "--catalog",
+            "/root/.docker/mcp/catalogs/r24.yaml",
+            "--servers",
+            "r24stub",
+            "--static",
+            "--secrets",
+            "/dev/null",
+            "--log-calls",
+            "--log",
+            "/gwlog/gw-file.log"
+          ]
+        }
       }
     },
     "cf": {
@@ -36,8 +91,17 @@
       "tool": "r24stub-record-note",
       "file_log": "/gwlog/gw-file.log",
       "logs": {
-        "default": {"env": {}},
-        "info": {"env": {"LOG_LEVEL": "INFO"}}
+        "default": {
+          "env": {},
+          "arms": [
+            "kill"
+          ]
+        },
+        "info": {
+          "env": {
+            "LOG_LEVEL": "INFO"
+          }
+        }
       }
     }
   }

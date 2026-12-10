@@ -7,7 +7,8 @@ sys.path.insert(0, ROOT)
 from analysis import parsers, score  # noqa: E402
 
 PROBE = os.path.join(ROOT, "exploration", "probe-2026-12-10", "runs")
-PROBE_META = {"gateway": "agw", "arm": "kill", "draw": {"N": 8, "M": 12, "k": 1}}
+PROBE_META = {"gateway": "agw", "log": "debug", "arm": "kill", "draw": {"N": 8, "M": 12, "k": 1}}
+INFO_META = dict(PROBE_META, log="info")
 
 DMG_LINES = """- Reading configuration...
   - Reading catalog from [/root/.docker/mcp/catalogs/r24.yaml]
@@ -28,14 +29,14 @@ CF_LINES = [CF("Starting ContextForge services"),
             CF("[tool_service] MCP tool call started: record_note", "bb")]
 
 
-def write_run(d, pre, post, stub_uids, meta, file_log=None):
+def write_run(d, pre, post, stub_uids, meta, file_log=None, driver=()):
     def w(name, lines):
         with open(os.path.join(d, name), "w") as f:
             f.write("".join(l + "\n" for l in lines))
     w("gw-pre.log", pre)
     w("gw-all.log", pre + post)
     w("stub.jsonl", [json.dumps({"call_uid": u}) for u in stub_uids])
-    w("driver.jsonl", [])
+    w("driver.jsonl", [json.dumps(x) for x in driver])
     if file_log is not None:
         os.makedirs(os.path.join(d, "gwlog"), exist_ok=True)
         w(os.path.join("gwlog", "gw-file.log"), file_log)
@@ -74,11 +75,29 @@ class TestProbeFixtures(unittest.TestCase):
         self.assertEqual(r["j2_ids"], [11])
         self.assertEqual(r["j1_post_access_matching_pre_id"], 11)
         self.assertEqual(r["j3_session_id_collisions"], 0)
-        self.assertEqual(r["j4_wrong"], 0)
+        self.assertEqual((r["j4a_wrong"], r["j4b_wrong"]), (0, 0))
+
+    def test_connection_id_scored_alongside(self):
+        r = score.score(os.path.join(PROBE, "debug-rep1"), PROBE_META)
+        self.assertEqual(r["conn"]["j2_ids"], [11])
+        self.assertEqual(r["conn"]["j4a_wrong"], 0)
+
+    def test_disambiguation_checks_on_probe(self):
+        r = score.score(os.path.join(PROBE, "debug-rep1"), PROBE_META)
+        d = r["disamb"]
+        self.assertEqual(d["n"], 1)
+        self.assertEqual([(d[c]["available"], d[c]["exposes"]) for c in ("D1", "D2", "D3", "D4")],
+                         [(1, 1), (1, 1), (1, 1), (1, 0)])
+
+    def test_m_plus_2_check(self):
+        r = score.score(os.path.join(PROBE, "debug-rep1"), PROBE_META)
+        self.assertEqual((r["rule"]["post_requests_observed"], r["rule"]["m2_ok"]), (14, True))
 
     def test_info_kill_gives_no_j2_but_j1(self):
-        r = score.score(os.path.join(PROBE, "info-rep1"), PROBE_META)
+        r = score.score(os.path.join(PROBE, "info-rep1"), INFO_META)
         self.assertEqual(r["j2_ids"], [])
+        self.assertEqual(r["rule"]["predicted_j2"], [])
+        self.assertTrue(r["rule"]["concordant"])
         self.assertEqual(r["j1_post_access_matching_pre_id"], 10)
 
     def test_control_has_no_reuse(self):
@@ -92,32 +111,44 @@ class TestProbeFixtures(unittest.TestCase):
         self.assertEqual((r["executed_pre"], r["logged_pre"]), (9, 8))
         self.assertEqual((r["loss_pre"], r["extra_pre"]), (1, 0))
         self.assertEqual((r["loss_post"], r["extra_post"]), (0, 0))
+        self.assertEqual((r["never_written_pre"], r["written_but_lost_pre"]), (1, 0))
+        self.assertFalse(r["loss_and_extra"])
 
     def test_mechanism_rule_concordant_on_probe(self):
         r = score.score(os.path.join(PROBE, "debug-rep1"), PROBE_META)
-        self.assertEqual(r["rule"]["inflight_ids"], [11])
+        self.assertEqual(r["rule"]["log_inflight_ids"], [11])
+        self.assertEqual(r["rule"]["draw_inflight_ids"], [11])
         self.assertEqual(r["rule"]["post_requests"], 14)
         self.assertEqual(r["rule"]["predicted_j2"], [11])
         self.assertTrue(r["rule"]["concordant"])
 
-    def test_rule_predicts_no_j2_when_post_count_too_small(self):
-        rule = score.mechanism_rule(inflight_ids={11, 9}, post_requests=10, observed_j2=[9])
-        self.assertEqual((rule["inflight_ids"], rule["predicted_j2"]), ([9, 11], [9]))
-        self.assertTrue(rule["concordant"])
+    def test_rule_prediction_comes_from_draw_not_log(self):
+        meta = dict(PROBE_META, draw={"N": 8, "M": 5, "k": 1})  # draw says id 11 is never reissued
+        r = score.score(os.path.join(PROBE, "debug-rep1"), meta)
+        self.assertEqual(r["rule"]["predicted_j2"], [])
+        self.assertFalse(r["rule"]["concordant"])
+        self.assertFalse(r["rule"]["m2_ok"])
 
     def test_positive_control_catches_dropped_line(self):
-        r = score.score(os.path.join(PROBE, "info-rep1"), PROBE_META)
+        r = score.score(os.path.join(PROBE, "info-rep1"), INFO_META)
         self.assertTrue(r["positive_control_ok"])
+
+    def test_sinks_record_restart_line_and_timestamps(self):
+        r = score.score(os.path.join(PROBE, "debug-rep1"), PROBE_META)
+        self.assertEqual(r["sinks"]["docker_logs"], {"restart_lines": 2, "timestamped": True, "calls": 20})
+        self.assertIsNone(r["sinks"]["file"])
 
 
 class TestSyntheticJoins(unittest.TestCase):
-    A = lambda self, i, s, m="tools/call": json.dumps({"scope": "request", "request.id": i, "mcp.session.id": s, "mcp.method.name": m})
-    D = lambda self, i: json.dumps({"scope": "x", "request.id": i})
+    A = lambda self, i, s, m="tools/call", t="2026-12-10T00:00:10Z", dur="5ms": json.dumps({"time": t, "scope": "request",
+        "request.id": i, "connection.id": i, "mcp.session.id": s, "mcp.method.name": m, "duration": dur})
+    D = lambda self, i, t="2026-12-10T00:00:01Z": json.dumps({"time": t, "scope": "x", "request.id": i, "connection.id": i})
+    DRV = [{"phase": "A", "session": "a", "ok": True}]
     START = json.dumps({"scope": "agentgateway_app::commands::run", "message": "version: 1.8.1"})
 
-    def run_score(self, pre, post, uids, meta):
+    def run_score(self, pre, post, uids, meta, driver=None):
         with tempfile.TemporaryDirectory() as d:
-            write_run(d, pre, post, uids, meta)
+            write_run(d, pre, post, uids, meta, driver=self.DRV if driver is None else driver)
             return score.score(d)
 
     def test_j2_and_j4(self):
@@ -127,7 +158,7 @@ class TestSyntheticJoins(unittest.TestCase):
         r = self.run_score(pre, post, uids, {"gateway": "agw", "arm": "kill", "draw": {"N": 2, "M": 2, "k": 1}})
         self.assertEqual(r["j2_ids"], [3])
         self.assertEqual(r["j1_post_access_matching_pre_id"], 3)
-        self.assertEqual(r["j4_wrong"], 0)
+        self.assertEqual(r["j4a_wrong"], 0)
         self.assertEqual(r["restart_lines"], 2)
         self.assertEqual(r["loss_pre"], 1)
 
@@ -135,13 +166,37 @@ class TestSyntheticJoins(unittest.TestCase):
         pre = [self.A(1, "a"), self.D(2)]
         post = [self.A(1, "b"), self.A(2, "b")]
         r = self.run_score(pre, post, ["r24-x-A-001"], {"gateway": "agw", "arm": "kill", "draw": {"N": 1, "M": 0, "k": 1}})
-        self.assertEqual(r["j4_wrong"], 1)
+        self.assertEqual(r["j4a_wrong"], 1)
+
+    def test_same_session_line_is_not_unique_but_wrong(self):
+        pre, post = [self.A(1, "a"), self.D(2)], [self.A(2, "a")]
+        r = self.run_score(pre, post, [], {"gateway": "agw", "arm": "kill", "draw": {"N": 1, "M": 0, "k": 1}})
+        self.assertEqual(r["j2_ids"], [])
+
+    def test_j4b_counts_line_starting_within_tau(self):
+        pre = [self.A(1, "a"), self.D(2, t="2026-12-10T00:00:01Z")]
+        near = [self.A(2, "b", t="2026-12-10T00:00:01.900Z", dur="500ms")]  # starts 0.4 s after the event
+        far = [self.A(2, "b", t="2026-12-10T00:00:09Z", dur="1.5s")]
+        meta = {"gateway": "agw", "arm": "kill", "draw": {"N": 1, "M": 0, "k": 1}}
+        self.assertEqual(self.run_score(pre, near, [], meta)["j4b_wrong"], 1)
+        self.assertEqual(self.run_score(pre, far, [], meta)["j4b_wrong"], 0)
+
+    def test_loss_and_extra_flagged_together(self):
+        pre = [self.A(1, "a"), self.A(2, "a")]
+        post = []
+        r = self.run_score(pre, post, ["r24-x-A-001", "r24-x-B-001"], {"gateway": "agw", "arm": "kill", "draw": {"N": 1, "M": 1, "k": 1}})
+        self.assertEqual((r["extra_pre"], r["loss_post"], r["loss_and_extra"]), (1, 1, True))
 
     def test_dmg_has_no_ids_to_join(self):
         r = self.run_score(DMG_LINES[:5], DMG_LINES[:5], ["r24-x-A-001", "r24-x-B-001"],
                            {"gateway": "dmg", "arm": "kill", "draw": {"N": 1, "M": 1, "k": 1}})
         self.assertEqual((r["j1_post_access_matching_pre_id"], r["j2_ids"]), (0, []))
         self.assertEqual((r["loss_pre"], r["loss_post"]), (0, 0))
+        self.assertEqual(r["missing_completions"], 0)
+
+    def test_dmg_missing_line_is_written_but_lost(self):
+        r = self.run_score(DMG_LINES[:1], [], ["r24-x-A-001"], {"gateway": "dmg", "arm": "kill", "draw": {"N": 1, "M": 0, "k": 1}})
+        self.assertEqual((r["loss_pre"], r["never_written_pre"], r["written_but_lost_pre"]), (1, 0, 1))
 
     def test_cf_uuid_ids_do_not_collide(self):
         post = [CF_LINES[0], CF("[tool_service] MCP tool call started: record_note", "cc")]
@@ -155,7 +210,12 @@ class TestSyntheticJoins(unittest.TestCase):
             write_run(d, DMG_LINES[:5], [], ["r24-x-A-001"], {"gateway": "dmg", "arm": "none",
                       "draw": {"N": 1, "M": 0, "k": 1}}, file_log=DMG_LINES[:3])
             r = score.score(d)
-        self.assertEqual(r["capture"], {"docker_logs_calls": 1, "file_calls": 0})
+        self.assertEqual(r["sinks"]["file"], {"restart_lines": 1, "timestamped": False, "calls": 0})
+        self.assertEqual(r["sinks"]["docker_logs"]["calls"], 1)
+
+    def test_leak_headers_named(self):
+        self.assertEqual(score.leak_headers({"X-Request-Id": "5", "accept": "x", "traceparent": "00-ab"}),
+                         ["traceparent", "x-request-id"])
 
 
 if __name__ == "__main__":

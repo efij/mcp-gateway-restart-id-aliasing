@@ -13,9 +13,9 @@ egress-test:
 
 # One draw per cell; smoke output is not pilot or confirmatory data and stays outside git.
 smoke:
-	@seed=9001; for c in $$($(PY) harness/run.py --list); do \
-	  R24_RAW=$(SMOKE_RAW) $(PY) harness/run.py --cell $$c --draw $$seed || echo "smoke failed: $$c"; \
-	  seed=$$((seed+1)); done
+	@for c in $$($(PY) harness/run.py --list); do \
+	  R24_RAW=$(SMOKE_RAW) $(PY) harness/run.py --cell $$c --draw 0 --phase smoke || echo "smoke failed: $$c"; \
+	  done
 	$(PY) analysis/score.py $(SMOKE_RAW)/*/ > $(SMOKE_RAW)/scores.jsonl; echo "scores: $(SMOKE_RAW)/scores.jsonl"
 
 # Placeholder until R7: analysis over the frozen confirmatory runs goes here.

@@ -1,9 +1,12 @@
 """Orchestrator: one randomized crash-restart run of one cell (grown from the probe's run_probe.sh).
-Usage: python3 -I harness/run.py --cell <gateway.log.arm> --draw <seed>
+Usage: python3 -I harness/run.py --cell <gateway.log.arm> --draw <index> [--phase smoke|pilot|confirm]
+       (seed string r24|<phase>|<cell>|<j>, duplicates within a cell and phase redrawn)
        python3 -I harness/run.py --list | --egress-test
 Writes $R24_RAW/<run_id>/ (default runs/raw/): stub.jsonl (oracle), driver.jsonl, gw-pre.log
 (docker logs after the signal, before the restart), gw-all.log (docker logs at the end),
-gwlog/gw-file.log (bind-mounted file log when the gateway has one), run.json (run record).
+gwlog/gw-file.log (bind-mounted file log when the gateway has one), stub-requests.jsonl (every
+upstream request's headers), metrics.txt (gateway /metrics after phase B, when it has one),
+run.json (run record).
 Only containers and networks named r24-* are created or removed."""
 import argparse, json, os, random, subprocess, sys, time
 
@@ -20,7 +23,8 @@ def load_cells(path=os.path.join(ROOT, "harness", "cells.json")):
 
 
 def all_cells(spec):
-    return [f"{g}.{l}.{a}" for g, gs in spec["gateways"].items() for l in gs["logs"] for a in spec["arms"]]
+    return [f"{g}.{l}.{a}" for g, gs in spec["gateways"].items() for l, lc in gs["logs"].items()
+            for a in lc.get("arms", spec["arms"])]
 
 
 def parse_cell(spec, cell):
@@ -34,6 +38,24 @@ def parse_cell(spec, cell):
 def draw(seed):
     rng = random.Random(seed)
     return {"N": rng.randint(1, 30), "M": rng.randint(0, 40), "k": rng.choice([1, 4])}
+
+
+def cell_draw(cell, phase, index, drawer=draw):
+    """Draw number `index` of a cell and phase, from seeds r24|<phase>|<cell>|<j> (protocol section 5).
+    A draw identical to an earlier accepted draw of the same cell and phase is skipped and redrawn."""
+    seen, j, skipped = set(), 0, []
+    while True:
+        seed = f"r24|{phase}|{cell}|{j}"
+        d = drawer(seed)
+        j += 1
+        key = (d["N"], d["M"], d["k"])
+        if key in seen:
+            skipped.append(seed)
+            continue
+        if len(seen) == index:
+            return {"seed": seed, "draw": d, "skipped": skipped}
+        seen.add(key)
+        skipped = []
 
 
 def load_gate(getload=os.getloadavg, sleep=time.sleep, limit=LOAD_LIMIT, max_waits=90, interval=20):
@@ -75,7 +97,7 @@ def sh(args, check=True, **kw):
 
 
 def teardown():
-    sh(["docker", "rm", "-f", STUB, GW, "r24-drv-A", "r24-drv-B", "r24-egress"], check=False)
+    sh(["docker", "rm", "-f", STUB, GW, "r24-drv-A", "r24-drv-B", "r24-egress", "r24-scrape"], check=False)
     sh(["docker", "network", "rm", NET], check=False)
 
 
@@ -108,17 +130,19 @@ def cf_register(rec):
     return f"http://{GW}:4444/servers/{sid}/mcp", "Bearer " + tok
 
 
-def main_run(cell, seed, spec):
+def main_run(cell, index, phase, spec):
     gw, logc, arm = parse_cell(spec, cell)
     gname, lname = cell.split(".")[:2]
-    d = draw(seed)
+    cd = cell_draw(cell, phase, index)
+    seed, d = cd["seed"], cd["draw"]
     d["k_applied"] = d["k"] if arm in ("kill", "term", "none") else 0  # planned restart: nothing in flight
-    run_id = f"{cell}-s{seed}-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}"
+    run_id = f"{cell}-{phase}{index}-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}"
     R = os.path.abspath(os.path.join(os.environ.get("R24_RAW", os.path.join(ROOT, "runs", "raw")), run_id))
     for sub in ("", "gwlog", "data"):
         os.makedirs(os.path.join(R, sub), exist_ok=True)
         os.chmod(os.path.join(R, sub), 0o777)  # gateway images run as other uids
-    rec = {"run_id": run_id, "cell": cell, "gateway": gname, "log": lname, "arm": arm, "seed": seed, "draw": d,
+    rec = {"run_id": run_id, "cell": cell, "gateway": gname, "log": lname, "arm": arm, "phase": phase, "index": index,
+           "seed": seed, "seeds_skipped": cd["skipped"], "draw": d,
            "hold_s": spec["hold_s"], "commit": git_state(), "protocol_sha256": None,
            "images": {"gateway": gw["image"], "python": spec["python_image"]},
            "memory": gw.get("memory", "256m"), "memory_reason": gw.get("memory_reason"),
@@ -141,7 +165,7 @@ def main_run(cell, seed, spec):
         denv = {"R24_AUTH": auth, "R24_TOOL": gw.get("tool", "record_note")}
         dmounts = [(os.path.join(ROOT, "harness", "driver.py"), "/app/driver.py", "ro"), (R, "/out", "rw")]
         drv = lambda ph, n, k, h: docker_run_args(f"r24-drv-{ph}", py, ro=True, detach=False, mounts=dmounts, env=denv,
-                                                  cmd=["python", "-I", "/app/driver.py", url, ph, str(n), str(k), str(h), str(seed)])
+                                                  cmd=["python", "-I", "/app/driver.py", url, ph, str(n), str(k), str(h), f"{phase}{index}"])
         rec["t"]["phase_a"] = time.time()
         pa = subprocess.Popen(drv("A", d["N"], d["k_applied"], hold), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         if arm in ("kill", "term"):
@@ -181,7 +205,13 @@ def main_run(cell, seed, spec):
             sh(["docker", "start", GW])
         rec["driver_b_out"] = sh(drv("B", d["M"], 0, 0), check=False, timeout=600).stdout[-2000:]
         time.sleep(1)
-        save_logs(os.path.join(R, "gw-all.log"))
+        save_logs(os.path.join(R, "gw-all.log"))  # before the scrape, so the scrape adds no line to the scored log
+        if gw.get("metrics_url"):
+            m = sh(docker_run_args("r24-scrape", py, ro=True, detach=False, cmd=["python", "-I", "-c",
+                   f"import urllib.request as u;print(u.urlopen({gw['metrics_url']!r},timeout=10).read().decode())"]), check=False)
+            with open(os.path.join(R, "metrics.txt"), "w") as f:
+                f.write(m.stdout if m.returncode == 0 else "")
+            rec["metrics_scrape"] = "ok" if m.returncode == 0 else f"failed: {m.stderr.strip()[-300:]}"
         rec["gw_restart_state"] = sh(["docker", "inspect", GW, "--format", "{{.RestartCount}} {{.State.StartedAt}}"]).stdout.strip()
         rec["status"] = "ok"
     except Exception as e:  # failed runs stay in the record (intention to test)
@@ -231,7 +261,8 @@ def egress_test(spec):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--cell")
-    ap.add_argument("--draw", type=int)
+    ap.add_argument("--draw", type=int, help="draw index within the cell and phase")
+    ap.add_argument("--phase", default="smoke", choices=["smoke", "pilot", "confirm"])
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--egress-test", action="store_true")
     a = ap.parse_args()
@@ -243,6 +274,6 @@ if __name__ == "__main__":
         print("egress-test:", "PASS (egress blocked)" if ok else "FAIL (egress reachable)")
         sys.exit(0 if ok else 1)
     elif a.cell and a.draw is not None:
-        sys.exit(0 if main_run(a.cell, a.draw, spec) else 1)
+        sys.exit(0 if main_run(a.cell, a.draw, a.phase, spec) else 1)
     else:
         ap.error("--cell and --draw are required")
