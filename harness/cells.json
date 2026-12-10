@@ -1,0 +1,44 @@
+{
+  "comment": "Cell id = <gateway>.<log config>.<restart arm>. Images pinned by digest (linux/amd64 manifests).",
+  "python_image": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "hold_s": 8,
+  "arms": ["kill", "term", "planned", "none"],
+  "gateways": {
+    "agw": {
+      "name": "agentgateway v1.8.1",
+      "image": "ghcr.io/agentgateway/agentgateway@sha256:d6298255637ec9712b02287d7eb097dc419dd2093b0946567714b51838b9b695",
+      "url": "http://r24-gw:3000/mcp",
+      "file_log": null,
+      "logs": {
+        "info": {"mounts": {"harness/gateways/agw-info.yaml": "/cfg/config.yaml"}, "args": ["-f", "/cfg/config.yaml"]},
+        "debug": {"mounts": {"harness/gateways/agw-debug.yaml": "/cfg/config.yaml"}, "args": ["-f", "/cfg/config.yaml"]}
+      }
+    },
+    "dmg": {
+      "name": "Docker MCP Gateway v0.44.3",
+      "image": "docker/mcp-gateway@sha256:4f935397bbd90049c41d6d0672a1a2eb116181ec1ffe63ea1e2df2fdee1d611f",
+      "url": "http://r24-gw:8811/mcp",
+      "auth": "Bearer r24synthetictoken",
+      "env": {"MCP_GATEWAY_AUTH_TOKEN": "r24synthetictoken", "DOCKER_MCP_ALLOW_INSECURE_REMOTE_URLS": "1"},
+      "file_log": "/gwlog/gw-file.log",
+      "logs": {
+        "logcalls": {"mounts": {"harness/gateways/dmg-catalog.yaml": "/root/.docker/mcp/catalogs/r24.yaml"},
+                     "args": ["--transport", "streaming", "--port", "8811", "--catalog", "/root/.docker/mcp/catalogs/r24.yaml",
+                              "--servers", "r24stub", "--static", "--secrets", "/dev/null", "--log-calls", "--log", "/gwlog/gw-file.log"]}
+      }
+    },
+    "cf": {
+      "name": "IBM ContextForge v1.1.2",
+      "image": "ghcr.io/ibm/mcp-context-forge@sha256:8431f933a05e87f93f43b626c3a398882f4c61e511b346a6becefa4fadb4071e",
+      "memory": "1g",
+      "memory_reason": "idle at INFO used 504 MiB in the R4 bring-up (docker stats), above the 256m default",
+      "env_file": "harness/gateways/contextforge.env",
+      "tool": "r24stub-record-note",
+      "file_log": "/gwlog/gw-file.log",
+      "logs": {
+        "default": {"env": {}},
+        "info": {"env": {"LOG_LEVEL": "INFO"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+registry:
+  r24stub:
+    description: inert stub
+    title: r24 stub
+    type: remote
+    remote:
+      transport_type: streamable-http
+      url: http://r24-stub:8000/mcp
