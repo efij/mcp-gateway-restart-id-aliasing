@@ -98,6 +98,13 @@ class TestIsolation(unittest.TestCase):
         self.assertFalse(run.egress_ok({"ip": b, "dns": b, "stub": b}))  # positive control failed: test proves nothing
         self.assertFalse(run.egress_ok({"ip": b, "dns": b}))
 
+    def test_wait_stub_polls_until_ready_then_gives_up(self):
+        seq, slept = iter([False, False, True]), []
+        run.wait_stub(check=lambda: next(seq), sleep=slept.append)
+        self.assertEqual(len(slept), 2)
+        with self.assertRaises(RuntimeError):
+            run.wait_stub(check=lambda: False, sleep=lambda s: None, tries=3)
+
 
 class TestFreeze(unittest.TestCase):
     def test_protocol_sha_is_file_sha(self):

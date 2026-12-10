@@ -52,6 +52,16 @@ def plan_step(state, target, max_extra=MAX_EXTRA):
             and s["next"] < target[c] + max_extra]
 
 
+def apply_result(s, ok, why):
+    """Update one cell's state. A draw the load gate never started is not a draw: it is retried
+    with the same index and does not count toward the 3-failure stop (protocol 12)."""
+    if "run not started" in why:
+        return
+    s["valid"] += ok
+    s["consec_fail"] = 0 if ok else s["consec_fail"] + 1
+    s["next"] += 1
+
+
 def run_one(cell, index, phase, raw):
     env = dict(os.environ, R24_RAW=raw)
     p = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "harness", "run.py"), "--cell", cell,
@@ -73,12 +83,10 @@ def batch(phase, raw, target):
             s = state[c]
             d, rec = run_one(c, s["next"], phase, raw)
             ok, why = validity(d, rec) if d else (False, rec["status"])
-            s["valid"] += ok
-            s["consec_fail"] = 0 if ok else s["consec_fail"] + 1
             row = {"cell": c, "index": s["next"], "run_id": rec.get("run_id"), "valid": ok, "reason": why,
                    "runtime_s": round(rec["t"]["end"] - rec["t"]["start"], 1) if "t" in rec else None,
                    "load1": rec.get("load", {}).get("load1"), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-            s["next"] += 1
+            apply_result(s, ok, why)
             with open(log, "a") as f:
                 f.write(json.dumps(row) + "\n")
             print(json.dumps(row), flush=True)

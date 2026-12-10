@@ -111,6 +111,19 @@ def git_state():
     return {"sha": sha, "dirty": bool(sh(["git", "-C", ROOT, "status", "--porcelain"]).stdout.strip())}
 
 
+STUB_PROBE = ["docker", "exec", STUB, "python", "-I", "-c", "import socket;socket.create_connection(('127.0.0.1',8000),2)"]
+
+
+def wait_stub(check=lambda: sh(STUB_PROBE, check=False).returncode == 0, sleep=time.sleep, tries=120):
+    """Block until the stub accepts TCP: under host load the gateway could start first and find no
+    upstream (pilot dmg.logcalls.term index 2, 'connection refused')."""
+    for _ in range(tries):
+        if check():
+            return
+        sleep(0.5)
+    raise RuntimeError("stub never listened")
+
+
 def protocol_sha256(path=os.path.join(ROOT, "docs", "protocol.md")):
     with open(path, "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()
@@ -174,6 +187,7 @@ def main_run(cell, index, phase, spec):
         sh(network_create_args())
         sh(docker_run_args(STUB, py, ro=True, mounts=[(os.path.join(ROOT, "harness", "stub_mcp.py"), "/app/stub_mcp.py", "ro"),
                                                       (R, "/out", "rw")], cmd=["python", "-I", "/app/stub_mcp.py", "8000"]))
+        wait_stub()
         mounts = [(os.path.join(ROOT, h), c, "ro") for h, c in logc.get("mounts", {}).items()]
         mounts += [(os.path.join(R, "gwlog"), "/gwlog", "rw"), (os.path.join(R, "data"), "/data", "rw")]
         env_file = os.path.join(ROOT, gw["env_file"]) if gw.get("env_file") else None
@@ -282,7 +296,7 @@ def egress_test(spec):
         sh(network_create_args())
         sh(docker_run_args(STUB, spec["python_image"], ro=True, mounts=[(os.path.join(ROOT, "harness", "stub_mcp.py"), "/app/stub_mcp.py", "ro")],
                            cmd=["python", "-I", "/app/stub_mcp.py", "8000"]))
-        time.sleep(2)
+        wait_stub()
         p = sh(docker_run_args("r24-egress", spec["python_image"], detach=False, ro=True,
                                cmd=["python", "-I", "-c", EGRESS]), check=False)
         print(p.stdout.strip() or p.stderr.strip())

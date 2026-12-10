@@ -51,6 +51,15 @@ class TestPlan(unittest.TestCase):
               "c": {"next": 12, "valid": 1, "consec_fail": 0}, "d": {"next": 3, "valid": 3, "consec_fail": 0}}
         self.assertEqual(batch.plan_step(st, {"a": 3, "b": 3, "c": 3, "d": 3}, max_extra=9), ["b"])
 
+    def test_load_gate_timeout_is_retried_not_failed(self):
+        s = {"next": 2, "valid": 1, "consec_fail": 2}
+        batch.apply_result(s, False, "failed: run.py exit 1: load 63.00 stayed above 10 for 90 waits; run not started")
+        self.assertEqual(s, {"next": 2, "valid": 1, "consec_fail": 2})
+        batch.apply_result(s, False, "phase A executed 3, expected 4")
+        self.assertEqual(s, {"next": 3, "valid": 1, "consec_fail": 3})
+        batch.apply_result(s, True, "valid")
+        self.assertEqual(s, {"next": 4, "valid": 2, "consec_fail": 0})
+
 
 if __name__ == "__main__":
     unittest.main()
