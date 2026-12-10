@@ -1,5 +1,5 @@
 """Join and loss scorers for one run directory (runs/raw/<run_id>/).
-Usage: python3 -I -m analysis.score <run_dir> [...]   (prints one JSON object per run)
+Usage: python3 -I analysis/score.py <run_dir> [...]   (prints one JSON object per run)
 
 Ground truth for pre/post: the first len(gw-pre.log) lines of gw-all.log were written before
 the restart (gw-pre.log is captured after the signal, before the start). The stub oracle
