@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="t d">
+<style>
+.s{fill:#ffffff}.t{fill:#191919}.m{fill:#666666}.g{stroke:#e6e6e6}.a{stroke:#666666}.b1{fill:#257de0}.o1{stroke:#257de0}.b2{fill:#f47230}.o2{stroke:#f47230}
+@media (prefers-color-scheme: dark){.s{fill:#191919}.t{fill:#efefef}.m{fill:#9c9c9c}.g{stroke:#333333}.a{stroke:#9c9c9c}.b1{fill:#338ced}.o1{stroke:#338ced}.b2{fill:#e76624}.o2{stroke:#e76624}}
+text{font:12px system-ui,-apple-system,Segoe UI,sans-serif}</style>
+<title id="t">In-flight calls missing from the gateway log</title>
+<desc id="d">Share of calls in flight at the signal that have no per-call line, per gateway, log config and signal.</desc>
+<rect class="s" width="640" height="380"/>
+<text class="t" x="16" y="24" style="font-weight:600;font-size:14px">agentgateway loses every in-flight call; the others log it before forwarding</text>
+<text class="m" x="16" y="42">In-flight calls with no per-call line in the gateway's own log, confirmatory draws</text>
+<text class="t" x="240" y="85" text-anchor="end">agentgateway debug, SIGKILL</text>
+<line class="g" x1="250" x2="530" y1="81" y2="81"/>
+<rect class="b1" x="250" y="73" width="280.0" height="16" rx="4"><title>agw.debug.kill: 69 of 69</title></rect>
+<text class="t" x="538.0" y="85">69 of 69</text>
+<text class="t" x="240" y="115" text-anchor="end">agentgateway debug, SIGTERM</text>
+<line class="g" x1="250" x2="530" y1="111" y2="111"/>
+<rect class="b1" x="250" y="103" width="280.0" height="16" rx="4"><title>agw.debug.term: 11 of 11</title></rect>
+<text class="t" x="538.0" y="115">11 of 11</text>
+<text class="t" x="240" y="145" text-anchor="end">agentgateway default, SIGKILL</text>
+<line class="g" x1="250" x2="530" y1="141" y2="141"/>
+<rect class="b1" x="250" y="133" width="280.0" height="16" rx="4"><title>agw.default.kill: 14 of 14</title></rect>
+<text class="t" x="538.0" y="145">14 of 14</text>
+<text class="t" x="240" y="175" text-anchor="end">agentgateway info, SIGKILL</text>
+<line class="g" x1="250" x2="530" y1="171" y2="171"/>
+<rect class="b1" x="250" y="163" width="280.0" height="16" rx="4"><title>agw.info.kill: 72 of 72</title></rect>
+<text class="t" x="538.0" y="175">72 of 72</text>
+<text class="t" x="240" y="205" text-anchor="end">agentgateway info, SIGTERM</text>
+<line class="g" x1="250" x2="530" y1="201" y2="201"/>
+<rect class="b1" x="250" y="193" width="280.0" height="16" rx="4"><title>agw.info.term: 14 of 14</title></rect>
+<text class="t" x="538.0" y="205">14 of 14</text>
+<text class="t" x="240" y="235" text-anchor="end">ContextForge info, SIGKILL</text>
+<line class="g" x1="250" x2="530" y1="231" y2="231"/>
+<text class="t" x="258.0" y="235">0 of 84</text>
+<text class="t" x="240" y="265" text-anchor="end">ContextForge info, SIGTERM</text>
+<line class="g" x1="250" x2="530" y1="261" y2="261"/>
+<text class="t" x="258.0" y="265">0 of 14</text>
+<text class="t" x="240" y="295" text-anchor="end">Docker MCP Gateway logcalls, SIGKILL</text>
+<line class="g" x1="250" x2="530" y1="291" y2="291"/>
+<text class="t" x="258.0" y="295">0 of 54</text>
+<text class="t" x="240" y="325" text-anchor="end">Docker MCP Gateway logcalls, SIGTERM</text>
+<line class="g" x1="250" x2="530" y1="321" y2="321"/>
+<text class="t" x="258.0" y="325">0 of 17</text>
+<line class="a" x1="250" x2="250" y1="66" y2="340"/>
+</svg>

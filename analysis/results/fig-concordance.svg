@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="t d">
+<style>
+.s{fill:#ffffff}.t{fill:#191919}.m{fill:#666666}.g{stroke:#e6e6e6}.a{stroke:#666666}.b1{fill:#257de0}.o1{stroke:#257de0}.b2{fill:#f47230}.o2{stroke:#f47230}
+@media (prefers-color-scheme: dark){.s{fill:#191919}.t{fill:#efefef}.m{fill:#9c9c9c}.g{stroke:#333333}.a{stroke:#9c9c9c}.b1{fill:#338ced}.o1{stroke:#338ced}.b2{fill:#e76624}.o2{stroke:#e76624}}
+text{font:12px system-ui,-apple-system,Segoe UI,sans-serif}</style>
+<title id="t">Rule concordance at global debug</title>
+<desc id="d">69 in-flight calls in 30 SIGKILL draws of agentgateway at global debug. A call is bound to a different session's line exactly when post-restart requests reach its id.</desc>
+<rect class="s" width="640" height="420"/>
+<text class="t" x="56" y="24" style="font-weight:600;font-size:14px">Wrong binding happens exactly where the counter catches up</text>
+<text class="m" x="56" y="42">agentgateway v1.8.1, global debug, SIGKILL; one mark per in-flight call (n = 69)</text>
+<line class="g" x1="56" x2="490.0" y1="368.0" y2="368.0"/>
+<text class="m" x="48" y="372.0" text-anchor="end">0</text>
+<text class="m" x="56.0" y="386" text-anchor="middle">0</text>
+<line class="g" x1="56" x2="490.0" y1="300.44444444444446" y2="300.44444444444446"/>
+<text class="m" x="48" y="304.44444444444446" text-anchor="end">10</text>
+<text class="m" x="152.44444444444446" y="386" text-anchor="middle">10</text>
+<line class="g" x1="56" x2="490.0" y1="232.88888888888889" y2="232.88888888888889"/>
+<text class="m" x="48" y="236.88888888888889" text-anchor="end">20</text>
+<text class="m" x="248.88888888888889" y="386" text-anchor="middle">20</text>
+<line class="g" x1="56" x2="490.0" y1="165.33333333333334" y2="165.33333333333334"/>
+<text class="m" x="48" y="169.33333333333334" text-anchor="end">30</text>
+<text class="m" x="345.3333333333333" y="386" text-anchor="middle">30</text>
+<line class="g" x1="56" x2="490.0" y1="97.77777777777777" y2="97.77777777777777"/>
+<text class="m" x="48" y="101.77777777777777" text-anchor="end">40</text>
+<text class="m" x="441.77777777777777" y="386" text-anchor="middle">40</text>
+<line class="a" x1="56.0" y1="368.0" x2="490.0" y2="64.0" stroke-dasharray="4 4"/>
+<text class="m" x="496.0" y="68.0">rule: y = x</text>
+<text class="m" x="273.0" y="408" text-anchor="middle">In-flight call id (N + 3 to N + 2 + k)</text>
+<text class="m" transform="translate(16 216.0) rotate(-90)" text-anchor="middle">Post-restart requests (M + 2)</text>
+<circle class="b1" cx="113.9" cy="199.1" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm1-20261210T110129Z: id 6, post-restart requests 25, bound (J2)</title></circle>
+<circle class="b1" cx="113.9" cy="104.5" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm6-20261210T163431Z: id 6, post-restart requests 39, bound (J2)</title></circle>
+<circle class="b1" cx="123.5" cy="307.2" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm5-20261210T163246Z: id 7, post-restart requests 9, bound (J2)</title></circle>
+<circle class="b1" cx="123.5" cy="232.9" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm23-20261210T170503Z: id 7, post-restart requests 20, bound (J2)</title></circle>
+<circle class="b1" cx="123.5" cy="131.6" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm4-20261210T162432Z: id 7, post-restart requests 35, bound (J2)</title></circle>
+<circle class="b1" cx="133.2" cy="131.6" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm4-20261210T162432Z: id 8, post-restart requests 35, bound (J2)</title></circle>
+<circle class="b1" cx="142.8" cy="131.6" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm4-20261210T162432Z: id 9, post-restart requests 35, bound (J2)</title></circle>
+<circle class="b1" cx="142.8" cy="104.5" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm29-20261210T171557Z: id 9, post-restart requests 39, bound (J2)</title></circle>
+<circle class="o2" cx="152.4" cy="354.5" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm25-20261210T170904Z: id 10, post-restart requests 2, not bound</title></circle>
+<circle class="b1" cx="152.4" cy="131.6" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm4-20261210T162432Z: id 10, post-restart requests 35, bound (J2)</title></circle>
+<circle class="b1" cx="152.4" cy="124.8" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm24-20261210T170720Z: id 10, post-restart requests 36, bound (J2)</title></circle>
+<circle class="o2" cx="162.1" cy="354.5" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm25-20261210T170904Z: id 11, post-restart requests 2, not bound</title></circle>
+<circle class="b1" cx="162.1" cy="280.2" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm14-20261210T164913Z: id 11, post-restart requests 13, bound (J2)</title></circle>
+<circle class="b1" cx="162.1" cy="124.8" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm24-20261210T170720Z: id 11, post-restart requests 36, bound (J2)</title></circle>
+<circle class="o2" cx="171.7" cy="354.5" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm25-20261210T170904Z: id 12, post-restart requests 2, not bound</title></circle>
+<circle class="b1" cx="171.7" cy="138.3" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm11-20261210T164340Z: id 12, post-restart requests 34, bound (J2)</title></circle>
+<circle class="b1" cx="171.7" cy="124.8" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm24-20261210T170720Z: id 12, post-restart requests 36, bound (J2)</title></circle>
+<circle class="o2" cx="181.4" cy="354.5" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm25-20261210T170904Z: id 13, post-restart requests 2, not bound</title></circle>
+<circle class="b1" cx="181.4" cy="138.3" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm11-20261210T164340Z: id 13, post-restart requests 34, bound (J2)</title></circle>
+<circle class="b1" cx="181.4" cy="124.8" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm24-20261210T170720Z: id 13, post-restart requests 36, bound (J2)</title></circle>
+<circle class="b1" cx="191.0" cy="138.3" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm11-20261210T164340Z: id 14, post-restart requests 34, bound (J2)</title></circle>
+<circle class="b1" cx="200.7" cy="138.3" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm11-20261210T164340Z: id 15, post-restart requests 34, bound (J2)</title></circle>
+<circle class="o2" cx="229.6" cy="300.4" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm28-20261210T171414Z: id 18, post-restart requests 10, not bound</title></circle>
+<circle class="o2" cx="239.2" cy="300.4" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm28-20261210T171414Z: id 19, post-restart requests 10, not bound</title></circle>
+<circle class="o2" cx="248.9" cy="334.2" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm21-20261210T170142Z: id 20, post-restart requests 5, not bound</title></circle>
+<circle class="o2" cx="248.9" cy="334.2" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm22-20261210T170324Z: id 20, post-restart requests 5, not bound</title></circle>
+<circle class="o2" cx="248.9" cy="300.4" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm28-20261210T171414Z: id 20, post-restart requests 10, not bound</title></circle>
+<circle class="o2" cx="248.9" cy="259.9" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm12-20261210T164528Z: id 20, post-restart requests 16, not bound</title></circle>
+<circle class="o2" cx="258.5" cy="334.2" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm22-20261210T170324Z: id 21, post-restart requests 5, not bound</title></circle>
+<circle class="o2" cx="258.5" cy="314.0" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm0-20261210T093505Z: id 21, post-restart requests 8, not bound</title></circle>
+<circle class="o2" cx="258.5" cy="300.4" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm28-20261210T171414Z: id 21, post-restart requests 10, not bound</title></circle>
+<circle class="b1" cx="258.5" cy="205.9" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm13-20261210T164731Z: id 21, post-restart requests 24, bound (J2)</title></circle>
+<circle class="b1" cx="258.5" cy="97.8" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm20-20261210T165959Z: id 21, post-restart requests 40, bound (J2)</title></circle>
+<circle class="o2" cx="268.2" cy="334.2" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm22-20261210T170324Z: id 22, post-restart requests 5, not bound</title></circle>
+<circle class="o2" cx="268.2" cy="226.1" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm2-20261210T160416Z: id 22, post-restart requests 21, not bound</title></circle>
+<circle class="b1" cx="268.2" cy="212.6" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm10-20261210T164155Z: id 22, post-restart requests 23, bound (J2)</title></circle>
+<circle class="b1" cx="268.2" cy="97.8" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm20-20261210T165959Z: id 22, post-restart requests 40, bound (J2)</title></circle>
+<circle class="o2" cx="277.8" cy="334.2" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm22-20261210T170324Z: id 23, post-restart requests 5, not bound</title></circle>
+<circle class="o2" cx="277.8" cy="300.4" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm17-20261210T165445Z: id 23, post-restart requests 10, not bound</title></circle>
+<circle class="o2" cx="277.8" cy="226.1" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm2-20261210T160416Z: id 23, post-restart requests 21, not bound</title></circle>
+<circle class="b1" cx="277.8" cy="212.6" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm10-20261210T164155Z: id 23, post-restart requests 23, bound (J2)</title></circle>
+<circle class="b1" cx="277.8" cy="97.8" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm20-20261210T165959Z: id 23, post-restart requests 40, bound (J2)</title></circle>
+<circle class="o2" cx="287.5" cy="226.1" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm2-20261210T160416Z: id 24, post-restart requests 21, not bound</title></circle>
+<circle class="o2" cx="287.5" cy="212.6" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm10-20261210T164155Z: id 24, post-restart requests 23, not bound</title></circle>
+<circle class="b1" cx="287.5" cy="97.8" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm20-20261210T165959Z: id 24, post-restart requests 40, bound (J2)</title></circle>
+<circle class="o2" cx="297.1" cy="226.1" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm2-20261210T160416Z: id 25, post-restart requests 21, not bound</title></circle>
+<circle class="o2" cx="297.1" cy="212.6" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm10-20261210T164155Z: id 25, post-restart requests 23, not bound</title></circle>
+<circle class="b1" cx="297.1" cy="91.0" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm8-20261210T163829Z: id 25, post-restart requests 41, bound (J2)</title></circle>
+<circle class="o2" cx="335.7" cy="205.9" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm19-20261210T165815Z: id 29, post-restart requests 24, not bound</title></circle>
+<circle class="o2" cx="335.7" cy="178.8" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm16-20261210T165258Z: id 29, post-restart requests 28, not bound</title></circle>
+<circle class="o2" cx="345.3" cy="178.8" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm16-20261210T165258Z: id 30, post-restart requests 28, not bound</title></circle>
+<circle class="o2" cx="355.0" cy="354.5" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm26-20261210T171047Z: id 31, post-restart requests 2, not bound</title></circle>
+<circle class="o2" cx="355.0" cy="178.8" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm16-20261210T165258Z: id 31, post-restart requests 28, not bound</title></circle>
+<circle class="o2" cx="364.6" cy="327.5" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm9-20261210T164014Z: id 32, post-restart requests 6, not bound</title></circle>
+<circle class="o2" cx="364.6" cy="300.4" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm18-20261210T165629Z: id 32, post-restart requests 10, not bound</title></circle>
+<circle class="o2" cx="364.6" cy="246.4" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm27-20261210T171233Z: id 32, post-restart requests 18, not bound</title></circle>
+<circle class="o2" cx="364.6" cy="178.8" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm16-20261210T165258Z: id 32, post-restart requests 28, not bound</title></circle>
+<circle class="b1" cx="364.6" cy="118.0" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm3-20261210T161512Z: id 32, post-restart requests 37, bound (J2)</title></circle>
+<circle class="b1" cx="364.6" cy="84.3" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm7-20261210T163641Z: id 32, post-restart requests 42, bound (J2)</title></circle>
+<circle class="o2" cx="374.3" cy="327.5" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm9-20261210T164014Z: id 33, post-restart requests 6, not bound</title></circle>
+<circle class="o2" cx="374.3" cy="192.4" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm15-20261210T165105Z: id 33, post-restart requests 26, not bound</title></circle>
+<circle class="b1" cx="374.3" cy="118.0" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm3-20261210T161512Z: id 33, post-restart requests 37, bound (J2)</title></circle>
+<circle class="o2" cx="383.9" cy="327.5" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm9-20261210T164014Z: id 34, post-restart requests 6, not bound</title></circle>
+<circle class="o2" cx="383.9" cy="192.4" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm15-20261210T165105Z: id 34, post-restart requests 26, not bound</title></circle>
+<circle class="b1" cx="383.9" cy="118.0" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm3-20261210T161512Z: id 34, post-restart requests 37, bound (J2)</title></circle>
+<circle class="o2" cx="393.6" cy="327.5" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm9-20261210T164014Z: id 35, post-restart requests 6, not bound</title></circle>
+<circle class="o2" cx="393.6" cy="192.4" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm15-20261210T165105Z: id 35, post-restart requests 26, not bound</title></circle>
+<circle class="b1" cx="393.6" cy="118.0" r="5" stroke-width="2" stroke="none"><title>agw.debug.kill-confirm3-20261210T161512Z: id 35, post-restart requests 37, bound (J2)</title></circle>
+<circle class="o2" cx="403.2" cy="192.4" r="5" fill="none" stroke-width="2"><title>agw.debug.kill-confirm15-20261210T165105Z: id 36, post-restart requests 26, not bound</title></circle>
+<circle class="b1" cx="506" cy="112" r="5"/><text class="t" x="518" y="116">bound (J2): 31</text>
+<circle class="o2" cx="506" cy="134" r="5" fill="none" stroke-width="2"/><text class="t" x="518" y="138">not bound: 38</text>
+</svg>

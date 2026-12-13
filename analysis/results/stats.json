@@ -1,0 +1,820 @@
+{
+ "H-alias": {
+  "cell": "agw.debug.kill",
+  "concordant": {
+   "n": 30,
+   "wilson95": [
+    0.886487,
+    1.0
+   ],
+   "x": 30
+  },
+  "connection_id_equals_request_id_j2": 30,
+  "draws_with_j2": 15,
+  "inflight_calls": 69,
+  "j2_ids_observed": 31,
+  "j2_ids_predicted": 31,
+  "mismatch": {
+   "n": 30,
+   "wilson95": [
+    0.0,
+    0.113513
+   ],
+   "x": 0
+  },
+  "qualifier": "at global debug"
+ },
+ "H-disamb": {
+  "D1": {
+   "available": {
+    "n": 31,
+    "wilson95": [
+     0.889745,
+     1.0
+    ],
+    "x": 31
+   },
+   "exposes": {
+    "n": 31,
+    "wilson95": [
+     0.889745,
+     1.0
+    ],
+    "x": 31
+   }
+  },
+  "D2": {
+   "available": {
+    "n": 31,
+    "wilson95": [
+     0.889745,
+     1.0
+    ],
+    "x": 31
+   },
+   "exposes": {
+    "n": 31,
+    "wilson95": [
+     0.889745,
+     1.0
+    ],
+    "x": 31
+   }
+  },
+  "D3": {
+   "available": {
+    "n": 31,
+    "wilson95": [
+     0.889745,
+     1.0
+    ],
+    "x": 31
+   },
+   "exposes": {
+    "n": 31,
+    "wilson95": [
+     0.889745,
+     1.0
+    ],
+    "x": 31
+   }
+  },
+  "D4": {
+   "available": {
+    "n": 31,
+    "wilson95": [
+     0.889745,
+     1.0
+    ],
+    "x": 31
+   },
+   "exposes": {
+    "n": 31,
+    "wilson95": [
+     0.0,
+     0.110255
+    ],
+    "x": 0
+   }
+  },
+  "wrong_bindings": 31
+ },
+ "H-info": {
+  "cell": "agw.info.kill",
+  "draws_j1_access_eq_min_N_M_plus_2": {
+   "n": 30,
+   "wilson95": [
+    0.886487,
+    1.0
+   ],
+   "x": 30
+  },
+  "draws_j1_access_gt0": {
+   "n": 30,
+   "wilson95": [
+    0.886487,
+    1.0
+   ],
+   "x": 30
+  },
+  "draws_j2_zero_connection": {
+   "n": 30,
+   "wilson95": [
+    0.886487,
+    1.0
+   ],
+   "x": 30
+  },
+  "draws_j2_zero_request": {
+   "n": 30,
+   "wilson95": [
+    0.886487,
+    1.0
+   ],
+   "x": 30
+  },
+  "j1_access_connection_total": 437,
+  "j1_access_total": 437
+ },
+ "H-leak": {
+  "agw": {
+   "draws_metrics_scraped": 95,
+   "draws_metrics_with_id": 0,
+   "response_headers": [],
+   "trace_sink": "not configured (docs/harness.md)",
+   "upstream_headers": []
+  },
+  "cf": {
+   "draws_metrics_scraped": 0,
+   "draws_metrics_with_id": 0,
+   "response_headers": [
+    "x-correlation-id"
+   ],
+   "trace_sink": "not configured (docs/harness.md)",
+   "upstream_headers": [
+    "x-correlation-id"
+   ]
+  },
+  "dmg": {
+   "draws_metrics_scraped": 0,
+   "draws_metrics_with_id": 0,
+   "response_headers": [],
+   "trace_sink": "not configured (docs/harness.md)",
+   "upstream_headers": []
+  }
+ },
+ "H-loss": {
+  "agw.debug.kill": {
+   "config_no_line": 0,
+   "draws": 30,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 69,
+   "inflight_lost_share": {
+    "n": 69,
+    "wilson95": [
+     0.947263,
+     1.0
+    ],
+    "x": 69
+   },
+   "loss_post": 0,
+   "loss_pre": 69,
+   "missing_completions": null,
+   "never_written_pre": 69,
+   "written_but_lost_pre": 0
+  },
+  "agw.debug.none": {
+   "config_no_line": 0,
+   "draws": 5,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 0,
+   "inflight_lost_share": null,
+   "loss_post": 0,
+   "loss_pre": 0,
+   "missing_completions": null,
+   "never_written_pre": 0,
+   "written_but_lost_pre": 0
+  },
+  "agw.debug.planned": {
+   "config_no_line": 0,
+   "draws": 5,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 0,
+   "inflight_lost_share": null,
+   "loss_post": 0,
+   "loss_pre": 0,
+   "missing_completions": null,
+   "never_written_pre": 0,
+   "written_but_lost_pre": 0
+  },
+  "agw.debug.term": {
+   "config_no_line": 0,
+   "draws": 5,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 11,
+   "inflight_lost_share": {
+    "n": 11,
+    "wilson95": [
+     0.741167,
+     1.0
+    ],
+    "x": 11
+   },
+   "loss_post": 0,
+   "loss_pre": 11,
+   "missing_completions": null,
+   "never_written_pre": 11,
+   "written_but_lost_pre": 0
+  },
+  "agw.default.kill": {
+   "config_no_line": 0,
+   "draws": 5,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 14,
+   "inflight_lost_share": {
+    "n": 14,
+    "wilson95": [
+     0.784689,
+     1.0
+    ],
+    "x": 14
+   },
+   "loss_post": 0,
+   "loss_pre": 14,
+   "missing_completions": null,
+   "never_written_pre": 14,
+   "written_but_lost_pre": 0
+  },
+  "agw.info.kill": {
+   "config_no_line": 0,
+   "draws": 30,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 72,
+   "inflight_lost_share": {
+    "n": 72,
+    "wilson95": [
+     0.949349,
+     1.0
+    ],
+    "x": 72
+   },
+   "loss_post": 0,
+   "loss_pre": 72,
+   "missing_completions": null,
+   "never_written_pre": 72,
+   "written_but_lost_pre": 0
+  },
+  "agw.info.none": {
+   "config_no_line": 0,
+   "draws": 5,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 0,
+   "inflight_lost_share": null,
+   "loss_post": 0,
+   "loss_pre": 0,
+   "missing_completions": null,
+   "never_written_pre": 0,
+   "written_but_lost_pre": 0
+  },
+  "agw.info.planned": {
+   "config_no_line": 0,
+   "draws": 5,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 0,
+   "inflight_lost_share": null,
+   "loss_post": 0,
+   "loss_pre": 0,
+   "missing_completions": null,
+   "never_written_pre": 0,
+   "written_but_lost_pre": 0
+  },
+  "agw.info.term": {
+   "config_no_line": 0,
+   "draws": 5,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 14,
+   "inflight_lost_share": {
+    "n": 14,
+    "wilson95": [
+     0.784689,
+     1.0
+    ],
+    "x": 14
+   },
+   "loss_post": 0,
+   "loss_pre": 14,
+   "missing_completions": null,
+   "never_written_pre": 14,
+   "written_but_lost_pre": 0
+  },
+  "cf.default.kill": {
+   "config_no_line": 232,
+   "draws": 5,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 8,
+   "inflight_lost_share": null,
+   "loss_post": 141,
+   "loss_pre": 91,
+   "missing_completions": 0,
+   "never_written_pre": 0,
+   "written_but_lost_pre": 0
+  },
+  "cf.info.kill": {
+   "config_no_line": 0,
+   "draws": 30,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 84,
+   "inflight_lost_share": {
+    "n": 84,
+    "wilson95": [
+     0.0,
+     0.043732
+    ],
+    "x": 0
+   },
+   "loss_post": 0,
+   "loss_pre": 0,
+   "missing_completions": 84,
+   "never_written_pre": 0,
+   "written_but_lost_pre": 0
+  },
+  "cf.info.none": {
+   "config_no_line": 0,
+   "draws": 5,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 0,
+   "inflight_lost_share": null,
+   "loss_post": 0,
+   "loss_pre": 0,
+   "missing_completions": 0,
+   "never_written_pre": 0,
+   "written_but_lost_pre": 0
+  },
+  "cf.info.planned": {
+   "config_no_line": 0,
+   "draws": 5,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 0,
+   "inflight_lost_share": null,
+   "loss_post": 0,
+   "loss_pre": 0,
+   "missing_completions": 0,
+   "never_written_pre": 0,
+   "written_but_lost_pre": 0
+  },
+  "cf.info.term": {
+   "config_no_line": 0,
+   "draws": 5,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 14,
+   "inflight_lost_share": {
+    "n": 14,
+    "wilson95": [
+     0.0,
+     0.215311
+    ],
+    "x": 0
+   },
+   "loss_post": 0,
+   "loss_pre": 0,
+   "missing_completions": 0,
+   "never_written_pre": 0,
+   "written_but_lost_pre": 0
+  },
+  "dmg.logcalls.kill": {
+   "config_no_line": 0,
+   "draws": 30,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 54,
+   "inflight_lost_share": {
+    "n": 54,
+    "wilson95": [
+     0.0,
+     0.066414
+    ],
+    "x": 0
+   },
+   "loss_post": 0,
+   "loss_pre": 0,
+   "missing_completions": 54,
+   "never_written_pre": 0,
+   "written_but_lost_pre": 0
+  },
+  "dmg.logcalls.none": {
+   "config_no_line": 0,
+   "draws": 5,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 0,
+   "inflight_lost_share": null,
+   "loss_post": 0,
+   "loss_pre": 0,
+   "missing_completions": 0,
+   "never_written_pre": 0,
+   "written_but_lost_pre": 0
+  },
+  "dmg.logcalls.planned": {
+   "config_no_line": 0,
+   "draws": 5,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 0,
+   "inflight_lost_share": null,
+   "loss_post": 0,
+   "loss_pre": 0,
+   "missing_completions": 0,
+   "never_written_pre": 0,
+   "written_but_lost_pre": 0
+  },
+  "dmg.logcalls.term": {
+   "config_no_line": 0,
+   "draws": 5,
+   "draws_loss_and_extra": 0,
+   "extra_post": 0,
+   "extra_pre": 0,
+   "inflight_calls": 17,
+   "inflight_lost_share": {
+    "n": 17,
+    "wilson95": [
+     0.0,
+     0.184318
+    ],
+    "x": 0
+   },
+   "loss_post": 0,
+   "loss_pre": 0,
+   "missing_completions": 10,
+   "never_written_pre": 0,
+   "written_but_lost_pre": 0
+  }
+ },
+ "H-sinks": {
+  "agw": {
+   "docker_logs": {
+    "draws_restart_lines_as_arm": 95,
+    "draws_timestamped": 95,
+    "draws_with_sink": 95
+   },
+   "file": {
+    "draws_restart_lines_as_arm": 0,
+    "draws_timestamped": 0,
+    "draws_with_sink": 0
+   }
+  },
+  "cf": {
+   "docker_logs": {
+    "draws_restart_lines_as_arm": 45,
+    "draws_timestamped": 45,
+    "draws_with_sink": 50
+   },
+   "file": {
+    "draws_restart_lines_as_arm": 45,
+    "draws_timestamped": 45,
+    "draws_with_sink": 50
+   }
+  },
+  "dmg": {
+   "docker_logs": {
+    "draws_restart_lines_as_arm": 45,
+    "draws_timestamped": 0,
+    "draws_with_sink": 45
+   },
+   "file": {
+    "draws_restart_lines_as_arm": 45,
+    "draws_timestamped": 0,
+    "draws_with_sink": 45
+   }
+  }
+ },
+ "attempts": 190,
+ "m2_check": {
+  "n": 95,
+  "wilson95": [
+   0.961135,
+   1.0
+  ],
+  "x": 95
+ },
+ "reissue_derived": {
+  "bindings": 31,
+  "per_binding": [
+   {
+    "id": 6,
+    "post_rate_per_s": 16.03,
+    "rank": 6,
+    "run": "agw.debug.kill-confirm1-20261210T110129Z",
+    "seconds_after_restart": 3.319
+   },
+   {
+    "id": 22,
+    "post_rate_per_s": 19.3,
+    "rank": 22,
+    "run": "agw.debug.kill-confirm10-20261210T164155Z",
+    "seconds_after_restart": 2.683
+   },
+   {
+    "id": 23,
+    "post_rate_per_s": 19.3,
+    "rank": 23,
+    "run": "agw.debug.kill-confirm10-20261210T164155Z",
+    "seconds_after_restart": 2.731
+   },
+   {
+    "id": 12,
+    "post_rate_per_s": 16.48,
+    "rank": 12,
+    "run": "agw.debug.kill-confirm11-20261210T164340Z",
+    "seconds_after_restart": 2.36
+   },
+   {
+    "id": 13,
+    "post_rate_per_s": 16.48,
+    "rank": 13,
+    "run": "agw.debug.kill-confirm11-20261210T164340Z",
+    "seconds_after_restart": 2.403
+   },
+   {
+    "id": 14,
+    "post_rate_per_s": 16.48,
+    "rank": 14,
+    "run": "agw.debug.kill-confirm11-20261210T164340Z",
+    "seconds_after_restart": 2.484
+   },
+   {
+    "id": 15,
+    "post_rate_per_s": 16.48,
+    "rank": 15,
+    "run": "agw.debug.kill-confirm11-20261210T164340Z",
+    "seconds_after_restart": 2.544
+   },
+   {
+    "id": 21,
+    "post_rate_per_s": 19.43,
+    "rank": 21,
+    "run": "agw.debug.kill-confirm13-20261210T164731Z",
+    "seconds_after_restart": 2.538
+   },
+   {
+    "id": 11,
+    "post_rate_per_s": 18.96,
+    "rank": 11,
+    "run": "agw.debug.kill-confirm14-20261210T164913Z",
+    "seconds_after_restart": 2.051
+   },
+   {
+    "id": 21,
+    "post_rate_per_s": 17.42,
+    "rank": 21,
+    "run": "agw.debug.kill-confirm20-20261210T165959Z",
+    "seconds_after_restart": 2.828
+   },
+   {
+    "id": 22,
+    "post_rate_per_s": 17.42,
+    "rank": 22,
+    "run": "agw.debug.kill-confirm20-20261210T165959Z",
+    "seconds_after_restart": 2.889
+   },
+   {
+    "id": 23,
+    "post_rate_per_s": 17.42,
+    "rank": 23,
+    "run": "agw.debug.kill-confirm20-20261210T165959Z",
+    "seconds_after_restart": 2.946
+   },
+   {
+    "id": 24,
+    "post_rate_per_s": 17.42,
+    "rank": 24,
+    "run": "agw.debug.kill-confirm20-20261210T165959Z",
+    "seconds_after_restart": 3.009
+   },
+   {
+    "id": 7,
+    "post_rate_per_s": 18.4,
+    "rank": 7,
+    "run": "agw.debug.kill-confirm23-20261210T170503Z",
+    "seconds_after_restart": 1.875
+   },
+   {
+    "id": 10,
+    "post_rate_per_s": 18.83,
+    "rank": 10,
+    "run": "agw.debug.kill-confirm24-20261210T170720Z",
+    "seconds_after_restart": 1.975
+   },
+   {
+    "id": 11,
+    "post_rate_per_s": 18.83,
+    "rank": 11,
+    "run": "agw.debug.kill-confirm24-20261210T170720Z",
+    "seconds_after_restart": 2.038
+   },
+   {
+    "id": 12,
+    "post_rate_per_s": 18.83,
+    "rank": 12,
+    "run": "agw.debug.kill-confirm24-20261210T170720Z",
+    "seconds_after_restart": 2.095
+   },
+   {
+    "id": 13,
+    "post_rate_per_s": 18.83,
+    "rank": 13,
+    "run": "agw.debug.kill-confirm24-20261210T170720Z",
+    "seconds_after_restart": 2.149
+   },
+   {
+    "id": 9,
+    "post_rate_per_s": 18.99,
+    "rank": 9,
+    "run": "agw.debug.kill-confirm29-20261210T171557Z",
+    "seconds_after_restart": 1.914
+   },
+   {
+    "id": 32,
+    "post_rate_per_s": 18.28,
+    "rank": 32,
+    "run": "agw.debug.kill-confirm3-20261210T161512Z",
+    "seconds_after_restart": 3.228
+   },
+   {
+    "id": 33,
+    "post_rate_per_s": 18.28,
+    "rank": 33,
+    "run": "agw.debug.kill-confirm3-20261210T161512Z",
+    "seconds_after_restart": 3.284
+   },
+   {
+    "id": 34,
+    "post_rate_per_s": 18.28,
+    "rank": 34,
+    "run": "agw.debug.kill-confirm3-20261210T161512Z",
+    "seconds_after_restart": 3.339
+   },
+   {
+    "id": 35,
+    "post_rate_per_s": 18.28,
+    "rank": 35,
+    "run": "agw.debug.kill-confirm3-20261210T161512Z",
+    "seconds_after_restart": 3.394
+   },
+   {
+    "id": 7,
+    "post_rate_per_s": 18.06,
+    "rank": 7,
+    "run": "agw.debug.kill-confirm4-20261210T162432Z",
+    "seconds_after_restart": 2.051
+   },
+   {
+    "id": 8,
+    "post_rate_per_s": 18.06,
+    "rank": 8,
+    "run": "agw.debug.kill-confirm4-20261210T162432Z",
+    "seconds_after_restart": 2.111
+   },
+   {
+    "id": 9,
+    "post_rate_per_s": 18.06,
+    "rank": 9,
+    "run": "agw.debug.kill-confirm4-20261210T162432Z",
+    "seconds_after_restart": 2.169
+   },
+   {
+    "id": 10,
+    "post_rate_per_s": 18.06,
+    "rank": 10,
+    "run": "agw.debug.kill-confirm4-20261210T162432Z",
+    "seconds_after_restart": 2.236
+   },
+   {
+    "id": 7,
+    "post_rate_per_s": 21.54,
+    "rank": 7,
+    "run": "agw.debug.kill-confirm5-20261210T163246Z",
+    "seconds_after_restart": 2.05
+   },
+   {
+    "id": 6,
+    "post_rate_per_s": 17.86,
+    "rank": 6,
+    "run": "agw.debug.kill-confirm6-20261210T163431Z",
+    "seconds_after_restart": 1.9
+   },
+   {
+    "id": 32,
+    "post_rate_per_s": 18.84,
+    "rank": 32,
+    "run": "agw.debug.kill-confirm7-20261210T163641Z",
+    "seconds_after_restart": 3.982
+   },
+   {
+    "id": 25,
+    "post_rate_per_s": 17.94,
+    "rank": 25,
+    "run": "agw.debug.kill-confirm8-20261210T163829Z",
+    "seconds_after_restart": 3.201
+   }
+  ],
+  "rank_equals_id": 31,
+  "seconds_after_restart_median": 2.484
+ },
+ "secondary": {
+  "agw.debug.kill": {
+   "j1_access": 404,
+   "j2_ids": 31,
+   "j3": 0,
+   "j4a": 0,
+   "j4b": 0
+  },
+  "agw.debug.none": {
+   "j1_access": 0,
+   "j2_ids": 0,
+   "j3": 0,
+   "j4a": 0,
+   "j4b": 0
+  },
+  "agw.debug.planned": {
+   "j1_access": 63,
+   "j2_ids": 0,
+   "j3": 0,
+   "j4a": 0,
+   "j4b": 0
+  },
+  "agw.debug.term": {
+   "j1_access": 63,
+   "j2_ids": 9,
+   "j3": 0,
+   "j4a": 0,
+   "j4b": 0
+  },
+  "agw.default.kill": {
+   "j1_access": 0,
+   "j2_ids": 0,
+   "j3": 0,
+   "j4a": 0,
+   "j4b": 0
+  },
+  "agw.info.kill": {
+   "j1_access": 437,
+   "j2_ids": 0,
+   "j3": 0,
+   "j4a": 0,
+   "j4b": 0
+  },
+  "agw.info.none": {
+   "j1_access": 0,
+   "j2_ids": 0,
+   "j3": 0,
+   "j4a": 0,
+   "j4b": 0
+  },
+  "agw.info.planned": {
+   "j1_access": 68,
+   "j2_ids": 0,
+   "j3": 0,
+   "j4a": 0,
+   "j4b": 0
+  },
+  "agw.info.term": {
+   "j1_access": 61,
+   "j2_ids": 0,
+   "j3": 0,
+   "j4a": 0,
+   "j4b": 0
+  }
+ },
+ "valid_draws": 190
+}

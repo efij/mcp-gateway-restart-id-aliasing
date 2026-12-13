@@ -1,0 +1,100 @@
+{
+ "by_k": {
+  "agw.debug.kill": {
+   "1": {
+    "draws": 17,
+    "j2_ids": 9,
+    "loss_pre": 17,
+    "missing_completions": 0
+   },
+   "4": {
+    "draws": 13,
+    "j2_ids": 22,
+    "loss_pre": 52,
+    "missing_completions": 0
+   }
+  },
+  "agw.info.kill": {
+   "1": {
+    "draws": 16,
+    "j2_ids": 0,
+    "loss_pre": 16,
+    "missing_completions": 0
+   },
+   "4": {
+    "draws": 14,
+    "j2_ids": 0,
+    "loss_pre": 56,
+    "missing_completions": 0
+   }
+  },
+  "cf.info.kill": {
+   "1": {
+    "draws": 12,
+    "j2_ids": 0,
+    "loss_pre": 0,
+    "missing_completions": 12
+   },
+   "4": {
+    "draws": 18,
+    "j2_ids": 0,
+    "loss_pre": 0,
+    "missing_completions": 72
+   }
+  },
+  "dmg.logcalls.kill": {
+   "1": {
+    "draws": 22,
+    "j2_ids": 0,
+    "loss_pre": 0,
+    "missing_completions": 22
+   },
+   "4": {
+    "draws": 8,
+    "j2_ids": 0,
+    "loss_pre": 0,
+    "missing_completions": 32
+   }
+  }
+ },
+ "no_load_wait": {
+  "agw.debug.kill_concordant": {
+   "n": 27,
+   "wilson95": [
+    0.875445,
+    1.0
+   ],
+   "x": 27
+  },
+  "kill_cells_lost_of_inflight": {
+   "agw.debug.kill": [
+    63,
+    63
+   ],
+   "agw.info.kill": [
+    67,
+    67
+   ],
+   "cf.info.kill": [
+    0,
+    74
+   ],
+   "dmg.logcalls.kill": [
+    0,
+    49
+   ]
+  }
+ },
+ "tau": {
+  "0.5": {
+   "D2_available": 31,
+   "D2_exposes": 31,
+   "j4b_wrong": 0
+  },
+  "2.0": {
+   "D2_available": 31,
+   "D2_exposes": 31,
+   "j4b_wrong": 0
+  }
+ }
+}

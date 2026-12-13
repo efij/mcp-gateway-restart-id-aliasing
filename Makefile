@@ -31,9 +31,18 @@ confirm: egress-test
 manifest:
 	$(PY) harness/batch.py --manifest $(RAW)/confirm > runs/manifest.csv
 
-# Placeholder until R7: analysis over the frozen confirmatory runs goes here.
+# R7: score every confirmatory draw from the committed input bundle with the frozen scorers, then tables,
+# Wilson intervals, sensitivity and figures. Offline, stdlib only; outputs in analysis/results/ with SHA256SUMS.
+BUILD := build/confirm
+OUT := analysis/results
 report:
-	@echo "report: not implemented before the protocol freeze (R7)"; exit 1
+	rm -rf $(BUILD) && mkdir -p $(BUILD) $(OUT)
+	tar -xzf runs/confirm-inputs.tar.gz -C $(BUILD)
+	cd $(BUILD) && LC_ALL=C $(PY) $(CURDIR)/analysis/score.py $$(LC_ALL=C ls -d */) > $(CURDIR)/$(OUT)/scores.jsonl
+	$(PY) analysis/summary.py $(OUT)/scores.jsonl runs/manifest.csv > $(OUT)/summary.json
+	$(PY) analysis/report.py $(BUILD) $(OUT)/scores.jsonl runs/manifest.csv $(OUT)/summary.json $(OUT)
+	cd $(OUT) && LC_ALL=C shasum -a 256 fig-concordance.svg fig-loss.svg metrics.csv results.md scores.jsonl sensitivity.json stats.json summary.json > SHA256SUMS
+	cat $(OUT)/SHA256SUMS
 
 kill-switch:
 	scripts/kill-switch.sh
