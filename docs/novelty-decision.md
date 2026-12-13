@@ -1,6 +1,6 @@
 # Novelty decision (R1, second pass)
 
-Date: 2026-12-10. Latest search date: 2026-12-10 (pass 4, `docs/search-log.md`). Inputs: `docs/prior-art.csv`, `docs/related-work.md`, `docs/charter.md`, the lead files in `leads/lead-20261208-when-three-open-source-mcp/` (prior-art.md, concepts-cycle3.md, prior-art-cycle4.md), plan Revision 1 (RV3, RV4).
+Date: 2026-12-10. Latest search date: 2026-12-14 (pass 5, before writing, `docs/search-log.md`: no hit closes either gap; decision unchanged). Inputs: `docs/prior-art.csv`, `docs/related-work.md`, `docs/charter.md`, the lead files in `leads/lead-20261208-when-three-open-source-mcp/` (prior-art.md, concepts-cycle3.md, prior-art-cycle4.md), plan Revision 1 (RV3, RV4).
 
 ## Candidate claims
 
@@ -85,5 +85,7 @@ Binding wording limits:
 - **Stop**: if a later pass finds a published report of restart-induced request id reuse in MCP gateway logs that also measures the wrong join, C-alias is a rename and its claim is dropped; the study continues only if C-loss still holds.
 
 Next search pass is due after R2 adversarial review and again before writing.
+
+Pass 5 (2026-12-14, before writing): done, nothing found that closes the gap for C-loss or C-alias (`docs/search-log.md` rows P5-1 to P5-7). The concept definition in the table above is the R1 wording; protocol section 1 (R2-1) replaces it, and the paper uses the R2-1 definition.
 
 antislop: PASS | docs/prior-art.csv, docs/search-log.md, docs/related-work.md, docs/novelty-decision.md | fixed: prior-art.csv "the first async audit queue" -> "the initial async audit queue", search-log.md "its first attempt" -> "its initial attempt" | kept: novelty-decision.md "novel", "first" inside the wording rule that bans them; "first" inside the quoted bifrost #9693 text ("every request after the first") | unsourced numbers 0
