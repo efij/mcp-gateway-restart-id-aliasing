@@ -19,6 +19,21 @@ class TestTraces(unittest.TestCase):
         got = traces.excerpt("agw", [start, acc, dbg, other, start], 4, keep_ids={3})
         self.assertEqual([g.split(":")[0] for g in got], ["0p", "1p", "2p", "4q"])
 
+    def test_bundle_is_deterministic_redacted_and_keeps_inputs_only(self):
+        import tarfile, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            run = os.path.join(tmp, "cell-confirm0-X")
+            os.makedirs(os.path.join(run, "gwlog"))
+            for name, text in (("run.json", "{}"), ("gw-all.log", "Bearer abc"), ("gwlog/gw-file.log", "f"), ("junk.txt", "x")):
+                with open(os.path.join(run, name), "w") as f:
+                    f.write(text)
+            a, b = traces.bundle([run], os.path.join(tmp, "a.tgz")), traces.bundle([run], os.path.join(tmp, "b.tgz"))
+            with open(a, "rb") as fa, open(b, "rb") as fb:
+                self.assertEqual(fa.read(), fb.read())
+            with tarfile.open(a) as tar:
+                self.assertEqual(tar.getnames(), ["cell-confirm0-X/run.json", "cell-confirm0-X/gw-all.log", "cell-confirm0-X/gwlog/gw-file.log"])
+                self.assertEqual(tar.extractfile("cell-confirm0-X/gw-all.log").read(), b"Bearer <token>")
+
 
 if __name__ == "__main__":
     unittest.main()

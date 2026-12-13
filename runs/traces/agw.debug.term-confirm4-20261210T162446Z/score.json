@@ -1,0 +1,139 @@
+{
+ "run": "agw.debug.term-confirm4-20261210T162446Z",
+ "cell": "agw.debug.term",
+ "gateway": "agw",
+ "arm": "term",
+ "draw": {
+  "N": 5,
+  "M": 18,
+  "k": 4,
+  "k_applied": 4
+ },
+ "restart_lines": 2,
+ "pre_access": 7,
+ "post_access": 20,
+ "j1_post_access_matching_pre_id": 11,
+ "j1_access": 7,
+ "j1_tools_call": 9,
+ "j2_ids": [
+  8,
+  9,
+  10,
+  11
+ ],
+ "j3_session_id_collisions": 0,
+ "j4a_wrong": 0,
+ "j4b_wrong": 0,
+ "disamb": {
+  "D1": {
+   "available": 4,
+   "exposes": 4
+  },
+  "D2": {
+   "available": 4,
+   "exposes": 4
+  },
+  "D3": {
+   "available": 4,
+   "exposes": 4
+  },
+  "D4": {
+   "available": 4,
+   "exposes": 0
+  },
+  "n": 4
+ },
+ "conn": {
+  "j1_post_access_matching_pre_id": 11,
+  "j1_access": 7,
+  "j1_tools_call": 9,
+  "j2_ids": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "j3_session_id_collisions": 0,
+  "j4a_wrong": 0,
+  "j4b_wrong": 0,
+  "disamb": {
+   "D1": {
+    "available": 4,
+    "exposes": 4
+   },
+   "D2": {
+    "available": 4,
+    "exposes": 4
+   },
+   "D3": {
+    "available": 4,
+    "exposes": 4
+   },
+   "D4": {
+    "available": 4,
+    "exposes": 0
+   },
+   "n": 4
+  }
+ },
+ "executed_pre": 9,
+ "executed_post": 18,
+ "logged_pre": 5,
+ "logged_post": 18,
+ "loss_pre": 4,
+ "extra_pre": 0,
+ "loss_post": 0,
+ "extra_post": 0,
+ "no_per_call_line": false,
+ "config_no_line_pre": 0,
+ "config_no_line_post": 0,
+ "written_but_lost_pre": 0,
+ "never_written_pre": 4,
+ "loss_and_extra": false,
+ "missing_completions": null,
+ "rule": {
+  "draw_inflight_ids": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "post_requests": 20,
+  "draw_reach": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "predicted_j2": null,
+  "observed_j2": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "concordant": null,
+  "log_inflight_ids": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "post_requests_observed": 20,
+  "m2_ok": true
+ },
+ "positive_control_ok": true,
+ "sinks": {
+  "docker_logs": {
+   "restart_lines": 2,
+   "timestamped": true,
+   "calls": 23
+  },
+  "file": null
+ },
+ "leak": {
+  "upstream_headers": [],
+  "response_headers": [],
+  "metrics": false
+ }
+}

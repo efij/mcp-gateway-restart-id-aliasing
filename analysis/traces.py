@@ -2,8 +2,10 @@
 Usage: python3 -I analysis/traces.py <out_dir> <raw_run_dir> [...]
 The excerpt keeps the scored lines of gw-all.log (start, access and completion lines, and lines that
 carry an in-flight id), each prefixed with its 0-based line number; "pre" lines are those below pre_n.
-Redaction runs on every file written: home paths, e-mail addresses, this host's name, bearer tokens and JWTs."""
-import json, os, re, socket, sys
+Redaction runs on every file written: home paths, e-mail addresses, this host's name, bearer tokens and JWTs.
+Bundle mode: python3 -I analysis/traces.py --bundle <out.tar.gz> <raw_run_dir> [...] writes the redacted files
+score.py reads (INPUTS), as a deterministic tarball, so a fresh clone can rerun the scoring offline."""
+import gzip, io, json, os, re, socket, sys, tarfile
 
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -49,6 +51,31 @@ def export(run_dir, out_root):
     return out
 
 
+INPUTS = ("run.json", "gw-all.log", "gw-pre.log", "stub.jsonl", "driver.jsonl", "stub-requests.jsonl",
+          "metrics.txt", "gwlog/gw-file.log")
+
+
+def bundle(run_dirs, out_path):
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w", format=tarfile.PAX_FORMAT) as tar:
+        for d in sorted(os.path.normpath(x) for x in run_dirs):
+            for name in INPUTS:
+                p = os.path.join(d, name)
+                if not os.path.exists(p):
+                    continue
+                with open(p, errors="replace") as f:
+                    data = redact(f.read()).encode()
+                ti = tarfile.TarInfo(f"{os.path.basename(d)}/{name}")
+                ti.size, ti.mtime, ti.mode = len(data), 0, 0o644
+                tar.addfile(ti, io.BytesIO(data))
+    with open(out_path, "wb") as f:  # mtime 0 and no file name in the gzip header: same input, same bytes
+        f.write(gzip.compress(buf.getvalue(), compresslevel=9, mtime=0))
+    return out_path
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--bundle":
+        print(bundle(sys.argv[3:], sys.argv[2]))
+        sys.exit()
     for d in sys.argv[2:]:
         print(export(d, sys.argv[1]))

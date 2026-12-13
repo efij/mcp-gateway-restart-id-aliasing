@@ -1,0 +1,123 @@
+{
+ "run": "agw.debug.kill-confirm7-20261210T163641Z",
+ "cell": "agw.debug.kill",
+ "gateway": "agw",
+ "arm": "kill",
+ "draw": {
+  "N": 29,
+  "M": 40,
+  "k": 1,
+  "k_applied": 1
+ },
+ "restart_lines": 2,
+ "pre_access": 31,
+ "post_access": 42,
+ "j1_post_access_matching_pre_id": 32,
+ "j1_access": 31,
+ "j1_tools_call": 30,
+ "j2_ids": [
+  32
+ ],
+ "j3_session_id_collisions": 0,
+ "j4a_wrong": 0,
+ "j4b_wrong": 0,
+ "disamb": {
+  "D1": {
+   "available": 1,
+   "exposes": 1
+  },
+  "D2": {
+   "available": 1,
+   "exposes": 1
+  },
+  "D3": {
+   "available": 1,
+   "exposes": 1
+  },
+  "D4": {
+   "available": 1,
+   "exposes": 0
+  },
+  "n": 1
+ },
+ "conn": {
+  "j1_post_access_matching_pre_id": 32,
+  "j1_access": 31,
+  "j1_tools_call": 30,
+  "j2_ids": [
+   32
+  ],
+  "j3_session_id_collisions": 0,
+  "j4a_wrong": 0,
+  "j4b_wrong": 0,
+  "disamb": {
+   "D1": {
+    "available": 1,
+    "exposes": 1
+   },
+   "D2": {
+    "available": 1,
+    "exposes": 1
+   },
+   "D3": {
+    "available": 1,
+    "exposes": 1
+   },
+   "D4": {
+    "available": 1,
+    "exposes": 0
+   },
+   "n": 1
+  }
+ },
+ "executed_pre": 30,
+ "executed_post": 40,
+ "logged_pre": 29,
+ "logged_post": 40,
+ "loss_pre": 1,
+ "extra_pre": 0,
+ "loss_post": 0,
+ "extra_post": 0,
+ "no_per_call_line": false,
+ "config_no_line_pre": 0,
+ "config_no_line_post": 0,
+ "written_but_lost_pre": 0,
+ "never_written_pre": 1,
+ "loss_and_extra": false,
+ "missing_completions": null,
+ "rule": {
+  "draw_inflight_ids": [
+   32
+  ],
+  "post_requests": 42,
+  "draw_reach": [
+   32
+  ],
+  "predicted_j2": [
+   32
+  ],
+  "observed_j2": [
+   32
+  ],
+  "concordant": true,
+  "log_inflight_ids": [
+   32
+  ],
+  "post_requests_observed": 42,
+  "m2_ok": true
+ },
+ "positive_control_ok": true,
+ "sinks": {
+  "docker_logs": {
+   "restart_lines": 2,
+   "timestamped": true,
+   "calls": 69
+  },
+  "file": null
+ },
+ "leak": {
+  "upstream_headers": [],
+  "response_headers": [],
+  "metrics": false
+ }
+}

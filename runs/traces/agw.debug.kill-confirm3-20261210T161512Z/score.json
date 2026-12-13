@@ -1,0 +1,144 @@
+{
+ "run": "agw.debug.kill-confirm3-20261210T161512Z",
+ "cell": "agw.debug.kill",
+ "gateway": "agw",
+ "arm": "kill",
+ "draw": {
+  "N": 29,
+  "M": 35,
+  "k": 4,
+  "k_applied": 4
+ },
+ "restart_lines": 2,
+ "pre_access": 31,
+ "post_access": 37,
+ "j1_post_access_matching_pre_id": 35,
+ "j1_access": 31,
+ "j1_tools_call": 33,
+ "j2_ids": [
+  32,
+  33,
+  34,
+  35
+ ],
+ "j3_session_id_collisions": 0,
+ "j4a_wrong": 0,
+ "j4b_wrong": 0,
+ "disamb": {
+  "D1": {
+   "available": 4,
+   "exposes": 4
+  },
+  "D2": {
+   "available": 4,
+   "exposes": 4
+  },
+  "D3": {
+   "available": 4,
+   "exposes": 4
+  },
+  "D4": {
+   "available": 4,
+   "exposes": 0
+  },
+  "n": 4
+ },
+ "conn": {
+  "j1_post_access_matching_pre_id": 35,
+  "j1_access": 31,
+  "j1_tools_call": 33,
+  "j2_ids": [
+   32,
+   33,
+   34,
+   35
+  ],
+  "j3_session_id_collisions": 0,
+  "j4a_wrong": 0,
+  "j4b_wrong": 0,
+  "disamb": {
+   "D1": {
+    "available": 4,
+    "exposes": 4
+   },
+   "D2": {
+    "available": 4,
+    "exposes": 4
+   },
+   "D3": {
+    "available": 4,
+    "exposes": 4
+   },
+   "D4": {
+    "available": 4,
+    "exposes": 0
+   },
+   "n": 4
+  }
+ },
+ "executed_pre": 33,
+ "executed_post": 35,
+ "logged_pre": 29,
+ "logged_post": 35,
+ "loss_pre": 4,
+ "extra_pre": 0,
+ "loss_post": 0,
+ "extra_post": 0,
+ "no_per_call_line": false,
+ "config_no_line_pre": 0,
+ "config_no_line_post": 0,
+ "written_but_lost_pre": 0,
+ "never_written_pre": 4,
+ "loss_and_extra": false,
+ "missing_completions": null,
+ "rule": {
+  "draw_inflight_ids": [
+   32,
+   33,
+   34,
+   35
+  ],
+  "post_requests": 37,
+  "draw_reach": [
+   32,
+   33,
+   34,
+   35
+  ],
+  "predicted_j2": [
+   32,
+   33,
+   34,
+   35
+  ],
+  "observed_j2": [
+   32,
+   33,
+   34,
+   35
+  ],
+  "concordant": true,
+  "log_inflight_ids": [
+   32,
+   33,
+   34,
+   35
+  ],
+  "post_requests_observed": 37,
+  "m2_ok": true
+ },
+ "positive_control_ok": true,
+ "sinks": {
+  "docker_logs": {
+   "restart_lines": 2,
+   "timestamped": true,
+   "calls": 64
+  },
+  "file": null
+ },
+ "leak": {
+  "upstream_headers": [],
+  "response_headers": [],
+  "metrics": false
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "run": "agw.debug.kill-confirm20-20261210T165959Z",
+ "cell": "agw.debug.kill",
+ "gateway": "agw",
+ "arm": "kill",
+ "draw": {
+  "N": 18,
+  "M": 38,
+  "k": 4,
+  "k_applied": 4
+ },
+ "restart_lines": 2,
+ "pre_access": 20,
+ "post_access": 40,
+ "j1_post_access_matching_pre_id": 24,
+ "j1_access": 20,
+ "j1_tools_call": 22,
+ "j2_ids": [
+  21,
+  22,
+  23,
+  24
+ ],
+ "j3_session_id_collisions": 0,
+ "j4a_wrong": 0,
+ "j4b_wrong": 0,
+ "disamb": {
+  "D1": {
+   "available": 4,
+   "exposes": 4
+  },
+  "D2": {
+   "available": 4,
+   "exposes": 4
+  },
+  "D3": {
+   "available": 4,
+   "exposes": 4
+  },
+  "D4": {
+   "available": 4,
+   "exposes": 0
+  },
+  "n": 4
+ },
+ "conn": {
+  "j1_post_access_matching_pre_id": 24,
+  "j1_access": 20,
+  "j1_tools_call": 22,
+  "j2_ids": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "j3_session_id_collisions": 0,
+  "j4a_wrong": 0,
+  "j4b_wrong": 0,
+  "disamb": {
+   "D1": {
+    "available": 4,
+    "exposes": 4
+   },
+   "D2": {
+    "available": 4,
+    "exposes": 4
+   },
+   "D3": {
+    "available": 4,
+    "exposes": 4
+   },
+   "D4": {
+    "available": 4,
+    "exposes": 0
+   },
+   "n": 4
+  }
+ },
+ "executed_pre": 22,
+ "executed_post": 38,
+ "logged_pre": 18,
+ "logged_post": 38,
+ "loss_pre": 4,
+ "extra_pre": 0,
+ "loss_post": 0,
+ "extra_post": 0,
+ "no_per_call_line": false,
+ "config_no_line_pre": 0,
+ "config_no_line_post": 0,
+ "written_but_lost_pre": 0,
+ "never_written_pre": 4,
+ "loss_and_extra": false,
+ "missing_completions": null,
+ "rule": {
+  "draw_inflight_ids": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "post_requests": 40,
+  "draw_reach": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "predicted_j2": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "observed_j2": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "concordant": true,
+  "log_inflight_ids": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "post_requests_observed": 40,
+  "m2_ok": true
+ },
+ "positive_control_ok": true,
+ "sinks": {
+  "docker_logs": {
+   "restart_lines": 2,
+   "timestamped": true,
+   "calls": 56
+  },
+  "file": null
+ },
+ "leak": {
+  "upstream_headers": [],
+  "response_headers": [],
+  "metrics": false
+ }
+}

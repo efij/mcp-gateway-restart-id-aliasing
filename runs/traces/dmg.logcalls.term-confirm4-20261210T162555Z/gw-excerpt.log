@@ -1,0 +1,95 @@
+1p: - Reading configuration...
+34p:   - Calling tool record_note with arguments: object with 2 field(s)
+42p:   > Calling tool record_note took: 76.067089ms
+47p:   - Calling tool record_note with arguments: object with 2 field(s)
+48p:   > Calling tool record_note took: 57.653821ms
+53p:   - Calling tool record_note with arguments: object with 2 field(s)
+54p:   > Calling tool record_note took: 50.356446ms
+59p:   - Calling tool record_note with arguments: object with 2 field(s)
+60p:   > Calling tool record_note took: 51.275543ms
+65p:   - Calling tool record_note with arguments: object with 2 field(s)
+66p:   > Calling tool record_note took: 49.075987ms
+71p:   - Calling tool record_note with arguments: object with 2 field(s)
+72p:   > Calling tool record_note took: 53.325807ms
+77p:   - Calling tool record_note with arguments: object with 2 field(s)
+78p:   > Calling tool record_note took: 61.068453ms
+83p:   - Calling tool record_note with arguments: object with 2 field(s)
+84p:   > Calling tool record_note took: 50.866348ms
+89p:   - Calling tool record_note with arguments: object with 2 field(s)
+90p:   > Calling tool record_note took: 50.144684ms
+95p:   - Calling tool record_note with arguments: object with 2 field(s)
+96p:   > Calling tool record_note took: 50.919017ms
+101p:   - Calling tool record_note with arguments: object with 2 field(s)
+102p:   > Calling tool record_note took: 47.571012ms
+107p:   - Calling tool record_note with arguments: object with 2 field(s)
+108p:   > Calling tool record_note took: 49.311001ms
+113p:   - Calling tool record_note with arguments: object with 2 field(s)
+114p:   > Calling tool record_note took: 49.354075ms
+119p:   - Calling tool record_note with arguments: object with 2 field(s)
+120p:   > Calling tool record_note took: 53.861343ms
+125p:   - Calling tool record_note with arguments: object with 2 field(s)
+126p:   > Calling tool record_note took: 50.820376ms
+131p:   - Calling tool record_note with arguments: object with 2 field(s)
+132p:   > Calling tool record_note took: 45.916753ms
+137p:   - Calling tool record_note with arguments: object with 2 field(s)
+138p:   > Calling tool record_note took: 47.654636ms
+143p:   - Calling tool record_note with arguments: object with 2 field(s)
+144p:   > Calling tool record_note took: 46.889894ms
+149p:   - Calling tool record_note with arguments: object with 2 field(s)
+150p:   > Calling tool record_note took: 46.223229ms
+155p:   - Calling tool record_note with arguments: object with 2 field(s)
+156p:   > Calling tool record_note took: 44.974962ms
+161p:   - Calling tool record_note with arguments: object with 2 field(s)
+162p:   > Calling tool record_note took: 49.951099ms
+167p:   - Calling tool record_note with arguments: object with 2 field(s)
+168p:   > Calling tool record_note took: 47.521128ms
+173p:   - Calling tool record_note with arguments: object with 2 field(s)
+174p:   > Calling tool record_note took: 53.037481ms
+179p:   - Calling tool record_note with arguments: object with 2 field(s)
+180p:   > Calling tool record_note took: 47.797268ms
+186p:   - Calling tool record_note with arguments: object with 2 field(s)
+190p:   - Calling tool record_note with arguments: object with 2 field(s)
+192p:   - Calling tool record_note with arguments: object with 2 field(s)
+194p:   - Calling tool record_note with arguments: object with 2 field(s)
+195p:   > Calling tool record_note took: 8.056905761s
+200q: - Reading configuration...
+233q:   - Calling tool record_note with arguments: object with 2 field(s)
+241q:   > Calling tool record_note took: 83.795498ms
+246q:   - Calling tool record_note with arguments: object with 2 field(s)
+247q:   > Calling tool record_note took: 47.812847ms
+252q:   - Calling tool record_note with arguments: object with 2 field(s)
+253q:   > Calling tool record_note took: 51.434817ms
+258q:   - Calling tool record_note with arguments: object with 2 field(s)
+259q:   > Calling tool record_note took: 54.12179ms
+264q:   - Calling tool record_note with arguments: object with 2 field(s)
+265q:   > Calling tool record_note took: 48.267866ms
+270q:   - Calling tool record_note with arguments: object with 2 field(s)
+271q:   > Calling tool record_note took: 49.335594ms
+276q:   - Calling tool record_note with arguments: object with 2 field(s)
+277q:   > Calling tool record_note took: 49.288748ms
+282q:   - Calling tool record_note with arguments: object with 2 field(s)
+283q:   > Calling tool record_note took: 47.988896ms
+288q:   - Calling tool record_note with arguments: object with 2 field(s)
+289q:   > Calling tool record_note took: 51.386788ms
+294q:   - Calling tool record_note with arguments: object with 2 field(s)
+295q:   > Calling tool record_note took: 49.009651ms
+300q:   - Calling tool record_note with arguments: object with 2 field(s)
+301q:   > Calling tool record_note took: 51.066686ms
+306q:   - Calling tool record_note with arguments: object with 2 field(s)
+307q:   > Calling tool record_note took: 48.070337ms
+312q:   - Calling tool record_note with arguments: object with 2 field(s)
+313q:   > Calling tool record_note took: 49.378936ms
+318q:   - Calling tool record_note with arguments: object with 2 field(s)
+319q:   > Calling tool record_note took: 48.621252ms
+324q:   - Calling tool record_note with arguments: object with 2 field(s)
+325q:   > Calling tool record_note took: 49.44407ms
+330q:   - Calling tool record_note with arguments: object with 2 field(s)
+331q:   > Calling tool record_note took: 49.631502ms
+336q:   - Calling tool record_note with arguments: object with 2 field(s)
+337q:   > Calling tool record_note took: 48.929874ms
+342q:   - Calling tool record_note with arguments: object with 2 field(s)
+343q:   > Calling tool record_note took: 46.538812ms
+348q:   - Calling tool record_note with arguments: object with 2 field(s)
+349q:   > Calling tool record_note took: 49.512592ms
+354q:   - Calling tool record_note with arguments: object with 2 field(s)
+355q:   > Calling tool record_note took: 48.425488ms

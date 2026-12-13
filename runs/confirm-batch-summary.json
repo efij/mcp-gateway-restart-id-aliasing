@@ -1,0 +1,128 @@
+{
+ "agw.info.kill": {
+  "next": 30,
+  "valid": 30,
+  "consec_fail": 0,
+  "target": 30,
+  "complete": true
+ },
+ "agw.info.term": {
+  "next": 5,
+  "valid": 5,
+  "consec_fail": 0,
+  "target": 5,
+  "complete": true
+ },
+ "agw.info.planned": {
+  "next": 5,
+  "valid": 5,
+  "consec_fail": 0,
+  "target": 5,
+  "complete": true
+ },
+ "agw.info.none": {
+  "next": 5,
+  "valid": 5,
+  "consec_fail": 0,
+  "target": 5,
+  "complete": true
+ },
+ "agw.debug.kill": {
+  "next": 30,
+  "valid": 30,
+  "consec_fail": 0,
+  "target": 30,
+  "complete": true
+ },
+ "agw.debug.term": {
+  "next": 5,
+  "valid": 5,
+  "consec_fail": 0,
+  "target": 5,
+  "complete": true
+ },
+ "agw.debug.planned": {
+  "next": 5,
+  "valid": 5,
+  "consec_fail": 0,
+  "target": 5,
+  "complete": true
+ },
+ "agw.debug.none": {
+  "next": 5,
+  "valid": 5,
+  "consec_fail": 0,
+  "target": 5,
+  "complete": true
+ },
+ "agw.default.kill": {
+  "next": 5,
+  "valid": 5,
+  "consec_fail": 0,
+  "target": 5,
+  "complete": true
+ },
+ "dmg.logcalls.kill": {
+  "next": 30,
+  "valid": 30,
+  "consec_fail": 0,
+  "target": 30,
+  "complete": true
+ },
+ "dmg.logcalls.term": {
+  "next": 5,
+  "valid": 5,
+  "consec_fail": 0,
+  "target": 5,
+  "complete": true
+ },
+ "dmg.logcalls.planned": {
+  "next": 5,
+  "valid": 5,
+  "consec_fail": 0,
+  "target": 5,
+  "complete": true
+ },
+ "dmg.logcalls.none": {
+  "next": 5,
+  "valid": 5,
+  "consec_fail": 0,
+  "target": 5,
+  "complete": true
+ },
+ "cf.default.kill": {
+  "next": 5,
+  "valid": 5,
+  "consec_fail": 0,
+  "target": 5,
+  "complete": true
+ },
+ "cf.info.kill": {
+  "next": 30,
+  "valid": 30,
+  "consec_fail": 0,
+  "target": 30,
+  "complete": true
+ },
+ "cf.info.term": {
+  "next": 5,
+  "valid": 5,
+  "consec_fail": 0,
+  "target": 5,
+  "complete": true
+ },
+ "cf.info.planned": {
+  "next": 5,
+  "valid": 5,
+  "consec_fail": 0,
+  "target": 5,
+  "complete": true
+ },
+ "cf.info.none": {
+  "next": 5,
+  "valid": 5,
+  "consec_fail": 0,
+  "target": 5,
+  "complete": true
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "run_id": "dmg.logcalls.planned-confirm4-20261210T162635Z",
+ "cell": "dmg.logcalls.planned",
+ "gateway": "dmg",
+ "log": "logcalls",
+ "arm": "planned",
+ "phase": "confirm",
+ "index": 4,
+ "seed": "r24|confirm|dmg.logcalls.planned|4",
+ "seeds_skipped": [],
+ "draw": {
+  "N": 30,
+  "M": 11,
+  "k": 4,
+  "k_applied": 0
+ },
+ "hold_s": 8,
+ "commit": {
+  "sha": "91a085684a99df67f19c93c63e76806fe7d0f7d1",
+  "dirty": false
+ },
+ "protocol_sha256": "1e9a5be819457c0b4ed3380d520dc87d046e3628f9c0e0772a9e8312deae5385",
+ "images": {
+  "gateway": "docker/mcp-gateway@sha256:4f935397bbd90049c41d6d0672a1a2eb116181ec1ffe63ea1e2df2fdee1d611f",
+  "python": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "gateway_image_id": "sha256:4f935397bbd90049c41d6d0672a1a2eb116181ec1ffe63ea1e2df2fdee1d611f"
+ },
+ "memory": "256m",
+ "memory_reason": null,
+ "file_log": true,
+ "t": {
+  "start": 1796919995.3607209,
+  "phase_a": 1796919998.343895,
+  "signal": 1796920001.7673368,
+  "restart": 1796920002.214869,
+  "end": 1796920006.205641
+ },
+ "status": "ok",
+ "load": {
+  "load1": 7.93,
+  "waits": 0,
+  "limit": 10
+ },
+ "driver_a_out": "",
+ "term_exit_s": 0.256,
+ "exit_code": "1",
+ "driver_b_out": "",
+ "gw_restart_state": "0 2026-12-10T16:26:42.341428448Z"
+}

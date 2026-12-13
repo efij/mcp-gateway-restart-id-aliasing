@@ -1,0 +1,102 @@
+{
+ "run": "dmg.logcalls.none-confirm4-20261210T162646Z",
+ "cell": "dmg.logcalls.none",
+ "gateway": "dmg",
+ "arm": "none",
+ "draw": {
+  "N": 24,
+  "M": 22,
+  "k": 4,
+  "k_applied": 0
+ },
+ "restart_lines": 1,
+ "pre_access": 24,
+ "post_access": 22,
+ "j1_post_access_matching_pre_id": 0,
+ "j1_access": 0,
+ "j1_tools_call": 0,
+ "j2_ids": [],
+ "j3_session_id_collisions": 0,
+ "j4a_wrong": 0,
+ "j4b_wrong": 0,
+ "disamb": {
+  "D1": {
+   "available": 0,
+   "exposes": 0
+  },
+  "D2": {
+   "available": 0,
+   "exposes": 0
+  },
+  "D3": {
+   "available": 0,
+   "exposes": 0
+  },
+  "D4": {
+   "available": 0,
+   "exposes": 0
+  },
+  "n": 0
+ },
+ "conn": {
+  "j1_post_access_matching_pre_id": 0,
+  "j1_access": 0,
+  "j1_tools_call": 0,
+  "j2_ids": [],
+  "j3_session_id_collisions": 0,
+  "j4a_wrong": 0,
+  "j4b_wrong": 0,
+  "disamb": {
+   "D1": {
+    "available": 0,
+    "exposes": 0
+   },
+   "D2": {
+    "available": 0,
+    "exposes": 0
+   },
+   "D3": {
+    "available": 0,
+    "exposes": 0
+   },
+   "D4": {
+    "available": 0,
+    "exposes": 0
+   },
+   "n": 0
+  }
+ },
+ "executed_pre": 24,
+ "executed_post": 22,
+ "logged_pre": 24,
+ "logged_post": 22,
+ "loss_pre": 0,
+ "extra_pre": 0,
+ "loss_post": 0,
+ "extra_post": 0,
+ "no_per_call_line": false,
+ "config_no_line_pre": 0,
+ "config_no_line_post": 0,
+ "written_but_lost_pre": 0,
+ "never_written_pre": 0,
+ "loss_and_extra": false,
+ "missing_completions": 0,
+ "positive_control_ok": true,
+ "sinks": {
+  "docker_logs": {
+   "restart_lines": 1,
+   "timestamped": false,
+   "calls": 46
+  },
+  "file": {
+   "restart_lines": 1,
+   "timestamped": false,
+   "calls": 46
+  }
+ },
+ "leak": {
+  "upstream_headers": [],
+  "response_headers": [],
+  "metrics": null
+ }
+}

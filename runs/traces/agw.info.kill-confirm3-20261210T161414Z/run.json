@@ -1,0 +1,49 @@
+{
+ "run_id": "agw.info.kill-confirm3-20261210T161414Z",
+ "cell": "agw.info.kill",
+ "gateway": "agw",
+ "log": "info",
+ "arm": "kill",
+ "phase": "confirm",
+ "index": 3,
+ "seed": "r24|confirm|agw.info.kill|3",
+ "seeds_skipped": [],
+ "draw": {
+  "N": 25,
+  "M": 12,
+  "k": 1,
+  "k_applied": 1
+ },
+ "hold_s": 8,
+ "commit": {
+  "sha": "91a085684a99df67f19c93c63e76806fe7d0f7d1",
+  "dirty": false
+ },
+ "protocol_sha256": "1e9a5be819457c0b4ed3380d520dc87d046e3628f9c0e0772a9e8312deae5385",
+ "images": {
+  "gateway": "ghcr.io/agentgateway/agentgateway@sha256:d6298255637ec9712b02287d7eb097dc419dd2093b0946567714b51838b9b695",
+  "python": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "gateway_image_id": "sha256:d6298255637ec9712b02287d7eb097dc419dd2093b0946567714b51838b9b695"
+ },
+ "memory": "256m",
+ "memory_reason": null,
+ "file_log": false,
+ "t": {
+  "start": 1796919254.11797,
+  "phase_a": 1796919256.816614,
+  "signal": 1796919260.426144,
+  "restart": 1796919260.913463,
+  "end": 1796919266.4194639
+ },
+ "status": "ok",
+ "load": {
+  "load1": 3.83,
+  "waits": 0,
+  "limit": 10
+ },
+ "driver_a_out": "",
+ "exit_code": "137",
+ "driver_b_out": "",
+ "metrics_scrape": "ok",
+ "gw_restart_state": "0 2026-12-10T16:14:21.094615037Z"
+}

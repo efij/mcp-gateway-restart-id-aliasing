@@ -1,0 +1,51 @@
+{
+ "run_id": "cf.info.term-confirm1-20261210T111720Z",
+ "cell": "cf.info.term",
+ "gateway": "cf",
+ "log": "info",
+ "arm": "term",
+ "phase": "confirm",
+ "index": 1,
+ "seed": "r24|confirm|cf.info.term|1",
+ "seeds_skipped": [],
+ "draw": {
+  "N": 4,
+  "M": 38,
+  "k": 1,
+  "k_applied": 1
+ },
+ "hold_s": 8,
+ "commit": {
+  "sha": "91a085684a99df67f19c93c63e76806fe7d0f7d1",
+  "dirty": false
+ },
+ "protocol_sha256": "1e9a5be819457c0b4ed3380d520dc87d046e3628f9c0e0772a9e8312deae5385",
+ "images": {
+  "gateway": "ghcr.io/ibm/mcp-context-forge@sha256:8431f933a05e87f93f43b626c3a398882f4c61e511b346a6becefa4fadb4071e",
+  "python": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "gateway_image_id": "sha256:8431f933a05e87f93f43b626c3a398882f4c61e511b346a6becefa4fadb4071e"
+ },
+ "memory": "1g",
+ "memory_reason": "idle at INFO used 504 MiB in the R4 bring-up (docker stats), above the 256m default",
+ "file_log": true,
+ "t": {
+  "start": 1796901440.9153862,
+  "phase_a": 1796901500.771035,
+  "signal": 1796901505.355985,
+  "restart": 1796901516.3319209,
+  "end": 1796901559.0433989
+ },
+ "status": "ok",
+ "load": {
+  "load1": 8.56,
+  "waits": 0,
+  "limit": 10
+ },
+ "cf_server_id": "22a945b6006a4dc3a7a7441d266ff945",
+ "term_forced_kill": false,
+ "term_exit_s": 10.683,
+ "driver_a_out": "",
+ "exit_code": "0",
+ "driver_b_out": "",
+ "gw_restart_state": "0 2026-12-10T11:18:36.52561919Z"
+}

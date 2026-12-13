@@ -1,0 +1,113 @@
+{
+ "run": "agw.default.kill-confirm3-20261210T161613Z",
+ "cell": "agw.default.kill",
+ "gateway": "agw",
+ "arm": "kill",
+ "draw": {
+  "N": 14,
+  "M": 26,
+  "k": 1,
+  "k_applied": 1
+ },
+ "restart_lines": 2,
+ "pre_access": 16,
+ "post_access": 28,
+ "j1_post_access_matching_pre_id": 0,
+ "j1_access": 0,
+ "j1_tools_call": 0,
+ "j2_ids": [],
+ "j3_session_id_collisions": 0,
+ "j4a_wrong": 0,
+ "j4b_wrong": 0,
+ "disamb": {
+  "D1": {
+   "available": 0,
+   "exposes": 0
+  },
+  "D2": {
+   "available": 0,
+   "exposes": 0
+  },
+  "D3": {
+   "available": 0,
+   "exposes": 0
+  },
+  "D4": {
+   "available": 0,
+   "exposes": 0
+  },
+  "n": 0
+ },
+ "conn": {
+  "j1_post_access_matching_pre_id": 0,
+  "j1_access": 0,
+  "j1_tools_call": 0,
+  "j2_ids": [],
+  "j3_session_id_collisions": 0,
+  "j4a_wrong": 0,
+  "j4b_wrong": 0,
+  "disamb": {
+   "D1": {
+    "available": 0,
+    "exposes": 0
+   },
+   "D2": {
+    "available": 0,
+    "exposes": 0
+   },
+   "D3": {
+    "available": 0,
+    "exposes": 0
+   },
+   "D4": {
+    "available": 0,
+    "exposes": 0
+   },
+   "n": 0
+  }
+ },
+ "executed_pre": 15,
+ "executed_post": 26,
+ "logged_pre": 14,
+ "logged_post": 26,
+ "loss_pre": 1,
+ "extra_pre": 0,
+ "loss_post": 0,
+ "extra_post": 0,
+ "no_per_call_line": false,
+ "config_no_line_pre": 0,
+ "config_no_line_post": 0,
+ "written_but_lost_pre": 0,
+ "never_written_pre": 1,
+ "loss_and_extra": false,
+ "missing_completions": null,
+ "rule": {
+  "draw_inflight_ids": [
+   17
+  ],
+  "post_requests": 28,
+  "draw_reach": [
+   17
+  ],
+  "predicted_j2": [],
+  "observed_j2": [],
+  "concordant": true,
+  "log_inflight_ids": [],
+  "post_requests_observed": 28,
+  "m2_ok": true
+ },
+ "positive_control_ok": true,
+ "sinks": {
+  "docker_logs": {
+   "restart_lines": 2,
+   "timestamped": true,
+   "calls": 40
+  },
+  "file": null
+ },
+ "leak": {
+  "upstream_headers": [],
+  "response_headers": [],
+  "metrics": false
+ }
+}
