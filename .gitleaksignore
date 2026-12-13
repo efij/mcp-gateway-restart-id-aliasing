@@ -1,0 +1,11 @@
+# Synthetic placeholder secrets for the offline ContextForge container (harness/gateways/contextforge.env), never real credentials.
+c6ccb611a9f656a2fd21d664f4dcd2679f5db90a:harness/gateways/contextforge.env:generic-api-key:8
+harness/gateways/contextforge.env:generic-api-key:8
+c6ccb611a9f656a2fd21d664f4dcd2679f5db90a:harness/gateways/contextforge.env:generic-api-key:9
+harness/gateways/contextforge.env:generic-api-key:9
+c6ccb611a9f656a2fd21d664f4dcd2679f5db90a:harness/gateways/contextforge.env:generic-api-key:11
+harness/gateways/contextforge.env:generic-api-key:11
+c6ccb611a9f656a2fd21d664f4dcd2679f5db90a:harness/gateways/contextforge.env:generic-api-key:12
+harness/gateways/contextforge.env:generic-api-key:12
+c6ccb611a9f656a2fd21d664f4dcd2679f5db90a:harness/gateways/contextforge.env:generic-api-key:13
+harness/gateways/contextforge.env:generic-api-key:13
