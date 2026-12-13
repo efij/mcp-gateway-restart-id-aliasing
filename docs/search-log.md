@@ -184,3 +184,19 @@ One kgateway query (G-k4) hit the search rate limit on its initial attempt and w
 | V-5 | 2026-12-10 | curl | systemd.journal-fields, W3C Trace Context Level 2, OTel Tracing SDK, RFC 9293 | titles match; quotes for systemd, OTel and RFC 9293 found |
 
 Dropped: none of the IDs carried into the CSV failed verification. Lead items not carried over because no pass-4 claim rests on them: 2611.18126, 2612.10023, 2612.01400, 2611.27095, 2611.40996, WinSeal PDF, PostgreSQL async commit page, ALICE, CrashMonkey, Jepsen, WorkOS and dev.to posts, nginx and Envoy header docs, CWE-340 and CWE-341 (all remain in the lead files).
+
+## Pass 5: before writing (R9a, 2026-12-14)
+
+Engine arXiv adapter (`engine search lead-20261208-when-three-open-source-mcp arxiv "<query>"`), each raw response stored by the engine under its snapshot sha256. The adapter sends a bare query, which the arXiv API reads as an OR over all fields sorted by submission date, so the three briefed queries returned the 50 most recent submissions; they were rerun with `all:` terms joined by AND. Every returned title was read; abstracts were read for the two that touch gateways or agent protocols.
+
+| Row | Date | Query | Hits | Snapshot (sha256, 12) | Result |
+|---|---|---|---|---|---|
+| P5-1 | 2026-12-14 | MCP gateway request id restart | 50 (cap) | 9ab8b48d0f1f | 50 most recent submissions, unrelated except 2612.16953 (abstract read: a session protocol for agent reliability, no gateway logs or ids) |
+| P5-2 | 2026-12-14 | identifier reuse audit log restart | 50 (cap) | cc2e70687e82 | 50 most recent submissions, none on identifier reuse or gateway logs |
+| P5-3 | 2026-12-14 | orphaned effect agent gateway crash | 50 (cap) | 72e3cec8b4a7 | 50 most recent submissions, none on gateway crash or logs |
+| P5-4 | 2026-12-14 | all:MCP AND all:gateway AND all:restart | 1 | 56be96f35cdb | 2610.15991 "Revocation Is Not Complete at Receipt" (abstract read: revocation outcome contract across agent-tool gateways with restart persistence of its own monitor; no gateway log ids, no counter reuse) |
+| P5-5 | 2026-12-14 | all:identifier AND all:reuse AND all:audit AND all:log | 3 | b4e30c6733e6 | 2611.40591, 2611.18027, 2602.11295: titles off-domain (trajectory collection, e-commerce cache logs, decision maps) |
+| P5-6 | 2026-12-14 | all:orphaned AND all:effect AND all:agent | 6 | 7d57002491eb | 2611.23353 (already the loss parent); others off-domain |
+| P5-7 | 2026-12-14 | all:MCP AND all:gateway AND all:log | 3 | abfb8a6e7abc | 2612.06553, 2611.30624, 2610.02861: tool ranking, tool-call smuggling, defense architecture; none on restart or ids |
+
+Result: nothing returned closes either gap. We found no prior work that measures restart-induced `request.id` reuse in MCP gateway access logs, or that kills one of the three gateways and counts executed calls missing from its own log, searched on 2026-12-14.
