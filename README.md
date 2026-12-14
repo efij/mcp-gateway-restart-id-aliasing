@@ -59,7 +59,7 @@ Needs `python3` (3.11 or later, standard library only), `make`, `tar` and `shasu
 
 ```sh
 make test      # unit tests for the scorers, report and harness
-uv run pytest -q   # the same 59 tests under pytest (uv dev group in pyproject.toml)
+uv run pytest -q   # the same 62 tests under pytest (uv dev group in pyproject.toml)
 make report    # scores the 190 confirmatory draws in runs/confirm-inputs.tar.gz and writes analysis/results/
 git diff --exit-code analysis/results && echo "byte-identical to the committed results"
 ```

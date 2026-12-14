@@ -1,4 +1,4 @@
-# Social images for research-24 from claim-ledger numbers (R24-C03, C04, C08, C12), with their by-construction labels.
+# Social images for research-24 (headline: the rebinding) from claim-ledger numbers (R24-C03, C04, C08, C12), with their by-construction labels.
 # Usage: uv run --with pillow python scripts/make_images.py assets   (macOS system fonts)
 import sys
 from PIL import Image, ImageDraw, ImageFont
@@ -29,8 +29,8 @@ def render(w, h, out):
     din = font("Supplemental/DIN Alternate Bold.ttf", 60)
     small = font("Avenir Next.ttc", 20, 5); demi = font("Avenir Next.ttc", 20, 2); mono = font("Menlo.ttc", 19)
     colw = 680
-    y = text((L, 44), "Request ids that restart with the process", font("Supplemental/Charter.ttc", 48, 3), INK, R - L)
-    y = text((L, y + 14), "MCP gateway logs after a crash: agentgateway v1.8.1, Docker MCP Gateway v0.44.3, ContextForge v1.1.2",
+    y = text((L, 44), "A killed call's id can point to another session", font("Supplemental/Charter.ttc", 48, 3), INK, R - L)
+    y = text((L, y + 14), "agentgateway v1.8.1 at global debug, after a crash and restart; Docker MCP Gateway and ContextForge compared",
              font("Supplemental/Charter.ttc", 21, 0), MUTED, R - L)
     top = y + 30
     y = top - 26

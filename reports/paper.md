@@ -1,4 +1,4 @@
-# Request ids that restart with the process: MCP gateway logs after a crash
+# After an MCP gateway restart, a killed call's id can point to another session
 
 Efi Jeremiah (github.com/efij). Draft, 2026-12-14. Research id `research-24`, repository efij/mcp-gateway-restart-id-aliasing (private).
 
