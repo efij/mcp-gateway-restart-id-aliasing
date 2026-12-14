@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Post-restart id aliasing in MCP gateway audit logs"
+title: "Orphaned-call id rebinding in MCP gateway audit logs"
 authors:
   - family-names: Jeremiah
     given-names: Efi

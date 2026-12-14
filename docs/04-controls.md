@@ -2,7 +2,7 @@
 
 What gateway maintainers, operators and investigators can do about the two results. Each control names the measured result it rests on; where a control was not tested in this study, the row says so. Claim ids point to [../reports/claim-ledger.csv](../reports/claim-ledger.csv).
 
-Post-restart id aliasing extends CWE-694 (https://cwe.mitre.org/data/definitions/694.html) and identifier reuse in arXiv 2610.35151. The loss half is a replication of the orphaned effect of arXiv 2611.23353.
+Orphaned-call id rebinding extends the orphaned effect of arXiv 2611.23353 and CWE-694 (https://cwe.mitre.org/data/definitions/694.html): a call killed before its completion-time access line leaves its reused id with exactly one access line after a restart, and that line belongs to another session. Id reuse across a restart alone is CWE-694 as agentgateway's docs state it (website 5fb0070), not a concept of this study. The loss half is a replication of the orphaned effect of arXiv 2611.23353.
 
 ## Investigators
 

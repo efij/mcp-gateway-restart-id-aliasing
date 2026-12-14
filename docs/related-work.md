@@ -5,7 +5,7 @@ R1 second pass, 2026-12-10. Every ID below was re-opened on 2026-12-10 (`docs/se
 Two claims are under test (full wording in `docs/novelty-decision.md`):
 
 - **C-loss**: under SIGKILL, executed MCP tool calls that are in flight have no line in the gateway's own log. This is a measurement of the orphaned effect of arXiv 2611.23353 on third-party MCP gateways, reported under that name.
-- **C-alias**: post-restart id aliasing, which extends CWE-694 and identifier reuse in arXiv 2610.35151 to MCP gateway access logs. After a restart, agentgateway reissues `request.id` values from 1, so a join on that id alone can bind an executed pre-crash call to a different post-restart call's line.
+- **C-alias** (renamed orphaned-call id rebinding on 2026-12-14, see the round-2 addendum): post-restart id aliasing, which extends CWE-694 and identifier reuse in arXiv 2610.35151 to MCP gateway access logs. After a restart, agentgateway reissues `request.id` values from 1, so a join on that id alone can bind an executed pre-crash call to a different post-restart call's line.
 
 ## 1. arXiv 2611.23353, "Idempotency Is Not Recovery: A Fault-Injection Study of Language-Model Agent Tool Actions" (Song Xu)
 
@@ -120,3 +120,7 @@ Source: https://github.com/MCPJam/inspector/pull/3633, by chelojimenez, merged 2
 | What it does not do | It is an inspector's traffic-log UI, not a gateway access log used as evidence; the bug it fixed was replay duplication, not an observed restart reuse; it measures no lookup that binds a killed call to another session. |
 
 Effect: together with the agentgateway docs change (3160e47, 5fb0070), the concept is stated and a fix is shipped in the MCP ecosystem before this study. The concept stays an extension of CWE-694 and arXiv 2610.35151 and is credited to them and to these sources; it is not a contribution of this study. The contribution is the measurement: the conditions under which agentgateway's id lookup bound a killed call to another session (non-default global debug, a held in-flight call, enough post-restart traffic) and the joins and checks that prevent it. The MCPJam nonce is listed as prior use of the per-start identifier control in `docs/04-controls.md`.
+
+## Addendum 2026-12-14 (publishability round 2): what is left after the vendor docs
+
+The agentgateway docs (5fb0070:62-63) state id reuse across a restart for exactly these ids, so C-alias as originally worded (reuse plus a wrong join) is CWE-694 applied in the domain by the vendor itself. Section 1 above already records that arXiv 2611.23353 has no outcome for intact evidence that binds to the wrong call. The extension this study keeps is the interaction of the two: the orphaned effect removes the killed call's completion-time access line, so its reused id finds exactly one line, of another session, where a completed call's reused id finds two. The concept is renamed orphaned-call id rebinding and credited to arXiv 2611.23353 and CWE-694 (`docs/novelty-decision.md`, addendum for round 2).

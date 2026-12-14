@@ -2,7 +2,7 @@
 
 Use this after an incident, when you have a gateway log that spans a restart and want to say which executed call a line describes. Rows are the records you may hold; columns are the conclusions. Claim ids point to [../reports/claim-ledger.csv](../reports/claim-ledger.csv).
 
-Post-restart id aliasing extends CWE-694 (https://cwe.mitre.org/data/definitions/694.html) and identifier reuse in arXiv 2610.35151.
+Orphaned-call id rebinding extends the orphaned effect of arXiv 2611.23353 and CWE-694 (https://cwe.mitre.org/data/definitions/694.html): a call killed before its completion-time access line leaves its reused id with exactly one access line after a restart, and that line belongs to another session. Id reuse across a restart alone is CWE-694 as agentgateway's docs state it (website 5fb0070), not a concept of this study.
 
 ## Binding a line to a call (agentgateway v1.8.1)
 

@@ -2,13 +2,13 @@
 
 The terms every other document uses. Exact definitions are frozen in [protocol.md](protocol.md) section 3 (tag `protocol-v1`); this page restates them in reading order and adds the catalogue IDs from [standards-mapping.md](standards-mapping.md). Claim ids in square brackets point to [../reports/claim-ledger.csv](../reports/claim-ledger.csv).
 
-Post-restart id aliasing extends CWE-694 (https://cwe.mitre.org/data/definitions/694.html) and identifier reuse in arXiv 2610.35151. The loss half is a replication of the orphaned effect of arXiv 2611.23353.
+Orphaned-call id rebinding extends the orphaned effect of arXiv 2611.23353 and CWE-694 (https://cwe.mitre.org/data/definitions/694.html): a call killed before its completion-time access line leaves its reused id with exactly one access line after a restart, and that line belongs to another session. Id reuse across a restart alone is CWE-694 as agentgateway's docs state it (website 5fb0070), not a concept of this study. The loss half is a replication of the orphaned effect of arXiv 2611.23353.
 
 ## Scenarios and catalogue IDs
 
 | Row | Scenario | CWE | OWASP MCP Top 10 | Other catalogues |
 |---|---|---|---|---|
-| S1 | Post-restart id aliasing: after a restart, an id-only lookup over access lines returns one line of another session | CWE-694 | MCP08:2025 | no good fit in OWASP LLM 2025, OWASP Agentic 2026, ATLAS techniques or ATT&CK; closest mitigation AML.M0024 |
+| S1 | Orphaned-call id rebinding: after a restart, an id-only lookup of a killed call over access lines returns one line of another session, because the call never wrote its own completion-time line | CWE-694 | MCP08:2025 | no good fit in OWASP LLM 2025, OWASP Agentic 2026, ATLAS techniques or ATT&CK; closest mitigation AML.M0024 |
 | S2 | An executed in-flight call has no line in the gateway's own log after a kill | CWE-778 | MCP08:2025 | as S1 |
 | S3 | Per-call ids absent from default logs (agentgateway default `info`; Docker MCP Gateway `--log-calls` has no id) | CWE-778 | MCP08:2025 | as S1 |
 | S4 | ContextForge keeps a client-supplied `X-Correlation-ID` (source fact, not run) | CWE-694 | MCP08:2025, partial fit | no good fit |

@@ -5,7 +5,7 @@ Date: 2026-12-10. Latest search date: 2026-12-14 (pass 5, before writing, `docs/
 ## Candidate claims
 
 - **C-loss** (orphaned effect, measured): under SIGKILL, how many executed tool calls have no line in the gateway's own log, for Docker MCP Gateway v0.44.3, agentgateway v1.8.1 and IBM ContextForge v1.1.2, against an fsynced upstream record, with SIGTERM, graceful-restart and no-restart controls. Reported as a measurement of the orphaned effect of arXiv 2611.23353, not as a concept of ours.
-- **C-alias** (post-restart id aliasing, which extends CWE-694 and identifier reuse in arXiv 2610.35151): after agentgateway is killed and restarted, how often does a join on `request.id` alone bind an executed pre-crash call to a different post-restart call's line, when the log configuration emits `request.id`.
+- **C-alias** (post-restart id aliasing, which extends CWE-694 and identifier reuse in arXiv 2610.35151; superseded on 2026-12-14 by orphaned-call id rebinding, see the round-2 addendum): after agentgateway is killed and restarted, how often does a join on `request.id` alone bind an executed pre-crash call to a different post-restart call's line, when the log configuration emits `request.id`.
 - **C-mit** (mitigation, source fact plus observed counts, per RV7): joins on (`mcp.session.id`, `request.id`), on `trace.id`, or incarnation-aware joins (restart line or time window, J4) give no wrong binding.
 
 ## Closest-work matrix
@@ -73,7 +73,7 @@ Narrowed question (supersedes the charter wording for C-alias; R3 writes it into
 
 Binding wording limits:
 
-- Every text that names post-restart id aliasing says it extends CWE-694 and identifier reuse in arXiv 2610.35151. Never "new", "novel", "first", a new class, zero-day or breakthrough.
+- (Superseded on 2026-12-14 by the round-2 addendum below.) Every text that names post-restart id aliasing says it extends CWE-694 and identifier reuse in arXiv 2610.35151. Never "new", "novel", "first", a new class, zero-day or breakthrough.
 - No text says agentgateway's docs or guidance lead investigators to a wrong binding. The docs say nothing about `request.id`; that silence, and the field's restart behavior, is what may be stated.
 - The default configuration (info) emits no `request.id`; results at debug carry that condition in the same sentence (RV3, RV5).
 - J4 is the realistic baseline for every C-alias number (RV3).
@@ -115,3 +115,23 @@ Reassessment of `prior_application_in_domain` for the recorded domain, "MCP gate
 - In favour of false: MCPJam is an inspector's UI log, its id is minted for dedupe, it reports no reuse and no binding of one call to another session's line; the agentgateway docs state the scope and measure nothing. Neither is an application of the parent to gateway access lines as evidence after a crash.
 - Decision: stays false, and the verdict stays `extension`, crediting CWE-694 and arXiv 2610.35151 as parents. The engine topics record now lists MCPJam (`src-0025571a`) in `domain_ledger` and `evidence_ids` with this reasoning in its summary (seq 2253), and a prior-art record (index github) names it as the closest work. The stop rule is not met: neither source measures the wrong join.
 - Wording consequence: copy must not present the concept, or the per-start identifier fix, as ours. The contribution is the measured conditions of the wrong binding and the join controls. The owner confirms this verdict before release (`release-checklist.md`).
+
+## Addendum 2026-12-14 (publishability round 2): the concept is redefined around the interaction
+
+Round 2 of the R11 gate (`docs/publishability/round-2.md`) found that "post-restart id aliasing", as defined above, is a CWE-694 instance that the vendor already states in the domain: agentgateway's attribute reference says the count "restarts at 1 when the proxy restarts, so the number is unique only within one proxy process" (`docs/evidence/agw-website-5fb0070-attribute-reference.md:62-63`). The parent is applied in the domain, so for that definition `prior_application_in_domain` is true and it is a rename, not an extension.
+
+What remains is the interaction of two parents. A completed pre-crash call whose id is reused finds two access lines, which an investigator sees (J1-access = min(N, M) + 2 in 30 of 30 draws at `info,request=debug`, R24-C03). A call killed in flight never writes its completion-time access line, the orphaned effect of arXiv 2611.23353 (R24-C08). So its reused id finds exactly one access line, and it belongs to another session (R24-C04, R24-C14). This needs a level that prints the killed call's id before completion: at `info,request=debug` no line carries it, so J2 = 0 by construction (`analysis/score.py:55`).
+
+| Field | Value |
+|---|---|
+| Name | orphaned-call id rebinding |
+| Definition | A call killed before its completion-time access line leaves its id, visible only in its earlier debug lines, with no access line of its own, so once the restarted counter reissues that id a lookup over access lines returns exactly one line, and it belongs to another session. |
+| Extends | the orphaned effect (arXiv 2611.23353, `src-fc353d1c`) and CWE-694 (`src-644f230e`) |
+| Nearest terms | identifier reuse across restarts (CWE-694, stated for these ids in agentgateway docs 5fb0070); the orphaned effect |
+| Difference | Each parent alone leaves a signal: a reused id of a completed call finds two lines, and an orphaned effect leaves a call with no line. Together, the orphaned effect removes the line that would have shown the duplicate. Neither parent states this. |
+| Domain | MCP gateway access logs across a gateway crash and restart |
+| Domain ledger | the earlier ledger plus searches of 2026-12-14 stored by `engine search`: arXiv `all:"orphaned effect"` (1 hit, 2611.23353 itself), `all:"orphaned effect" AND all:restart` (0), `all:"request id" AND all:restart AND all:log` (0), `all:"identifier reuse" AND all:log` (0); alphaXiv interaction query (23 hits; nearest by title 2611.26665, settlement flags after restart, and 2612.00477, session recovery for crashed agents, both read by abstract: neither binds a reused id to another session) |
+| prior_application_in_domain | false: the interaction follows from two documented facts, but no source found states or measures it |
+| Verdict | extension (engine topics record 2026-12-14; the old name is recorded as `rename-of-existing` with `prior_application_in_domain: true`) |
+
+Wording rule from here on: copy names the concept "orphaned-call id rebinding" and says it extends the orphaned effect of arXiv 2611.23353 and CWE-694. Plain id reuse across a restart is credited to CWE-694, the agentgateway docs and MCPJam #3633. The release copy does not use the old name. The owner confirms this verdict before release (`release-checklist.md`).

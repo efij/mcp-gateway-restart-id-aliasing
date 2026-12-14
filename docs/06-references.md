@@ -2,7 +2,7 @@
 
 Every entry below comes from [prior-art.csv](prior-art.csv) (prior work, each ID opened and its title matched on the date in the last column) or from [standards-mapping.md](standards-mapping.md) (catalogue entries, re-verified on 2026-12-14). What each work does and the quote that bounds its overlap with this study are in those two files and in [related-work.md](related-work.md). Nothing here is cited from memory.
 
-Post-restart id aliasing extends CWE-694 (https://cwe.mitre.org/data/definitions/694.html) and identifier reuse in arXiv 2610.35151. The loss half is a replication of the orphaned effect of arXiv 2611.23353.
+Orphaned-call id rebinding extends the orphaned effect of arXiv 2611.23353 and CWE-694 (https://cwe.mitre.org/data/definitions/694.html): a call killed before its completion-time access line leaves its reused id with exactly one access line after a restart, and that line belongs to another session. Id reuse across a restart alone is CWE-694 as agentgateway's docs state it (website 5fb0070), not a concept of this study. The loss half is a replication of the orphaned effect of arXiv 2611.23353.
 
 ## Parents of the two halves
 

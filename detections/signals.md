@@ -2,7 +2,7 @@
 
 Three signals over one agentgateway v1.8.1 log stream (docker logs or a file sink, JSON lines). Each is a jq query in this folder; [queries.md](queries.md) has the commands, the output fields and a run over every committed trace. Claim ids point to [../reports/claim-ledger.csv](../reports/claim-ledger.csv).
 
-Post-restart id aliasing extends CWE-694 (https://cwe.mitre.org/data/definitions/694.html) and identifier reuse in arXiv 2610.35151.
+Orphaned-call id rebinding extends the orphaned effect of arXiv 2611.23353 and CWE-694 (https://cwe.mitre.org/data/definitions/694.html): a call killed before its completion-time access line leaves its reused id with exactly one access line after a restart, and that line belongs to another session. Id reuse across a restart alone is CWE-694 as agentgateway's docs state it (website 5fb0070), not a concept of this study.
 
 The stream must keep the startup line (`version: 1.8.1`), the `time` and `duration` fields, and lines from both processes. `request.id` appears only when the `request` target logs at DEBUG [R24-C02]; at default `info` there is nothing to query.
 

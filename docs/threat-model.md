@@ -9,7 +9,7 @@ Diagrams:
 - Mechanism: `diagrams/rendered/aliasing-sequence.html`, `.svg`, `.png`. Source: `diagrams/src/aliasing-sequence.json`. Built from probe run `debug-rep1`.
 - archify `finalize` passed validate, deliver, check and browser-check for both; the passing receipts are in `diagrams/rendered/review-2/` (the top-level `threat-model.finalize*.json` is the earlier run that had no browser). Automated checks only; the PNGs were looked at once, no further visual review.
 
-Concept wording: post-restart id aliasing extends CWE-694 (https://cwe.mitre.org/data/definitions/694.html) and identifier reuse in arXiv 2610.35151. Definition (R2-1): after a gateway restart, a lookup of the in-flight call's id over access lines returns exactly one access line, and that line belongs to a different session. The loss half is the orphaned effect of arXiv 2611.23353, measured on three third-party MCP gateways.
+Concept wording (revised 2026-12-14, publishability round 2): orphaned-call id rebinding extends the orphaned effect of arXiv 2611.23353 and CWE-694 (https://cwe.mitre.org/data/definitions/694.html). Definition: a call killed before its completion-time access line leaves its id, visible only in its earlier debug lines, with no access line of its own, so once the restarted counter reissues that id a lookup over access lines returns exactly one line, and it belongs to another session. Id reuse across a restart alone (the earlier name, post-restart id aliasing) is CWE-694 as agentgateway's docs state it (website 5fb0070), not a concept of this study. The loss half is the orphaned effect of arXiv 2611.23353, measured on three third-party MCP gateways.
 
 ## 1. System in one paragraph
 
@@ -71,7 +71,7 @@ A lookup over access lines for id 11 returns that one line, from session B. An i
 - Any technique that forces a gateway to crash, and any payload beyond benign canary strings and integers (charter).
 - Hosted gateways, third-party MCP servers, live deployments.
 - Host or VM power loss: none of the three gateways fsyncs (lead-pa "Implications"), and a process kill does not drop page-cache data, so the study measures user-space ordering and buffering only.
-- Multiple gateway replicas. The counter is a process static, so any aggregated multi-replica stream already shows duplicate ids with no restart (AR-16, R2-15); stated as a limitation, no replica arm.
+- Multiple gateway replicas. The counter is a process static, so any aggregated multi-replica stream already shows duplicate ids with no restart, inferred from source and not tested (AR-16, R2-15); stated as a limitation, no replica arm.
 - Client-chosen duplicate ids (ContextForge keeps a client `X-Correlation-ID`, lead prior-art-cycle4.md; bifrost #9693, litellm #55084): adjacent work, not measured.
 - Log tampering by an attacker with write access to the sink.
 

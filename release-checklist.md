@@ -1,6 +1,6 @@
 # Release checklist and gate evidence
 
-Updated at R10 (2026-12-14, branch r10-rel) and R13 (2026-12-14, publishability fix R1, plan `docs/superpowers/plans/2026-12-14-publishability-fix-r1.md`). PARTIAL means the agent-checkable part is done and the rest waits on the owner. Nothing has been published, posted, filed or sent.
+Updated at R10 (2026-12-14, branch r10-rel) R13 (2026-12-14, publishability fix R1, plan `docs/superpowers/plans/2026-12-14-publishability-fix-r1.md`) and R14 (2026-12-14, publishability fix R2, plan `docs/superpowers/plans/2026-12-14-publishability-fix-r2.md`; gate rounds in `docs/publishability/`). PARTIAL means the agent-checkable part is done and the rest waits on the owner. Nothing has been published, posted, filed or sent.
 
 ## Gate log
 
@@ -13,8 +13,8 @@ Updated at R10 (2026-12-14, branch r10-rel) and R13 (2026-12-14, publishability 
 | G05 results | PASS | `docs/pilot.md`, `docs/protocol.md` (FROZEN, tag `protocol-v1`, sha256 `1e9a5be8...5385`), `docs/confirmatory.md` (190 of 190 valid, 0 failed), `runs/manifest.csv`, `analysis/discrepancy-log.md` (2 entries), `analysis/reproduction.md` (fresh clone, offline sandbox, 8 of 8 files byte-identical, e5b1e7b); engine result recorded on `r24-protocol-v1` |
 | G06 manuscript and standards | PARTIAL: owner review pending | `reports/paper.md` (PDF not built: no offline tool), `reports/limitations.md`, `reports/claim-ledger.csv` (16 claims, all `supported` in the engine after A, B and C), `docs/standards-mapping.md` (re-verified 2026-12-14) |
 | G07 GitHub package | PARTIAL: license and repo topics are owner items | `README.md`, `docs/01` to `docs/06`, `diagrams/`, `detections/` (`bash detections/check.sh` PASS), `checklists/`, `examples/`, `CITATION.cff`, `scripts/make_images.py`; relative links 0 broken; gitleaks clean |
-| G08 blog | PARTIAL: owner approval, canonical URL and disclosure window pending | `blog.md` = engine render v3 of release `r24-post-restart-id-aliasing`, byte for byte (manifest sha256 `49ef0143e8d1d3d97520e2eb0187bea087e1c984a141c17d1696e13be85848de`); `assets/og-image.png` 1200x630 |
-| G09 distribution | PARTIAL: owner approval pending | `linkedin/launch-post.md` (render v3 `linkedin.md`, byte for byte; draft status is recorded here, not in the file), `assets/linkedin-image.png` 1200x627, `reports/talk-abstract.md`, `reports/talk-outline.md`; engine channels `ch-r24-post-restart-id-aliasing-1` (blog, efijeremiah.com research section) and `-2` (LinkedIn), both status draft |
+| G08 blog | PARTIAL: owner approval, canonical URL and disclosure window pending | `blog.md` = engine render v4 of release `r24-post-restart-id-aliasing`, byte for byte (manifest sha256 `99724a13559dc3c05714c9e2916a6c617780de05eb7f532fbe4673e14baecaa4`); `assets/og-image.png` 1200x630 |
+| G09 distribution | PARTIAL: owner approval pending | `linkedin/launch-post.md` (render v4 `linkedin.md`, byte for byte; draft status is recorded here, not in the file), `assets/linkedin-image.png` 1200x627, `reports/talk-abstract.md`, `reports/talk-outline.md`; engine channels `ch-r24-post-restart-id-aliasing-1` (blog, efijeremiah.com research section) and `-2` (LinkedIn), both status draft |
 | G10 release | BLOCKED (owner only) | list below |
 
 ## Agent checks at R10 (2026-12-14)
@@ -31,10 +31,11 @@ Updated at R10 (2026-12-14, branch r10-rel) and R13 (2026-12-14, publishability 
 | Record | Id |
 |---|---|
 | Frozen protocol | `r24-protocol-v1` (freeze sha256 `494816cc...0d1a`), result recorded 2026-12-13 |
-| Claims | R24-C01 to R24-C16, all `supported` (C06, C07, C08, C10, C11, C12, C16 at version 2 after check C) |
-| Checks | A by `agent:r24-va`, B by `agent:r24-vb`, C by `agent:r24-vc`; analysts `agent:r24-paper` (v1) and `agent:r24-fix` (v2) |
-| Topics | concept "post-restart id aliasing", verdict extension, extends CWE-694 and identifier reuse (arXiv 2610.35151); domain ledger now includes the agentgateway docs page `src-f02671da` |
-| Release | `r24-post-restart-id-aliasing`, rendered v3 (manifest `49ef0143e8d1d3d97520e2eb0187bea087e1c984a141c17d1696e13be85848de`), not approved |
+| Claims | R24-C01 to R24-C16, all `supported`; latest versions C03 v3, C04 v3, C06 v4, C07 v4, C08 v2, C10 v2, C11 v2, C12 v3, C15 v2, C16 v2 |
+| Checks | A by `agent:r24-va`, B by `agent:r24-vb`, C by `agent:r24-vc`; R14 rewordings by `agent:r24-r2-va`, `agent:r24-r2-vb`, `agent:r24-r2-vc`; analysts `agent:r24-paper` (v1), `agent:r24-fix` (v2), `agent:r24-fix2` (R14) |
+| Topics | concept "orphaned-call id rebinding", verdict extension, extends the orphaned effect (arXiv 2611.23353) and CWE-694; the earlier "post-restart id aliasing" is recorded as rename-of-existing (`prior_application_in_domain: true`, agentgateway docs 5fb0070:62-63) |
+| Publishability (R11) | round 1 `agent:pubgate-r1` FIXABLE, round 2 `agent:pubgate-r2` FIXABLE (`docs/publishability/`); round 3 needs a fresh reviewer |
+| Release | `r24-post-restart-id-aliasing`, rendered v4 (manifest `99724a13559dc3c05714c9e2916a6c617780de05eb7f532fbe4673e14baecaa4`), not approved |
 | Site and channels | site `efijeremiah-com` (engine record only); channels -1 blog and -2 LinkedIn, status draft |
 
 ## Review notes the owner should read
@@ -44,6 +45,7 @@ Updated at R10 (2026-12-14, branch r10-rel) and R13 (2026-12-14, publishability 
 - ContextForge v1.1.2 docs disagree on the log level for production (INFO in securing.md and the Helm chart, ERROR in scale.md, code default ERROR); copy calls INFO our test setting.
 - The agentgateway file sink was never measured (discrepancy log).
 - MCPJam inspector PR #3633 (merged 2026-08-02, engine source `src-0025571a`) already mints MCP log event ids from a per-process nonce so they never repeat across a restart. With the agentgateway docs change, the concept and a fix predate this study. The engine keeps `prior_application_in_domain: false` and the verdict extension (topics seq 2253, reasoning in `docs/novelty-decision.md`, addendum MCPJam); all copy now says the contribution is the measured conditions plus join controls, not the concept. The owner decides whether that verdict stands.
+- Concept redefined at R14: the owner confirms "orphaned-call id rebinding" as an extension (`docs/novelty-decision.md`, round-2 addendum). D1, D4, J3, J4a and info-level J2 = 0 are labelled by construction; Wilson intervals are no longer reported on deterministic outcomes (`analysis/results/results.md` still prints them, unchanged).
 - The 30 of 30 concordance is deterministic (it confirms the code path on harness-held calls, `hold_s` 8, at the non-default global debug level); paper, README, blog and LinkedIn say so.
 
 ## Owner-only actions (never done by an agent)
@@ -51,7 +53,7 @@ Updated at R10 (2026-12-14, branch r10-rel) and R13 (2026-12-14, publishability 
 1. Confirm the public number (research-24) and the byline.
 2. Run the independent human challenge for G02.
 3. Fix GitHub Actions billing or accept local test evidence for G04.
-4. Read the paper and the rendered release; approve with `engine approve r24-post-restart-id-aliasing --editor human:efij --sha 49ef0143e8d1d3d97520e2eb0187bea087e1c984a141c17d1696e13be85848de` (render again first if any claim changes).
+4. Read the paper and the rendered release; approve with `engine approve r24-post-restart-id-aliasing --editor human:efij --sha 99724a13559dc3c05714c9e2916a6c617780de05eb7f532fbe4673e14baecaa4` (render again first if any claim changes).
 5. Send the private report in `docs/disclosure.md` through agentgateway's private vulnerability form, then wait for acknowledgement or 90 days before any post.
 6. Choose a license, set repo topics, switch the git author email to the noreply address, make the repo public, tag a public release.
 7. Post the blog to the efijeremiah.com research section and the LinkedIn post, replacing `{{BLOG_URL}}`; submit the talk.

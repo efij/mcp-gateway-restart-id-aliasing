@@ -2,7 +2,7 @@
 
 Plain jq (tested with jq 1.7.1). Read-only: each query reads one log stream on stdin and prints one JSON object per hit. Shared definitions are in [common.jq](common.jq). What each signal means and what to do: [signals.md](signals.md).
 
-Post-restart id aliasing extends CWE-694 (https://cwe.mitre.org/data/definitions/694.html) and identifier reuse in arXiv 2610.35151.
+Orphaned-call id rebinding extends the orphaned effect of arXiv 2611.23353 and CWE-694 (https://cwe.mitre.org/data/definitions/694.html): a call killed before its completion-time access line leaves its reused id with exactly one access line after a restart, and that line belongs to another session. Id reuse across a restart alone is CWE-694 as agentgateway's docs state it (website 5fb0070), not a concept of this study.
 
 ## Input
 

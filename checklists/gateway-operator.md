@@ -1,6 +1,6 @@
 # Gateway operator checklist: logs that survive a restart
 
-For teams running an MCP gateway whose logs may become incident evidence. Results are from agentgateway v1.8.1, Docker MCP Gateway v0.44.3 and ContextForge v1.1.2 at pinned digests [R24-C01]; check your own version before relying on them. Claim ids are rows in [../reports/claim-ledger.csv](../reports/claim-ledger.csv). Post-restart id aliasing extends CWE-694 (https://cwe.mitre.org/data/definitions/694.html) and identifier reuse in arXiv 2610.35151.
+For teams running an MCP gateway whose logs may become incident evidence. Results are from agentgateway v1.8.1, Docker MCP Gateway v0.44.3 and ContextForge v1.1.2 at pinned digests [R24-C01]; check your own version before relying on them. Claim ids are rows in [../reports/claim-ledger.csv](../reports/claim-ledger.csv). Orphaned-call id rebinding extends the orphaned effect of arXiv 2611.23353 and CWE-694 (https://cwe.mitre.org/data/definitions/694.html): a call killed before its completion-time access line leaves its reused id with exactly one access line after a restart, and that line belongs to another session. Id reuse across a restart alone is CWE-694 as agentgateway's docs state it (website 5fb0070), not a concept of this study.
 
 ## Log configuration
 

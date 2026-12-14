@@ -1,6 +1,6 @@
 # Investigator checklist: MCP gateway logs that span a restart
 
-For an incident where you match what MCP tool servers did against a gateway log, and the gateway restarted in the window. Each item points to the result behind it; claim ids are rows in [../reports/claim-ledger.csv](../reports/claim-ledger.csv). Post-restart id aliasing extends CWE-694 (https://cwe.mitre.org/data/definitions/694.html) and identifier reuse in arXiv 2610.35151.
+For an incident where you match what MCP tool servers did against a gateway log, and the gateway restarted in the window. Each item points to the result behind it; claim ids are rows in [../reports/claim-ledger.csv](../reports/claim-ledger.csv). Orphaned-call id rebinding extends the orphaned effect of arXiv 2611.23353 and CWE-694 (https://cwe.mitre.org/data/definitions/694.html): a call killed before its completion-time access line leaves its reused id with exactly one access line after a restart, and that line belongs to another session. Id reuse across a restart alone is CWE-694 as agentgateway's docs state it (website 5fb0070), not a concept of this study.
 
 ## Collect
 
