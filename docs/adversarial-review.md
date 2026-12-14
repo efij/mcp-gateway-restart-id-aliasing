@@ -8,6 +8,8 @@ Goal: try to kill the study. Probe paths below are relative to `exploration/prob
 
 The study survives, narrowed again. The aliasing half does not survive as worded in the charter: its "no duplicate to warn the investigator" clause is false in the only configuration where the wrong binding occurs (AR-01). What survives is a bounded field fact plus a detectability measurement: agentgateway v1.8.1 tags access lines with `request.id` and `connection.id` values that restart at 1 with the process, the docs never say so, and an access-line lookup on a killed call's id returns one access line from another session once post-restart traffic reaches that id. The study must report which checks expose that binding, because the probe data show at least three do. The loss half is a replication of the orphaned effect on third-party gateways; it carries value only as a per-gateway measurement tied to each gateway's logging design (log at call start or at completion).
 
+> Update 2026-12-14 [R24-C16]: this records the agentgateway docs at website 8d21a74, as read in R1, and stays as written. Website commits 3160e47 and 5fb0070 (2026-12-10) now document `request.id` and `connection.id`: "The count restarts at 1 when the proxy restarts", and both ids are unique only within one proxy process (`docs/evidence/agw-website-5fb0070-attribute-reference.md:62`, `docs/related-work.md` addendum 2026-12-14).
+
 ## Findings
 
 | id | finding | severity | evidence | resolution |
@@ -37,6 +39,8 @@ Question: "You turned on debug, ignored timestamps, and found that a counter is 
 
 Answer the study can earn: Yes, the counter is a counter, and the docs never say it is one. We measured what each check costs and catches. Ordering by timestamp does not separate the calls, because an access line is written at completion and a long call looks the same. Duration arithmetic, the session header in the debug events, and the restart line each do separate them, and we report how often each one is available in the sinks we tested. At the default level the field is absent and the question does not arise.
 
+> Update 2026-12-14 [R24-C16]: this records the agentgateway docs at website 8d21a74, as read in R1, and stays as written. Website commits 3160e47 and 5fb0070 (2026-12-10) now document `request.id` and `connection.id`: "The count restarts at 1 when the proxy restarts", and both ids are unique only within one proxy process (`docs/evidence/agw-website-5fb0070-attribute-reference.md:62`, `docs/related-work.md` addendum 2026-12-14).
+
 Answer the study cannot give: that investigators following agentgateway's docs reach a wrong conclusion, that the binding is silent, or any prevalence rate.
 
 ## Strongest defensible framing
@@ -45,6 +49,9 @@ A crash-consistency measurement of three third-party MCP gateways' own logs agai
 
 1. Orphaned effect (replication of 2611.23353 on third-party gateways): per gateway, executed calls missing under SIGKILL, explained by where the gateway writes its call line (start or completion), with SIGTERM and no-restart controls.
 2. Identifier scope (post-restart id aliasing, which extends CWE-694 and identifier reuse in arXiv 2610.35151): agentgateway's `request.id` and `connection.id` are process-scoped counters that restart at 1, undocumented; draw-by-draw concordance with the source rule; which sinks carry the ids and the incarnation boundary; which checks (D1 to D4, J3, J4a, J4b) expose an access-line lookup's wrong binding.
+
+   > Update 2026-12-14 [R24-C16]: this records the agentgateway docs at website 8d21a74, as read in R1, and stays as written. Website commits 3160e47 and 5fb0070 (2026-12-10) now document `request.id` and `connection.id`: "The count restarts at 1 when the proxy restarts", and both ids are unique only within one proxy process (`docs/evidence/agw-website-5fb0070-attribute-reference.md:62`, `docs/related-work.md` addendum 2026-12-14).
+
 3. A defender output: the checks above as detection and review steps, and a suggested fix (a per-start instance id on every line), credited to systemd and 2612.04590.
 
 ## Gate

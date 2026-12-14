@@ -28,6 +28,8 @@ The charter's falsifier has a documentation clause: C-alias fails as a claim abo
 
 Result: for documented practice the falsifier clause is met. No investigator following the docs would make the id-only join. The clause is not met for the field itself: the docs show how to turn on debug (debug.md:84), at debug the line carries `request.id`, the docs do not say it restarts at 1, and the code makes it restart (telemetry.rs:46, :77). The concept stands as a hazard of that field.
 
+> Update 2026-12-14 [R24-C16]: this records the agentgateway docs at website 8d21a74, as read in R1, and stays as written. Website commits 3160e47 and 5fb0070 (2026-12-10) now document `request.id` and `connection.id`: "The count restarts at 1 when the proxy restarts", and both ids are unique only within one proxy process (`docs/evidence/agw-website-5fb0070-attribute-reference.md:62`, `docs/related-work.md` addendum 2026-12-14). Applies to the first bullet and to "the docs do not say it restarts at 1" above; see also "Addendum 2026-12-14" below.
+
 ## Concept check: post-restart id aliasing
 
 | Field | Value |
@@ -61,6 +63,9 @@ Searches of the parent idea (identifier reuse, duplicate or reset request ids) i
 2. The investigator check narrows C-alias. agentgateway's guidance correlates by time, session and trace id, never by `request.id`, and the default line has no `request.id`. C-alias is therefore a claim about the `request.id` field when an operator enables debug output, not about documented investigative practice. Not GO: the charter question as written implies the id-only join is a practice; it is a hazard of a field.
 3. Not REPLICATE: no prior measurement on these gateways exists to replicate.
 4. Not STOP: the falsifier's documentation clause is met only for documented practice; the field hazard remains measurable and undocumented.
+
+   > Update 2026-12-14 [R24-C16]: this records the agentgateway docs at website 8d21a74, as read in R1, and stays as written. Website commits 3160e47 and 5fb0070 (2026-12-10) now document `request.id` and `connection.id`: "The count restarts at 1 when the proxy restarts", and both ids are unique only within one proxy process (`docs/evidence/agw-website-5fb0070-attribute-reference.md:62`, `docs/related-work.md` addendum 2026-12-14). "Undocumented" in item 4 describes the docs at 8d21a74; the field hazard remains measurable (see "Addendum 2026-12-14" below).
+
 
 Narrowed question (supersedes the charter wording for C-alias; R3 writes it into the protocol):
 

@@ -20,11 +20,11 @@ Claim ids in square brackets are rows in [reports/claim-ledger.csv](reports/clai
 
 ## Which join or check prevents the wrong binding
 
-J2 and the D checks: global debug, docker logs, 31 J2 bindings. J3, J4a and J4b: the 18 draws where the id-only lookup gave a wrong binding (40 bindings, global debug SIGKILL and SIGTERM) [R24-C06, R24-C07, R24-C12]:
+The D checks: global debug SIGKILL, docker logs, 31 J2 bindings. J2, J3, J4a and J4b: the 18 draws where the id-only lookup gave a wrong binding (40 bindings, global debug SIGKILL and SIGTERM) [R24-C06, R24-C07, R24-C12]:
 
 | Join or check | What it reads | Wrong bindings, or bindings contradicted | Use it? |
 |---|---|---|---|
-| J2, id only over access lines | `request.id` | 31 wrong bindings, all at global debug | No |
+| J2, id only over access lines | `request.id` | 40 wrong bindings, all at global debug: 31 under SIGKILL plus 9 under SIGTERM | No |
 | J3, session plus id | `mcp.session.id`, `request.id` | 0 wrong bindings in the 18 draws with id-only wrong bindings | Yes |
 | J4a, incarnation by restart line | startup line, `request.id` | 0 wrong bindings (zero by construction once the startup line is kept) | Yes |
 | J4b, incarnation by start time | `time` minus `duration` | 0 wrong bindings | Yes |
@@ -57,6 +57,7 @@ Needs `python3` (3.11 or later, standard library only), `make`, `tar` and `shasu
 
 ```sh
 make test      # unit tests for the scorers, report and harness
+uv run pytest -q   # the same 59 tests under pytest (uv dev group in pyproject.toml)
 make report    # scores the 190 confirmatory draws in runs/confirm-inputs.tar.gz and writes analysis/results/
 git diff --exit-code analysis/results && echo "byte-identical to the committed results"
 ```

@@ -77,7 +77,7 @@ When we checked the docs for this study they did not mention the access-log requ
 
 ## Which checks catch the wrong binding?
 
-At global debug, the session header, duration arithmetic and the restart line each contradicted 31 of 31 wrong bindings, while timestamp order alone contradicted 0 of 31. Where the id-only lookup went wrong at global debug, 40 times in 18 draws, joining on session plus id or splitting the log at restart lines gave 0 wrong bindings. At global debug there were 31 wrong bindings over 69 in-flight calls; that count follows our draw distribution and is not a rate.
+At global debug under SIGKILL, the session header, duration arithmetic and the restart line each contradicted 31 of 31 wrong bindings, while timestamp order alone contradicted 0 of 31. Where the id-only lookup went wrong at global debug, 40 times in 18 draws, joining on session plus id or splitting the log at restart lines gave 0 wrong bindings. At global debug under SIGKILL there were 31 wrong bindings over 69 in-flight calls, and 9 more under SIGTERM (40 in all); that count follows our draw distribution and is not a rate.
 
 ## How do the three gateways differ on missing call lines?
 

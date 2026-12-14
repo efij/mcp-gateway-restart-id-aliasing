@@ -1,0 +1,14 @@
+[project]
+name = "research-24"
+version = "0.0.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["analysis/tests", "harness/tests"]
