@@ -1,6 +1,6 @@
 DRAFT, not published (owner gate). Disclosure to agentgateway is pending.
 
-# Talk outline (30 minutes)
+# Talk outline (30 minutes, DFIR or Blue Team village, or workshop)
 
 Claim ids point to [claim-ledger.csv](claim-ledger.csv). Every J2 number in the talk is said with "at global debug", and the `info,request=debug` result comes before it.
 
