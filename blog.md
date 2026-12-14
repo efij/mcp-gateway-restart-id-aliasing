@@ -1,7 +1,7 @@
 ---
 title: "Request ids that restart with the process: MCP gateway logs after a crash"
 description: "What happens to an MCP gateway's own call log when the gateway is killed mid-call, measured on agentgateway, Docker MCP Gateway and ContextForge."
-slug: mcp-gateway-restart-id-aliasing
+slug: mcp-gateway-orphaned-call-id-rebinding
 date: 2026-12-14
 author: "Efi Jeremiah"
 byline: "Efi Jeremiah / AgentDFIR Labs"
@@ -21,11 +21,11 @@ research_id: lead-20261208-when-three-open-source-mcp
 report_id: r24-post-restart-id-aliasing
 claims:
   - R24-C01@1
-  - R24-C02@1
+  - R24-C02@4
   - R24-C03@3
   - R24-C04@3
   - R24-C05@1
-  - R24-C06@4
+  - R24-C06@5
   - R24-C07@4
   - R24-C08@2
   - R24-C09@1
@@ -47,11 +47,11 @@ On agentgateway v1.8.1, a tool call killed in flight left no access line, and at
 ## Key findings
 
 - **We ran agentgateway v1.8.1, Docker MCP Gateway v0.44.3 and ContextForge v1.1.2, each pulled by pinned digest, in 18 cells; 190 of 190 confirmatory draws were valid and every cell reached its frozen n (30 per primary cell, 5 per secondary cell).** Scope: Confirmatory batch, 18 cells, 3 gateways at pinned digests.
-- **agentgateway v1.8.1 numbers `request.id` and `connection.id` with per-process counters that start at 1 and prints them only when the `request` target is at DEBUG.** Scope: agentgateway v1.8.1 (commit b22a72a0) source, read in R1 and R2.
+- **agentgateway v1.8.1 numbers `request.id` and `connection.id` with per-process counters that start at 1. Its access line (the `request` target) carries them only when that target is at DEBUG; the log formatter also adds both ids to any other event emitted inside the request's scope whenever that event's own level is enabled.** Scope: agentgateway v1.8.1 (commit b22a72a0) source, read in R1 and R2.
 - **At `info,request=debug` after SIGKILL, J2 was 0 in 30 of 30 draws for `request.id` and for `connection.id`, by construction: at that level no log line carries the killed call's id; J1-access equalled min(N, M) + 2 in 30 of 30 draws (437 lines in total).** Scope: agentgateway v1.8.1, info,request=debug, SIGKILL, 30 draws.
 - **At global debug after SIGKILL, the observed J2 ids equalled the draw-only prediction in 30 of 30 draws (mismatch 0 of 30); the outcome is deterministic given the counter code and the harness-held calls, so it confirms the code path, not a rate.** Scope: agentgateway v1.8.1, global debug, SIGKILL, 30 draws.
 - **At global debug, 31 J2 ids were observed and 31 predicted over 69 in-flight calls, in 15 of 30 draws; `connection.id` J2 equalled `request.id` J2 in 30 of 30 draws; the counts follow the experimenter's draw distribution and are not a rate.** Scope: agentgateway v1.8.1, global debug, SIGKILL, 30 draws, 69 in-flight calls.
-- **At global debug, the session check (D1), duration arithmetic (D2) and restart line (D3) were each available and each contradicted the id-only binding for 31 of 31 J2 bindings in docker logs; D1 holds by construction once the session header is available, because a J2 binding is defined as one to a different session, while D2 and D3 are measured.** Scope: 31 J2 bindings at global debug, docker logs sink.
+- **At global debug, the session check (D1), duration arithmetic (D2) and restart line (D3) were each available and each contradicted the id-only binding for 31 of 31 J2 bindings in docker logs. All three hold by construction once their fields are logged: a J2 binding is defined as one to a different session (D1); the bound line is a post-restart line, so a startup line lies between it and the killed call (D3); and the bound line starts after the restart line whenever its duration is shorter than the time since the restart (D2). What was measured is that the session header, the startup line and the line times and durations were in the sink.** Scope: 31 J2 bindings at global debug, docker logs sink.
 - **At global debug, timestamp order alone (D4) was available for 31 of 31 J2 bindings and contradicted the binding for 0 of 31, by construction: the access line is written at completion, so a later timestamp fits a long call.** Scope: 31 J2 bindings at global debug, docker logs sink.
 - **Under SIGKILL, agentgateway had no access line for 69 of 69 (global debug), 72 of 72 (`info,request=debug`) and 14 of 14 (default `info`) in-flight calls; every missing line was never written, with 0 written then dropped and 0 extra lines.** Scope: agentgateway v1.8.1 SIGKILL cells agw.debug.kill, agw.info.kill, agw.default.kill, 65 draws.
 - **Under SIGTERM then restart, agentgateway wrote no access line for 25 of 25 held calls (14 of 14 at `info,request=debug`, 11 of 11 at global debug), extra 0, inside the registered range of 0 to k per draw.** Scope: agentgateway v1.8.1 SIGTERM cells agw.info.term, agw.debug.term, 10 draws.
@@ -77,7 +77,7 @@ When we checked the docs for this study they did not mention the access-log requ
 
 ## Which checks catch the wrong binding?
 
-At global debug under SIGKILL, the session header, duration arithmetic and the restart line each contradicted 31 of 31 wrong bindings. The session check holds by construction, because a wrong binding is defined as one to another session; what it measured is that the header was there. Timestamp order alone contradicted 0 of 31, also by construction: the bound line is a post-restart line, so a later time fits a long call. Where the id-only lookup went wrong at global debug, 40 times in 18 draws, joining on session plus id or splitting the log at restart lines gave 0 wrong bindings; both are 0 by construction, since neither join can return another session's line or cross a restart. At global debug under SIGKILL there were 31 wrong bindings over 69 in-flight calls, and 9 more under SIGTERM (40 in all); that count follows our draw distribution and is not a rate.
+At global debug under SIGKILL, the session header, duration arithmetic and the restart line each contradicted 31 of 31 wrong bindings. All three hold by construction once their fields are logged: a wrong binding is defined as one to another session; the bound line is a post-restart line, so a restart line lies between it and the killed call; and its start falls after the restart line whenever its duration is shorter than the time since the restart. What the 31 of 31 measured is that the session header, the restart line and the line times and durations were in the log, not how often the checks would work elsewhere. Timestamp order alone contradicted 0 of 31, also by construction: the bound line is a post-restart line, so a later time fits a long call. Where the id-only lookup went wrong at global debug, 40 times in 18 draws, joining on session plus id or splitting the log at restart lines gave 0 wrong bindings; both are 0 by construction, since neither join can return another session's line or cross a restart. At global debug under SIGKILL there were 31 wrong bindings over 69 in-flight calls, and 9 more under SIGTERM (40 in all); that count follows our draw distribution and is not a rate.
 
 ## How do the three gateways differ on missing call lines?
 
@@ -90,7 +90,7 @@ We reran the same scoring code on the same committed input bundle, offline from 
 ## What are the limits of this result?
 
 - R24-C01: One host, one version per gateway.
-- R24-C02: Source read through repo docs; not re-fetched at R9.
+- R24-C02: Read in the agentgateway source at commit b22a72a0 (v1.8.1): counters in crates/core/src/telemetry.rs:45-46 and :73-77, formatter in telemetry.rs:386-395 and :620-626, access-line gate in crates/agentgateway/src/telemetry/log.rs:1945-1956. Our runs used default info, info,request=debug and global debug only, so no run isolates a non-request target at DEBUG; other versions not checked.
 - R24-C03: Draws chosen by the experimenter; not a rate. J2 = 0 follows from the log level, not from a test.
 - R24-C04: Global debug logs full headers and bodies; no prevalence claimed. Deterministic outcome: no interval is reported.
 - R24-C05: Count set by the draw distribution; not a rate.

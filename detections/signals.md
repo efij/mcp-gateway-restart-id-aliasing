@@ -4,7 +4,7 @@ Three signals over one agentgateway v1.8.1 log stream (docker logs or a file sin
 
 Orphaned-call id rebinding extends the orphaned effect of arXiv 2611.23353 and CWE-694 (https://cwe.mitre.org/data/definitions/694.html): a call killed before its completion-time access line leaves its reused id with exactly one access line after a restart, and that line belongs to another session. Id reuse across a restart alone is CWE-694 as agentgateway's docs state it (website 5fb0070), not a concept of this study.
 
-The stream must keep the startup line (`version: 1.8.1`), the `time` and `duration` fields, and lines from both processes. `request.id` appears only when the `request` target logs at DEBUG [R24-C02]; at default `info` there is nothing to query.
+The stream must keep the startup line (`version: 1.8.1`), the `time` and `duration` fields, and lines from both processes. The access line carries `request.id` only when the `request` target logs at DEBUG [R24-C02]; at default `info` our runs printed no id, so there is nothing to query.
 
 | Signal | Query | What it flags | Meaning | What to do | Evidence |
 |---|---|---|---|---|---|

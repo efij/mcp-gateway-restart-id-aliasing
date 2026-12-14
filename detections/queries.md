@@ -12,7 +12,7 @@ One agentgateway v1.8.1 stream covering both processes, one JSON object per line
 docker logs <gateway-container> > gw.log 2>&1   # a copy of the evidence; the queries never write to it
 ```
 
-Non-JSON lines are skipped. `request.id` is present only when the `request` target logs at DEBUG [R24-C02].
+Non-JSON lines are skipped. `request.id` is on the access line only when the `request` target logs at DEBUG; other events in the request's scope carry it whenever their own level is enabled [R24-C02].
 
 ## Commands
 
