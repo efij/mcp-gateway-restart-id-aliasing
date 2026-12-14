@@ -2,6 +2,8 @@
 name = "research-24"
 version = "0.0.0"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = []
 
 [dependency-groups]

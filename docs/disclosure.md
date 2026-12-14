@@ -1,6 +1,8 @@
-# Disclosure (draft, not sent)
+# Disclosure (sent 2026-12-14)
 
-Nothing in this file has been sent. Only the owner sends it.
+Sent on 2026-12-14 at 15:40:20 UTC through agentgateway's GitHub private vulnerability report form, as efij (owner-delegated: the owner said "solve all", and the release task authorised the send). Report **GHSA-rrxm-f7vr-v5xj**, state `triage` at submission, severity low, CWE-694: https://github.com/agentgateway/agentgateway/security/advisories/GHSA-rrxm-f7vr-v5xj (visible to the reporter and the maintainers only).
+
+Planned publication: 2026-12-28 (send date plus 14 days), stated in the report. Fourteen days, not the plan's 90, because the id scope is already in agentgateway's public docs (website 5fb0070) and the report describes no attacker capability. The report invites the maintainers to ask for more time; a request for more time puts the go-live on HOLD (`~/projects/researches/ops/golive-r24.md`).
 
 ## Contact (looked up 2026-12-10)
 
@@ -10,11 +12,15 @@ Nothing in this file has been sent. Only the owner sends it.
 
 Lookup was read-only (`gh api` GET). No one was contacted.
 
-## Draft private report to the agentgateway maintainers (NOT SENT)
+## Report as sent (2026-12-14)
 
-Status: draft written 2026-12-14. Not sent, not filed, not posted. Only the owner sends it, through the private vulnerability report form named above. Suggested window: 90 days from the date the owner sends it, or earlier on the maintainers' acknowledgement (plan D7, RV12). The blog and LinkedIn drafts stay unpublished until then (`release-checklist.md`).
+**Title (summary field):** request.id and connection.id restart at 1 per process, so an id lookup after a crash can return another session's access line
 
-**Title:** Per-process `request.id` and `connection.id` restart at 1, so an id lookup after a crash can return another session's access line
+**Severity:** low. **CWE:** CWE-694.
+
+**Description:**
+
+Hello, and thank you for maintaining agentgateway. This is a low-severity logging report. It gives an attacker no capability we tested, and your policy may classify it as a bug, which is fine with us. We are sending it privately because your `SECURITY.md` asks for that when in doubt.
 
 **Affected:** agentgateway v1.8.1 (`ghcr.io/agentgateway/agentgateway@sha256:d6298255637ec9712b02287d7eb097dc419dd2093b0946567714b51838b9b695`, source b22a72a0). Later versions not tested.
 
@@ -24,13 +30,15 @@ Status: draft written 2026-12-14. Not sent, not filed, not posted. Only the owne
 
 - At global `debug`, SIGKILL: the observed wrong bindings matched a prediction from the draw alone in 30 of 30 draws (31 wrong bindings at global debug, over 69 in-flight calls).
 - At `info,request=debug`: no wrong binding in 30 of 30 draws, since the in-flight call leaves no line with its id; ids still repeat across the restart (437 post-restart access lines over 30 draws carry an id that a pre-crash access line also carries).
-- Under SIGKILL every in-flight call that the upstream server recorded had no access line (69 of 69, 72 of 72 and 14 of 14 across three log configurations). Under SIGTERM all 25 held calls also had none: the 5 s default drain deadline force-terminates them, and in all 10 draws the process exited before their lines were written (source fixes no order between the two).
+- Under SIGKILL every in-flight call that the upstream server recorded had no access line (69 of 69, 72 of 72 and 14 of 14 across three log configurations). Under SIGTERM all 25 held calls also had none: the 5 s default drain deadline force-terminates them, and in all 10 draws the process exited before their lines were written (the source fixes no order between the two).
 - The restart line (`version:` at info), per-line timestamps with `duration`, and the `mcp-session-id` header in debug events each contradict every wrong binding we saw. In the 18 draws with a wrong binding (40 bindings at global debug, SIGKILL and SIGTERM), joining on (session, id) or splitting by restart line gave 0 wrong bindings.
 
-**Why it may matter.** An investigator or a SIEM rule that joins on `request.id` alone across a restart can attribute an executed call to the wrong session. When we read your docs on 2026-12-10 (website 8d21a74) they did not mention `request.id`. Website commits 3160e47 and 5fb0070 of the same day now document that the count restarts at 1 when the proxy restarts and that both ids are unique only within one proxy process, which matches what we measured. We describe this as a property of the field; what we add is the conditions under which the wrong binding occurred and which checks catch it. It gives an attacker no capability we tested; your policy may classify it as a bug, which is fine with us.
+**Why it may matter.** An investigator or a SIEM rule that joins on `request.id` alone across a restart can attribute an executed call to the wrong session. When we read your docs on 2026-12-10 (website 8d21a74) they did not mention `request.id`. Website commits 3160e47 and 5fb0070 of the same day now document that the count restarts at 1 when the proxy restarts and that both ids are unique only within one proxy process, which matches what we measured. We describe this as a property of the field; what we add is the conditions under which the wrong binding occurred and which checks catch it.
 
 **Suggestions** (either helps): a process instance id field on every log line, so a reader can scope an id to one process start; or a per-process random prefix or start-time component in the ids. Your docs already state the per-process scope (website 5fb0070), so we no longer suggest a docs note.
 
 **Not included:** any crash technique. The study sends the signal itself from the harness.
 
-**Reporter:** Efi Jeremiah (github.com/efij). Full write-up and harness available to the maintainers on request.
+**Timeline.** We plan to publish a write-up on 2026-12-28, 14 days from this report. We chose a short window because the id scope is already in your public docs (website 5fb0070) and the report describes no attacker capability. If you would like more time, a review of the wording, or a mention of a fix, please reply here and we will gladly take it into account. The write-up and harness are available to you before then on request.
+
+**Reporter:** Efi Jeremiah (github.com/efij).

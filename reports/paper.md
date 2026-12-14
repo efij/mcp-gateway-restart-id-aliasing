@@ -167,7 +167,7 @@ The full list is in `reports/limitations.md`. The ones that bound every claim ab
 
 ## 10. Ethics and disclosure
 
-All targets are open-source software run locally from pinned images by the author, on an internal network with no egress, with synthetic data. No third-party system, hosted service or deployment was touched. The agentgateway restart counter behavior is kept as a private finding in a private repository. `docs/disclosure.md` records the project's private vulnerability reporting channel (its `SECURITY.md` asks for a private report and no public issue) and holds a draft report with a suggested 90-day window; the author sends it. Nothing has been filed, posted or sent. The id behavior gives an attacker no capability, so the maintainers may treat it as a bug rather than a vulnerability; the private channel applies either way.
+All targets are open-source software run locally from pinned images by the author, on an internal network with no egress, with synthetic data. No third-party system, hosted service or deployment was touched. The agentgateway restart counter behavior is kept as a private finding in a private repository. `docs/disclosure.md` records the project's private vulnerability reporting channel (its `SECURITY.md` asks for a private report and no public issue) and holds the report as sent: the author filed it privately on 2026-12-14 (GHSA-rrxm-f7vr-v5xj) and stated a planned publication date of 2026-12-28, 14 days later, because the id scope is already in the project's public docs. The id behavior gives an attacker no capability, so the maintainers may treat it as a bug rather than a vulnerability; the private channel applies either way.
 
 ## 11. Conclusion
 

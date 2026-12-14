@@ -7,3 +7,4 @@ authors:
 repository-code: "https://github.com/efij/mcp-gateway-restart-id-aliasing"
 type: software
 version: "draft"
+license: MIT

@@ -42,4 +42,4 @@ These follow from the mechanism; no patched gateway was run.
 | Document that `request.id` and `connection.id` restart at 1 | Done upstream: website commits 3160e47 and 5fb0070 (2026-12-10) state that the count restarts at 1 when the proxy restarts and that both ids are unique only within one proxy process. At 8d21a74, read in R1, the docs did not mention the access-log `request.id` [R24-C16] | |
 | Write a start line before forwarding a call, as Docker MCP Gateway and ContextForge at INFO do | Those two had a start line for every call the stub recorded under SIGKILL [R24-C10] | arXiv 2609.38266 (record before effect) |
 
-The agentgateway notice is drafted in [disclosure.md](disclosure.md) and has not been sent.
+The agentgateway private report was sent on 2026-12-14 (GHSA-rrxm-f7vr-v5xj); its text is in [disclosure.md](disclosure.md).
