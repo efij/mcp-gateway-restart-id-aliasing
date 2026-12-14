@@ -104,3 +104,14 @@ Effect on the decision:
 - The stop rule needs a report that also measures the wrong join. The docs change states the mechanism and measures nothing, so the stop rule is not met and the measurement gap for C-alias holds.
 - The project now states the restart behavior in the domain itself. Our contribution narrows to the measured conditions of the wrong binding (global debug, a killed in-flight call, enough post-restart traffic), the counts and which checks catch it. Copy no longer says the docs do not mention the restart.
 - Open for the owner: whether a vendor docs statement of per-process uniqueness, dated the day of R1, counts as a prior application of the parent in the domain for the engine's `prior_application_in_domain: false` on the concept record. This pass did not change the engine topics record.
+
+## Addendum 2026-12-14 (publishability review): MCPJam inspector PR #3633
+
+The independent publishability review found MCPJam inspector PR #3633 (merged 2026-08-02, https://github.com/MCPJam/inspector/pull/3633), which no earlier pass hit: the GitHub passes searched gateway repos, not MCP inspectors or clients. Read with `gh` on 2026-12-14 (`docs/related-work.md`, addendum on MCPJam). It mints MCP RPC traffic-log event ids as a per-process nonce plus counter "so ids never repeat across a restart".
+
+Reassessment of `prior_application_in_domain` for the recorded domain, "MCP gateway access logs across a gateway crash and restart":
+
+- In favour of true: MCPJam applies the parent idea (no id reuse across a restart) to MCP traffic-log ids, and the agentgateway docs (3160e47, 5fb0070) state the per-process scope of these exact ids.
+- In favour of false: MCPJam is an inspector's UI log, its id is minted for dedupe, it reports no reuse and no binding of one call to another session's line; the agentgateway docs state the scope and measure nothing. Neither is an application of the parent to gateway access lines as evidence after a crash.
+- Decision: stays false, and the verdict stays `extension`, crediting CWE-694 and arXiv 2610.35151 as parents. The engine topics record now lists MCPJam (`src-0025571a`) in `domain_ledger` and `evidence_ids` with this reasoning in its summary (seq 2253), and a prior-art record (index github) names it as the closest work. The stop rule is not met: neither source measures the wrong join.
+- Wording consequence: copy must not present the concept, or the per-start identifier fix, as ours. The contribution is the measured conditions of the wrong binding and the join controls. The owner confirms this verdict before release (`release-checklist.md`).

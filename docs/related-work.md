@@ -107,3 +107,16 @@ The table above records the docs at website commit 8d21a74 (committed 2026-12-09
 - The agentgateway repo's `schema/tracing.md` (added on main in 718b211, 2026-12-04, after v1.8.1) lists both ids, with no restart note.
 
 What changes: the docs now name both ids as keys for matching spans to log lines and state the restart at 1 and the per-process scope. The sentence "nothing in the docs says it restarts at 1" in "What this means for H1" was true at 8d21a74 and is not true of the current docs. What does not change: the documented correlation keys in the table, the default level and the default line. The project's statement agrees with our measurement; our contribution narrows to the measured conditions of the wrong binding and the per-check contradiction counts.
+
+## Addendum 2026-12-14: MCPJam inspector PR #3633 (found by the publishability review)
+
+Source: https://github.com/MCPJam/inspector/pull/3633, by chelojimenez, merged 2026-08-02T23:38Z at merge commit 1c88b8a3 (read with `gh pr view` and `gh api` on 2026-12-14; `docs/evidence/mcpjam-inspector-pr3633.json`, `docs/evidence/mcpjam-inspector-1c88b8a3-rpc-log-event-id.ts.txt`; engine source `src-0025571a`).
+
+| Question | Answer |
+|---|---|
+| What it does | Every MCP RPC traffic-log event in the MCPJam inspector gets an `eventId` from `nextRpcLogEventId()`, a per-process nonce plus a counter (`rpc:<nonce>:<n>`). The browser store keys rows on it, so a replayed or re-ingested event updates its row instead of adding a duplicate. |
+| In its words | "The nonce is per PROCESS, so ids never repeat across a restart (a reconnecting browser must not mistake a brand-new frame for one it already rendered)" (`rpc-log-event-id.ts`); PR body: "The nonce prevents id reuse across a restart." |
+| Bearing on C-alias | It states, inside MCP tooling, the parent idea that a per-process counter id must not repeat across a restart, and ships the remedy this study recommends (a per-start identifier on every id). It predates the study by about four months. |
+| What it does not do | It is an inspector's traffic-log UI, not a gateway access log used as evidence; the bug it fixed was replay duplication, not an observed restart reuse; it measures no lookup that binds a killed call to another session. |
+
+Effect: together with the agentgateway docs change (3160e47, 5fb0070), the concept is stated and a fix is shipped in the MCP ecosystem before this study. The concept stays an extension of CWE-694 and arXiv 2610.35151 and is credited to them and to these sources; it is not a contribution of this study. The contribution is the measurement: the conditions under which agentgateway's id lookup bound a killed call to another session (non-default global debug, a held in-flight call, enough post-restart traffic) and the joins and checks that prevent it. The MCPJam nonce is listed as prior use of the per-start identifier control in `docs/04-controls.md`.

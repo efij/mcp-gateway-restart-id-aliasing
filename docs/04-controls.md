@@ -38,7 +38,7 @@ These follow from the mechanism; no patched gateway was run.
 
 | Control | Rationale | Prior use |
 |---|---|---|
-| Add a per-process start identifier (random, or a start epoch) to every line, or make the request id unique across restarts | Removes the duplicate key; J4a shows the restart line already separates incarnations when kept | systemd `_SYSTEMD_INVOCATION_ID`; herddb #848 fixed transaction id reuse with an epoch ([06-references.md](06-references.md)) |
+| Add a per-process start identifier (random, or a start epoch) to every line, or make the request id unique across restarts | Removes the duplicate key; J4a shows the restart line already separates incarnations when kept | systemd `_SYSTEMD_INVOCATION_ID`; herddb #848 fixed transaction id reuse with an epoch; MCPJam inspector #3633 (merged 2026-08-02) already mints MCP RPC log event ids as a per-process nonce plus counter, "so ids never repeat across a restart" ([06-references.md](06-references.md)) |
 | Document that `request.id` and `connection.id` restart at 1 | Done upstream: website commits 3160e47 and 5fb0070 (2026-12-10) state that the count restarts at 1 when the proxy restarts and that both ids are unique only within one proxy process. At 8d21a74, read in R1, the docs did not mention the access-log `request.id` [R24-C16] | |
 | Write a start line before forwarding a call, as Docker MCP Gateway and ContextForge at INFO do | Those two had a start line for every call the stub recorded under SIGKILL [R24-C10] | arXiv 2609.38266 (record before effect) |
 
