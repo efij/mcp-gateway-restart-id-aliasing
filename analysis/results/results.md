@@ -7,9 +7,11 @@ Draws: 190 valid of 190 attempts. M + 2 check: 95 of 95 agentgateway draws.
 ## H-info: agentgateway `info,request=debug`, SIGKILL
 
 - Draws with J2 = 0 (`request.id`): 30 of 30; (`connection.id`): 30 of 30.
-- Draws with J1-access > 0: 30 of 30; J1-access = min(N, M) + 2: 30 of 30. Total J1-access lines: 437.
+- Draws with J1-access > 0: 30 of 30; J1-access = min(N, M) + 2: 30 of 30. Total J1-access lines: 437. N is pre-crash calls, M post-restart calls; + 2 counts the two session-setup requests.
 
-## H-alias: agentgateway global debug, SIGKILL (every J2 number here is at global debug)
+## Orphaned-call id rebinding (protocol H-alias): agentgateway global debug, SIGKILL
+
+J2 is a killed call's id whose lookup over access lines returns exactly one line, from another session (a wrong binding). Every J2 number here is at global debug.
 
 - Rule concordance: 30 of 30; mismatch 0 of 30.
 - J2 ids at global debug: 31 observed, 31 predicted by the draw-only rule, over 69 in-flight calls; draws with any J2: 15 of 30. Counts follow the experimenter's draw distribution and are not a rate.
@@ -17,12 +19,14 @@ Draws: 190 valid of 190 attempts. M + 2 check: 95 of 95 agentgateway draws.
 
 ## H-disamb: checks per wrong binding (docker logs, global debug)
 
-| Check | Available | Exposes |
-|---|---|---|
-| D1 | 31 of 31 | 31 of 31 |
-| D2 | 31 of 31 | 31 of 31 |
-| D3 | 31 of 31 | 31 of 31 |
-| D4 | 31 of 31 | 0 of 31 |
+D1 session header, D2 duration arithmetic, D3 restart line between the call and the bound line, D4 timestamp order alone. Exposes: the check shows the bound line belongs to another call. Available: the sink holds the check's fields.
+
+| Check | Available | Exposes | Basis |
+|---|---|---|---|
+| D1 | 31 of 31 | 31 of 31 | by construction: a wrong binding is to another session |
+| D2 | 31 of 31 | 31 of 31 | by construction whenever the bound line's duration is shorter than the time since the restart line |
+| D3 | 31 of 31 | 31 of 31 | by construction: the bound line is a post-restart line |
+| D4 | 31 of 31 | 0 of 31 | by construction: the access line is written at completion, so a later time fits a long call |
 
 ## H-loss: per cell
 
@@ -48,6 +52,8 @@ Draws: 190 valid of 190 attempts. M + 2 check: 95 of 95 agentgateway draws.
 | dmg.logcalls.term | 5 | 17 | 0 | 0 | 0 | 0 | 10 | 0 | 0 |
 
 ## Secondary joins (agentgateway)
+
+J1-access: post-restart access lines whose id also appears on a pre-crash access line (a lookup finds two lines). J3 joins on session plus id, J4a on id within one process lifetime (split at restart lines), J4b on id plus a start time within 1 s of the killed call. J3, J4a and J4b count wrong bindings.
 
 | Cell | J1-access | J2 ids | J3 | J4a | J4b |
 |---|---|---|---|---|---|

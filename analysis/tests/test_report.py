@@ -17,6 +17,26 @@ class TestReport(unittest.TestCase):
         self.assertEqual(report.pct(report.prop(30, 30)), "30 of 30")
         self.assertEqual(report.pct(report.prop(0, 0)), "0 of 0")
 
+    def _committed(self, name):
+        import json
+        with open(os.path.join(os.path.dirname(report.__file__), "results", name)) as f:
+            return json.load(f)
+
+    def test_results_md_names_the_concept_and_labels_d_rows_by_construction(self):
+        md = report.results_md(self._committed("stats.json"), self._committed("sensitivity.json"))
+        self.assertIn("## Orphaned-call id rebinding (protocol H-alias): agentgateway global debug, SIGKILL", md)
+        self.assertNotIn("## H-alias", md)
+        self.assertIn("| Check | Available | Exposes | Basis |", md)
+        rows = [line for line in md.splitlines() if line.startswith("| D")]
+        self.assertEqual(len(rows), 4)
+        self.assertTrue(all("by construction" in r for r in rows), rows)
+        self.assertIn("whenever the bound line's duration is shorter than the time since the restart line", rows[1])
+
+    def test_fig_loss_title_says_lines_are_missing_not_calls(self):
+        svg = report.fig_loss(self._committed("stats.json"))
+        self.assertIn("No per-call line for any agentgateway in-flight call", svg)
+        self.assertNotIn("loses", svg)
+
 
 if __name__ == "__main__":
     unittest.main()

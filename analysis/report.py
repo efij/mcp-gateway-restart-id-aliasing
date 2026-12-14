@@ -215,7 +215,7 @@ def fig_loss(st):
          '<title id="t">In-flight calls missing from the gateway log</title>',
          '<desc id="d">Share of calls in flight at the signal that have no per-call line, per gateway, log config and signal.</desc>',
          f'<rect class="s" width="{W}" height="{H}"/>',
-         '<text class="t" x="16" y="24" style="font-weight:600;font-size:14px">agentgateway loses every in-flight call; the others log it before forwarding</text>',
+         '<text class="t" x="16" y="24" style="font-weight:600;font-size:14px">No per-call line for any agentgateway in-flight call; the others log before forwarding</text>',
          '<text class="m" x="16" y="42">In-flight calls with no per-call line in the gateway\'s own log, confirmatory draws</text>']
     for j, (c, v) in enumerate(rows):
         g, lg, a = c.split(".")
@@ -246,21 +246,31 @@ def results_md(st, sens):
          f"Draws: {st['valid_draws']} valid of {st['attempts']} attempts. M + 2 check: {pct(st['m2_check'])} agentgateway draws.", "",
          "## H-info: agentgateway `info,request=debug`, SIGKILL", "",
          f"- Draws with J2 = 0 (`request.id`): {pct(i['draws_j2_zero_request'])}; (`connection.id`): {pct(i['draws_j2_zero_connection'])}.",
-         f"- Draws with J1-access > 0: {pct(i['draws_j1_access_gt0'])}; J1-access = min(N, M) + 2: {pct(i['draws_j1_access_eq_min_N_M_plus_2'])}. Total J1-access lines: {i['j1_access_total']}.", "",
-         "## H-alias: agentgateway global debug, SIGKILL (every J2 number here is at global debug)", "",
+         f"- Draws with J1-access > 0: {pct(i['draws_j1_access_gt0'])}; J1-access = min(N, M) + 2: {pct(i['draws_j1_access_eq_min_N_M_plus_2'])}. Total J1-access lines: {i['j1_access_total']}. N is pre-crash calls, M post-restart calls; + 2 counts the two session-setup requests.", "",
+         "## Orphaned-call id rebinding (protocol H-alias): agentgateway global debug, SIGKILL", "",
+         "J2 is a killed call's id whose lookup over access lines returns exactly one line, from another session (a wrong binding). Every J2 number here is at global debug.", "",
          f"- Rule concordance: {pct(a['concordant'])}; mismatch {pct(a['mismatch'])}.",
          f"- J2 ids at global debug: {a['j2_ids_observed']} observed, {a['j2_ids_predicted']} predicted by the draw-only rule, over {a['inflight_calls']} in-flight calls; draws with any J2: {a['draws_with_j2']} of 30. Counts follow the experimenter's draw distribution and are not a rate.",
          f"- `connection.id` J2 equals `request.id` J2 in {a['connection_id_equals_request_id_j2']} of 30 draws.", "",
          "## H-disamb: checks per wrong binding (docker logs, global debug)", "",
-         "| Check | Available | Exposes |", "|---|---|---|"]
-    L += [f"| {k} | {pct(d[k]['available'])} | {pct(d[k]['exposes'])} |" for k in ("D1", "D2", "D3", "D4")]
+         "D1 session header, D2 duration arithmetic, D3 restart line between the call and the bound line, D4 timestamp order alone. "
+         "Exposes: the check shows the bound line belongs to another call. Available: the sink holds the check's fields.", "",
+         "| Check | Available | Exposes | Basis |", "|---|---|---|---|"]
+    basis = {"D1": "by construction: a wrong binding is to another session",
+             "D2": "by construction whenever the bound line's duration is shorter than the time since the restart line",
+             "D3": "by construction: the bound line is a post-restart line",
+             "D4": "by construction: the access line is written at completion, so a later time fits a long call"}
+    L += [f"| {k} | {pct(d[k]['available'])} | {pct(d[k]['exposes'])} | {basis[k]} |" for k in ("D1", "D2", "D3", "D4")]
     L += ["", "## H-loss: per cell", "",
           "| Cell | Draws | In flight | Loss pre | Never-written | Written-but-lost | Extra | Missing completions | No line by config | Loss post |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     for c, v in st["H-loss"].items():
         L.append(f"| {c} | {v['draws']} | {v['inflight_calls']} | {v['loss_pre']} | {v['never_written_pre']} | {v['written_but_lost_pre']} | "
                  f"{v['extra_pre'] + v['extra_post']} | {'n/a' if v['missing_completions'] is None else v['missing_completions']} | {v['config_no_line']} | {v['loss_post']} |")
-    L += ["", "## Secondary joins (agentgateway)", "", "| Cell | J1-access | J2 ids | J3 | J4a | J4b |", "|---|---|---|---|---|---|"]
+    L += ["", "## Secondary joins (agentgateway)", "",
+          "J1-access: post-restart access lines whose id also appears on a pre-crash access line (a lookup finds two lines). "
+          "J3 joins on session plus id, J4a on id within one process lifetime (split at restart lines), J4b on id plus a start time within 1 s of the killed call. "
+          "J3, J4a and J4b count wrong bindings.", "", "| Cell | J1-access | J2 ids | J3 | J4a | J4b |", "|---|---|---|---|---|---|"]
     L += [f"| {c} | {v['j1_access']} | {v['j2_ids']} | {v['j3']} | {v['j4a']} | {v['j4b']} |" for c, v in st["secondary"].items()]
     L += ["", "## H-sinks and H-leak", "", "| Gateway | Sink | Draws with sink | Restart lines as arm | Timestamped |", "|---|---|---|---|---|"]
     for g, v in st["H-sinks"].items():

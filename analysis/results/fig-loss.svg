@@ -6,7 +6,7 @@ text{font:12px system-ui,-apple-system,Segoe UI,sans-serif}</style>
 <title id="t">In-flight calls missing from the gateway log</title>
 <desc id="d">Share of calls in flight at the signal that have no per-call line, per gateway, log config and signal.</desc>
 <rect class="s" width="640" height="380"/>
-<text class="t" x="16" y="24" style="font-weight:600;font-size:14px">agentgateway loses every in-flight call; the others log it before forwarding</text>
+<text class="t" x="16" y="24" style="font-weight:600;font-size:14px">No per-call line for any agentgateway in-flight call; the others log before forwarding</text>
 <text class="m" x="16" y="42">In-flight calls with no per-call line in the gateway's own log, confirmatory draws</text>
 <text class="t" x="240" y="85" text-anchor="end">agentgateway debug, SIGKILL</text>
 <line class="g" x1="250" x2="530" y1="81" y2="81"/>
