@@ -1,6 +1,6 @@
 ---
 title: "After an MCP gateway restart, a killed call's id can point to another session"
-description: "Kill agentgateway mid-call and the call never gets its access line; after the restart its id goes to a new request, so at global debug an id lookup returns another session's line. Docker MCP Gateway and ContextForge were measured for comparison."
+description: "A killed agentgateway call gets no access line; after the restart its id goes to a new request, so at global debug an id lookup returns another session's line."
 slug: mcp-gateway-orphaned-call-id-rebinding
 date: 2026-12-14
 author: "Efi Jeremiah"
@@ -141,7 +141,7 @@ By Efi Jeremiah / AgentDFIR Labs.
         "TechArticle"
       ],
       "headline": "After an MCP gateway restart, a killed call's id can point to another session",
-      "description": "Kill agentgateway mid-call and the call never gets its access line; after the restart its id goes to a new request, so at global debug an id lookup returns another session's line. Docker MCP Gateway and ContextForge were measured for comparison.",
+      "description": "A killed agentgateway call gets no access line; after the restart its id goes to a new request, so at global debug an id lookup returns another session's line.",
       "datePublished": "2026-12-14",
       "dateModified": "2026-12-14",
       "url": "{{BLOG_URL}}",

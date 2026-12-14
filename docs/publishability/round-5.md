@@ -21,7 +21,7 @@ This file records the round-5 findings as the owner session relayed them on 2026
 2. `blog.md:43`: "Under SIGKILL it had ..." and "Its request ids ..." should name agentgateway.
 3. `linkedin/launch-post.md:13`: "cannot bind across sessions by construction" should read "cannot bind across sessions or restarts by construction", as the blog FAQ does.
 
-All three are release copy (engine release spec: `direct_answer`, a section body, a FAQ answer and the LinkedIn body), fixed at the release source and re-rendered as v8.
+All three are release copy (engine release spec: `direct_answer`, a section body, a FAQ answer and the LinkedIn body), fixed at the release source and re-rendered as v8; v9 then shortened the release description to 159 characters for the efijeremiah.com schema (`release-checklist.md`, R16).
 
 ## Owner items left
 
