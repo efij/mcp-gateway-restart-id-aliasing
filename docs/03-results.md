@@ -40,3 +40,5 @@ For 31 of 31 bindings the bound access line is the i-th post-restart request by 
 - `analysis/results/fig-loss.svg`: in-flight calls with no per-call line, per gateway, log config and signal.
 
 Both are drawn by `analysis/report.py` from `analysis/results/scores.jsonl` in the dataviz reference palette (blue and orange slots, checked with its validator for colour-vision separation in light and dark mode; orange sits at 2.88:1 on white, so every mark also carries a text label or a filled-vs-ring shape) with per-mark tooltips. Tables with the same numbers: `analysis/results/results.md`.
+
+Next in reading order: [04-controls.md](04-controls.md) and [05-decision-matrix.md](05-decision-matrix.md); back to the [README](../README.md).

@@ -1,0 +1,9 @@
+1p: - Reading configuration...
+34p:   - Calling tool record_note with arguments: object with 2 field(s)
+42p:   > Calling tool record_note took: 111.635065ms
+47p:   - Calling tool record_note with arguments: object with 2 field(s)
+48p:   > Calling tool record_note took: 16.699498ms
+53p:   - Calling tool record_note with arguments: object with 2 field(s)
+54p:   > Calling tool record_note took: 52.95801ms
+59p:   - Calling tool record_note with arguments: object with 2 field(s)
+61q: - Reading configuration...

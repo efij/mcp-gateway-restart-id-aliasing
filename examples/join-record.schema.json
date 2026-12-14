@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "join-record.schema.json",
+  "title": "One binding of a gateway log line to an executed MCP call",
+  "description": "Inert schema for an investigator's join table (research-24). It records which key was used and which checks ran, so a reviewer can repeat the join. Field names follow agentgateway v1.8.1 JSON keys.",
+  "type": "object",
+  "required": ["effect", "line", "join", "checks", "verdict"],
+  "properties": {
+    "effect": {
+      "description": "The executed call, from the upstream server's own record (the oracle).",
+      "type": "object",
+      "required": ["source", "record_id"],
+      "properties": {
+        "source": {"type": "string", "description": "Upstream record file or system"},
+        "record_id": {"type": "string"},
+        "session": {"type": ["string", "null"], "description": "mcp-session-id as the client or upstream saw it"},
+        "executed_at": {"type": ["string", "null"], "format": "date-time"}
+      }
+    },
+    "line": {
+      "description": "The gateway log line bound to the effect, or null when none exists.",
+      "type": ["object", "null"],
+      "required": ["sink", "line_no", "incarnation"],
+      "properties": {
+        "sink": {"enum": ["docker_logs", "file"]},
+        "line_no": {"type": "integer", "minimum": 0},
+        "incarnation": {"type": "integer", "minimum": 1, "description": "Startup lines seen up to and including this line's process"},
+        "request.id": {"type": ["integer", "null"]},
+        "connection.id": {"type": ["integer", "null"]},
+        "mcp.session.id": {"type": ["string", "null"]},
+        "time": {"type": "string", "format": "date-time"},
+        "duration_ms": {"type": ["number", "null"]}
+      }
+    },
+    "join": {
+      "description": "Key used. J1 and J2 are id-only and must not be used across a restart.",
+      "enum": ["J1_id", "J2_id_unique", "J3_session_id", "J4a_incarnation_id", "J4b_start_time"]
+    },
+    "checks": {
+      "type": "object",
+      "description": "Each check: null when the sink lacks the fields it reads, true when it contradicts the binding.",
+      "properties": {
+        "D1_session_differs": {"type": ["boolean", "null"]},
+        "D2_started_after_restart": {"type": ["boolean", "null"]},
+        "D3_restart_between": {"type": ["boolean", "null"]},
+        "D4_line_before_call": {"type": ["boolean", "null"], "description": "Timestamp order alone; exposed 0 of 31 wrong bindings in the study"}
+      }
+    },
+    "verdict": {
+      "enum": ["bound", "wrong_binding", "no_line_outcome_unknown", "started_completion_unknown", "no_line_by_configuration"]
+    }
+  }
+}

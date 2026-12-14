@@ -1,6 +1,55 @@
 # Post-restart id aliasing in MCP gateway audit logs
 
-Status: private draft. Not for publication.
+Status: private draft, disclosure pending. The agentgateway notice in [docs/disclosure.md](docs/disclosure.md) is drafted and not sent; nothing here has been published or reported. Research id `research-24`, repository efij/mcp-gateway-restart-id-aliasing.
+
+agentgateway v1.8.1 numbers its access lines with a per-process counter that starts at 1 again after a restart: at `info,request=debug` an id-only lookup of a call killed in flight returned no wrong binding in 30 of 30 draws, and at global debug it returned exactly one access line from another session, matching a prediction from the draw alone in 30 of 30 draws [R24-C02, R24-C03, R24-C04]. A session-plus-id join, a restart-aware join, or a session, duration or restart-line check prevents that wrong binding, timestamp order alone does not, and the gateway that writes its line at completion lost every in-flight call under SIGKILL, a replication of the orphaned effect of arXiv 2611.23353 [R24-C06, R24-C07, R24-C08, R24-C12].
+
+Claim ids in square brackets are rows in [reports/claim-ledger.csv](reports/claim-ledger.csv), each with its evidence file, line and run ids.
+
+## Key concepts
+
+| Term | Meaning here |
+|---|---|
+| Post-restart id aliasing | After a gateway restart, a lookup of the in-flight call's id over access lines returns exactly one access line, and it belongs to a different session. It extends CWE-694 (https://cwe.mitre.org/data/definitions/694.html) and identifier reuse in arXiv 2610.35151, applied to MCP gateway access logs. |
+| `request.id`, `connection.id` | agentgateway's per-process counters, printed only when the `request` target logs at DEBUG [R24-C02]. The docs never mention the access-log `request.id`, so the claim is about the field, not about documented practice [R24-C16]. |
+| In-flight call | A `tools/call` the upstream stub had recorded before the signal and the client had no answer for. |
+| Incarnation | One gateway process lifetime, bounded by its startup line (`version: 1.8.1`). |
+| J1 to J4b | Ways to join a log line to an executed call: id only (J1, J2), session plus id (J3), incarnation by restart line (J4a) or by start time (J4b). Definitions: [docs/02-taxonomy.md](docs/02-taxonomy.md). |
+| D1 to D4 | Checks that can expose a wrong J2 binding: session header, duration arithmetic, restart line, timestamp order. |
+| Loss | An executed call with no per-call line in the gateway's own log; the orphaned effect of arXiv 2611.23353, measured here on three third-party gateways. |
+
+## Which join or check prevents the wrong binding
+
+J2 and the D checks: global debug, docker logs, 31 J2 bindings. J3, J4a and J4b: every agentgateway cell, 95 draws [R24-C06, R24-C07, R24-C12]:
+
+| Join or check | What it reads | Wrong bindings or exposure | Use it? |
+|---|---|---|---|
+| J2, id only over access lines | `request.id` | 31 wrong bindings, all at global debug | No |
+| J3, session plus id | `mcp.session.id`, `request.id` | 0 wrong bindings in 95 agentgateway draws | Yes |
+| J4a, incarnation by restart line | startup line, `request.id` | 0 wrong bindings | Yes |
+| J4b, incarnation by start time | `time` minus `duration` | 0 wrong bindings | Yes |
+| D1, session check | session header in the call's debug events | exposes 31 of 31 at global debug | Yes |
+| D2, duration arithmetic | access line start against the restart line | exposes 31 of 31 at global debug | Yes |
+| D3, restart line between the events | startup line | exposes 31 of 31 at global debug | Yes |
+| D4, timestamp order alone | `time` | exposes 0 of 31 at global debug | No, a late line fits a long call |
+
+Controls per role: [docs/04-controls.md](docs/04-controls.md). What a given record supports: [docs/05-decision-matrix.md](docs/05-decision-matrix.md).
+
+## Results
+
+Three gateways pinned by digest (agentgateway v1.8.1, Docker MCP Gateway v0.44.3, ContextForge v1.1.2), 18 cells, 190 of 190 confirmatory draws valid [R24-C01].
+
+- `info,request=debug`, SIGKILL: J2 = 0 in 30 of 30 draws for `request.id` and for `connection.id`; J1-access equalled min(N, M) + 2 in 30 of 30 draws [R24-C03].
+- Global debug, SIGKILL: observed J2 ids equalled the draw-only prediction in 30 of 30 draws (mismatch 0 of 30, Wilson 95% upper bound 11.4%) [R24-C04]. At global debug, 31 J2 ids over 69 in-flight calls in 15 of 30 draws, a count set by the draw distribution and not a rate [R24-C05].
+- At global debug the bound line was the i-th post-restart request for 31 of 31 bindings, 1.9 to 4.0 s after the restart line (median 2.5 s) at the harness request rate [R24-C14].
+- Loss, agentgateway: no access line for 69 of 69 (global debug), 72 of 72 (`info,request=debug`) and 14 of 14 (default `info`) in-flight calls under SIGKILL, and for 25 of 25 held calls under SIGTERM [R24-C08, R24-C09].
+- Loss, Docker MCP Gateway and ContextForge at `LOG_LEVEL=INFO`: 0 executed calls lost under SIGKILL; only completion lines were missing (54 of 54, 84 of 84) [R24-C10]. ContextForge at its default level writes no per-call line at all (232 calls), a configuration fact [R24-C11].
+- agentgateway sent no id header upstream or in responses in 95 of 95 draws [R24-C13].
+- Null and limits: no prevalence is claimed; the agentgateway file sink was not measured; at global debug a whole-stream id search also returns the killed call's own debug events ([reports/limitations.md](reports/limitations.md)).
+
+![Concordance at global debug](analysis/results/fig-concordance.svg)
+
+Figures: [fig-concordance.svg](analysis/results/fig-concordance.svg), [fig-loss.svg](analysis/results/fig-loss.svg). Tables: [analysis/results/results.md](analysis/results/results.md). Write-up: [docs/03-results.md](docs/03-results.md), [reports/paper.md](reports/paper.md). Independent reproduction: [analysis/reproduction.md](analysis/reproduction.md), all 8 result files byte-identical [R24-C15].
 
 ## Reproduce the results offline
 
@@ -13,3 +62,44 @@ git diff --exit-code analysis/results && echo "byte-identical to the committed r
 ```
 
 `make report` rewrites every file in `analysis/results/` and prints their sha256 (`analysis/results/SHA256SUMS`). An empty `git diff` means the regenerated files match the committed ones byte for byte.
+
+## Documentation, in reading order
+
+1. [docs/01-threat-model.md](docs/01-threat-model.md): assets, trust boundaries, the fault, the investigator
+2. [docs/02-taxonomy.md](docs/02-taxonomy.md): cells, joins J1 to J4b, checks D1 to D4, loss terms, catalogue IDs
+3. [docs/03-results.md](docs/03-results.md): results against the registered directions
+4. [docs/04-controls.md](docs/04-controls.md): what gateways, operators and investigators can do
+5. [docs/05-decision-matrix.md](docs/05-decision-matrix.md): what a given log record lets you conclude
+6. [docs/06-references.md](docs/06-references.md): prior work and catalogue entries, each checked on its source
+7. [docs/disclosure.md](docs/disclosure.md): agentgateway notice (draft, not sent)
+
+Working records: [charter](docs/charter.md), [protocol](docs/protocol.md) (frozen at `protocol-v1`), [related work](docs/related-work.md), [novelty decision](docs/novelty-decision.md), [adversarial review](docs/adversarial-review.md), [harness](docs/harness.md), [pilot](docs/pilot.md), [confirmatory runs](docs/confirmatory.md), [standards mapping](docs/standards-mapping.md), [search log](docs/search-log.md).
+
+## Artifacts
+
+| Path | What it is |
+|---|---|
+| [harness/](harness/) | Cell runner, inert stub MCP server and driver; containers on an internal network with no egress |
+| [analysis/](analysis/) | Frozen scorers, report, tests; outputs in [analysis/results/](analysis/results/) |
+| [runs/manifest.csv](runs/manifest.csv) | Every confirmatory draw with seed, commit, image digests and status |
+| [runs/traces/](runs/traces/) | Redacted per-draw excerpts: `run.json`, `score.json`, `gw-excerpt.log` |
+| [runs/confirm-inputs.tar.gz](runs/confirm-inputs.tar.gz) | Redacted scorer inputs for all 190 draws, used by `make report` |
+| [detections/](detections/) | [signals.md](detections/signals.md), [queries.md](detections/queries.md) and jq queries that flag ids seen in two incarnations and in-flight ids bound across a restart |
+| [checklists/](checklists/) | [Investigator](checklists/investigator.md) and [gateway operator](checklists/gateway-operator.md) checklists |
+| [examples/](examples/) | Inert redacted log excerpts and a join record schema ([examples/README.md](examples/README.md)) |
+| [diagrams/rendered/](diagrams/rendered/) | [Threat model](diagrams/rendered/threat-model.svg) and [aliasing sequence](diagrams/rendered/aliasing-sequence.svg), with interactive HTML; sources in [diagrams/src/](diagrams/src/) |
+| [reports/](reports/) | [Paper](reports/paper.md), [claim ledger](reports/claim-ledger.csv), [limitations](reports/limitations.md), [talk abstract](reports/talk-abstract.md), [talk outline](reports/talk-outline.md) |
+| [assets/](assets/) | Social images from measured data: [og-image.png](assets/og-image.png), [linkedin-image.png](assets/linkedin-image.png) |
+| [exploration/probe-2026-12-10/](exploration/probe-2026-12-10/) | Exploratory probe that shaped the design; never counted as data |
+
+## Author
+
+Efi Jeremiah, [github.com/efij](https://github.com/efij). Citation metadata: [CITATION.cff](CITATION.cff).
+
+## License
+
+License: not chosen yet (owner decision). There is no LICENSE file; until there is one, no license is granted.
+
+## Safety
+
+No exploit code. Every payload is a synthetic canary string or integer, the upstream MCP server is an inert stub that records each call to its own file, and every container runs on an internal Docker network with no egress. The only fault is a signal the harness sends to its own gateway container (`docker kill`); no technique to crash a gateway is studied or included. Kill switch: `make kill-switch` ([scripts/kill-switch.sh](scripts/kill-switch.sh)).
