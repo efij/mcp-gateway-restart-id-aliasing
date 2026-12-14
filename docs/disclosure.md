@@ -18,7 +18,7 @@ Status: draft written 2026-12-14. Not sent, not filed, not posted. Only the owne
 
 **Affected:** agentgateway v1.8.1 (`ghcr.io/agentgateway/agentgateway@sha256:d6298255637ec9712b02287d7eb097dc419dd2093b0946567714b51838b9b695`, source b22a72a0). Later versions not tested.
 
-**Summary.** `request.id` and `connection.id` come from per-process counters that start at 1 at every process start (`crates/agentgateway/src/telemetry.rs:45-46, :73-77` at b22a72a0). After the process is killed while a call is in flight and then restarted, the same ids are issued again. At a log level that tags debug events with the id (global `debug`), the in-flight call leaves debug events with its id but no access line, because the access line is written when the request completes (`telemetry/log.rs:1563`). When post-restart traffic reaches that id, a lookup of access lines by the id returns exactly one line, and it belongs to a different session.
+**Summary.** `request.id` and `connection.id` come from per-process counters that start at 1 at every process start (`crates/core/src/telemetry.rs:45-46, :73-77` at b22a72a0). After the process is killed while a call is in flight and then restarted, the same ids are issued again. At a log level that tags debug events with the id (global `debug`), the in-flight call leaves debug events with its id but no access line, because the access line is written when the request completes (`crates/agentgateway/src/telemetry/log.rs:1563`). When post-restart traffic reaches that id, a lookup of access lines by the id returns exactly one line, and it belongs to a different session.
 
 **What we measured** (synthetic stub MCP server, isolated Docker network, no external effect; 30 randomized draws per primary cell):
 
