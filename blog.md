@@ -40,7 +40,7 @@ claims:
 
 # Request ids that restart with the process: MCP gateway logs after a crash
 
-On agentgateway v1.8.1, under the conditions below, both happened. Under SIGKILL it had no access line for 69 of 69, 72 of 72 and 14 of 14 in-flight calls that the stub server recorded, across three log configurations. Its request ids are per-process counters that start at 1. At info,request=debug, an id lookup of the killed call found no wrong line in 30 of 30 draws. At global debug, the lookup returned another session's line exactly where a rule computed from each draw predicted, in 30 of 30 draws. Docker MCP Gateway and ContextForge write a start line before forwarding and had one for every in-flight call.
+On agentgateway v1.8.1, under the conditions below, both happened. Under SIGKILL it had no access line for 69 of 69, 72 of 72 and 14 of 14 in-flight calls that the stub server recorded, across three log configurations. Its request ids are per-process counters that start at 1. At info,request=debug, an id lookup of the killed call found no wrong line in 30 of 30 draws. At global debug, the lookup returned another session's line exactly where a rule computed from each draw predicted, in 30 of 30 draws. Docker MCP Gateway and ContextForge at our LOG_LEVEL=INFO test setting write a start line before forwarding and had one for every in-flight call; ContextForge at its default level writes no per-call line at all.
 
 > **Post-restart id aliasing:** After a gateway restart, a lookup of the in-flight call's id over access lines returns exactly one access line, and it belongs to a different session. Builds on Use of Multiple Resources with Duplicate Identifier, Insufficient Logging. Nearest existing term: identifier reuse across restarts (arXiv 2610.35151; CWE-694). Extends: CWE-694 (https://cwe.mitre.org/data/definitions/694.html), identifier reuse (arXiv 2610.35151) (https://arxiv.org/abs/2610.35151).
 
@@ -69,11 +69,11 @@ Three open-source MCP gateways pinned by digest, killed or stopped in the middle
 
 ## Why can an id lookup point at the wrong session?
 
-agentgateway writes the access line when a call ends, so a call killed in flight leaves none, and its request ids restart at 1 with the process. Once post-restart traffic reaches the killed call's id, a lookup of access lines by that id returns exactly one line from a different session. This is post-restart id aliasing; it extends CWE-694 (https://cwe.mitre.org/data/definitions/694.html) and identifier reuse in arXiv 2610.35151. At global debug, the bound line was the i-th post-restart request for 31 of 31 bindings, where i is the killed call's id.
+agentgateway writes the access line when a call ends, so a call killed in flight leaves none, and its request ids restart at 1 with the process. Once post-restart traffic reaches the killed call's id, a lookup of access lines by that id returns exactly one line from a different session. This is post-restart id aliasing; it extends CWE-694 (https://cwe.mitre.org/data/definitions/694.html) and identifier reuse in arXiv 2610.35151. At global debug, the bound line was the i-th post-restart request for 31 of 31 bindings, where i is the killed call's id. The 30 of 30 agreement with the draw-only rule is deterministic: it confirms the code path, not a rate. The harness built the in-flight calls by holding each one 8 s, and the wrong binding needs the non-default global debug level.
 
 ## What do agentgateway's docs say about these ids?
 
-When we checked the docs for this study they did not mention the access-log request.id, and the default info level does not print it, so the claim was narrowed to the field itself. The same day, the project documented both ids, said the count restarts at 1 when the proxy restarts, and said each id is unique only within one proxy process. Our measurement is consistent with that text; what it adds is when a lookup binds the wrong session and which checks catch it. At global debug, a whole-stream search for the id also returns the killed call's own debug events.
+When we checked the docs for this study they did not mention the access-log request.id, and the default info level does not print it, so the claim was narrowed to the field itself. The same day, the project documented both ids, said the count restarts at 1 when the proxy restarts, and said each id is unique only within one proxy process. Our measurement is consistent with that text. MCPJam inspector PR #3633 (merged 2026-08-02) had already given MCP RPC log event ids a per-process nonce so they never repeat across a restart. The concept and a fix were stated before this study; what it adds is when a lookup binds the wrong session and which joins and checks catch it. At global debug, a whole-stream search for the id also returns the killed call's own debug events.
 
 ## Which checks catch the wrong binding?
 
@@ -120,6 +120,10 @@ Join on session plus id or split by restart line; both gave 0 wrong bindings whe
 ### Does this apply to my deployment?
 
 We measured one version of each gateway on one host with synthetic traffic and give no prevalence. A multi-replica deployment repeats the same ids without any restart.
+
+### Is post-restart id aliasing a new idea?
+
+No. It extends CWE-694 and identifier reuse in arXiv 2610.35151; agentgateway's docs state the per-process id scope, and MCPJam inspector PR #3633 already prevents restart reuse of MCP log event ids. The study measures when the wrong binding happens and which joins prevent it.
 
 ### What is post-restart id aliasing?
 
@@ -208,6 +212,14 @@ By Efi Jeremiah / AgentDFIR Labs.
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "We measured one version of each gateway on one host with synthetic traffic and give no prevalence. A multi-replica deployment repeats the same ids without any restart."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is post-restart id aliasing a new idea?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It extends CWE-694 and identifier reuse in arXiv 2610.35151; agentgateway's docs state the per-process id scope, and MCPJam inspector PR #3633 already prevents restart reuse of MCP log event ids. The study measures when the wrong binding happens and which joins prevent it."
           }
         },
         {
