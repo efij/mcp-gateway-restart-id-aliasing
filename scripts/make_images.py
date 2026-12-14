@@ -35,7 +35,7 @@ def render(w, h, out):
     top = y + 30
     y = top - 26
     y = text((L, y + 26), "At info,request=debug: no wrong binding in 30 of 30 draws.", demi, INK, colw)
-    y = text((L, y + 4), "By construction: no line at that level carries the killed call's id", font("Avenir Next.ttc", 17, 2), MUTED, colw)
+    y = text((L, y + 4), "No line at that level carried the killed call's id", font("Avenir Next.ttc", 17, 2), MUTED, colw)
     d.line((L, y + 20, L + colw, y + 20), fill=RULE, width=2)
     # third item: the label a reader needs next to the headline number (None when the count is measured)
     stats = [("30 / 30", "draws where the wrong bindings matched", "the draw-only prediction, at global debug",

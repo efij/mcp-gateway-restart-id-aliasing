@@ -41,7 +41,7 @@ Controls per role: [docs/04-controls.md](docs/04-controls.md). What a given reco
 
 Three gateways pinned by digest (agentgateway v1.8.1, Docker MCP Gateway v0.44.3, ContextForge v1.1.2), 18 cells, 190 of 190 confirmatory draws valid [R24-C01].
 
-- `info,request=debug`, SIGKILL: J2 = 0 in 30 of 30 draws for `request.id` and for `connection.id`, by construction, since no line at that level carries the killed call's id; J1-access equalled min(N, M) + 2 in 30 of 30 draws [R24-C03].
+- `info,request=debug`, SIGKILL: J2 = 0 in 30 of 30 draws for `request.id` and for `connection.id`: no line at that level carried the killed call's id in any draw, and given that the zero follows from the join's definition; J1-access equalled min(N, M) + 2 in 30 of 30 draws [R24-C03].
 - Global debug, SIGKILL: observed J2 ids equalled the draw-only prediction in 30 of 30 draws (mismatch 0 of 30) [R24-C04]. Deterministic given the code: this confirms the code path on harness-held calls, not a rate. At global debug, 31 J2 ids over 69 in-flight calls in 15 of 30 draws, a count set by the draw distribution and not a rate [R24-C05].
 - At global debug the bound line was the i-th post-restart request for 31 of 31 bindings, 1.9 to 4.0 s after the restart line (median 2.5 s) at the harness request rate [R24-C14].
 - Loss, agentgateway: no access line for 69 of 69 (global debug), 72 of 72 (`info,request=debug`) and 14 of 14 (default `info`) in-flight calls under SIGKILL, and for 25 of 25 held calls under SIGTERM [R24-C08, R24-C09].
