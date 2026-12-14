@@ -1,6 +1,6 @@
 # LinkedIn post
 
-Post body starts below the line. Only `{{BLOG_URL}}` is left for the owner. Body length: 1646 characters (limit 1900). Every number in it cites a verified claim of the report.
+Post body starts below the line. Only `{{BLOG_URL}}` is left for the owner. Body length: 1710 characters (limit 1900). Every number in it cites a verified claim of the report.
 
 ---
 
@@ -12,7 +12,7 @@ Its request ids restart at 1 with the process. A reused id of a completed call f
 
 Session plus id, or splitting at restart lines, cannot bind across sessions or restarts by construction, and gave 0 wrong bindings where the id lookup went wrong. Docker MCP Gateway and ContextForge at LOG_LEVEL=INFO log before forwarding and had a start line for every in-flight call; at its default level ContextForge writes no per-call line at all.
 
-I call the interaction orphaned-call id rebinding; it extends the orphaned effect of arXiv 2611.23353 and CWE-694. The id reuse is not mine: the project's docs say these ids are unique only within one process, and MCPJam's inspector already adds a per-process nonce to MCP log ids. The same scoring code, rerun on the same input bundle from a fresh clone, reproduces every result file byte for byte.
+I call the interaction orphaned-call id rebinding; it extends the orphaned effect of arXiv 2611.23353 and CWE-694. The id reuse is not mine: the project's docs say these ids are unique only within one process, MCPJam's inspector already adds a per-process nonce to MCP log ids, and arXiv 2611.23811 describes the crash case for protocol replies. The same scoring code, rerun on the same input bundle from a fresh clone, reproduces every result file byte for byte.
 
 Method, evidence and limits: {{BLOG_URL}}
 

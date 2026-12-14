@@ -200,3 +200,10 @@ Engine arXiv adapter (`engine search lead-20261208-when-three-open-source-mcp ar
 | P5-7 | 2026-12-14 | all:MCP AND all:gateway AND all:log | 3 | abfb8a6e7abc | 2612.06553, 2611.30624, 2610.02861: tool ranking, tool-call smuggling, defense architecture; none on restart or ids |
 
 Result: nothing returned closes either gap. We found no prior work that measures restart-induced `request.id` reuse in MCP gateway access logs, or that kills one of the three gateways and counts executed calls missing from its own log, searched on 2026-12-14.
+
+## Pass 6: G02 prior-art challenge (2026-12-14, owner-delegated, performed by agent)
+
+One fresh independent adversarial challenger, general web search, covering what passes 1 to 5 had not: general HTTP proxies, DFIR practice and distributed-systems literature. Queries: request id counter reset after restart logs misattribution forensics duplicate request id; HAProxy unique-id-format counter restart duplicate unique id; nginx $connection counter resets on reload restart log correlation duplicate; request killed mid-flight no access log entry written on completion crash forensics; log forensics identifier reuse after crash restart wrong attribution; arXiv 2026 MCP gateway crash restart request.id reuse access log orphaned call; "request id" "restarts at 1" log correlation wrong request after restart; SANS DFIR web server log correlation id collision across restart; Kong correlation-id "uuid#counter" worker restart; site:arxiv.org request identifier reuse restart audit log crash in-flight; Envoy access log not written when killed x-request-id.
+
+Result: arXiv 2611.23811 (Stephen) states the crash-and-reuse wrong binding for protocol replies; nginx 2015, Oracle Endeca, Apache mod_unique_id and Kong cover reuse or its remedy; Tomcat bug 58702 (search snippet only) covers the missing access line for aborted requests. New rows in `prior-art.csv`. Not covered: Traefik, USENIX/NDSS/S&P/CCS proceedings beyond web search, RPC and NFS duplicate-request-cache literature (likely older precedent for the reuse half). Decision in `novelty-decision.md`, G02 addendum.
+
