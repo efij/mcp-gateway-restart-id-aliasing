@@ -1,4 +1,4 @@
-<!-- DRAFT, not for publication. Rendered by the Research Engine, release r24-post-restart-id-aliasing v1, manifest sha256 5a58cb4603a77842284b82ea47208c370db1047ba834cfcc48feb8841e71522e. Owner approval and the agentgateway disclosure window come first. -->
+<!-- DRAFT, not for publication. Rendered by the Research Engine, release r24-post-restart-id-aliasing v2, manifest sha256 d9fc862159daa5a13e93861c68ee763730e867d3c2e6e8f6aa560fa049e398c2. Owner approval and the agentgateway disclosure window come first. -->
 # LinkedIn post
 
 Post body starts below the line. Only `{{BLOG_URL}}` is left for the owner. Body length: 1041 characters (limit 1900). Every number in it cites a verified claim of the report.

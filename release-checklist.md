@@ -13,8 +13,8 @@ Updated at R10 (2026-12-14, branch r10-rel). PARTIAL means the agent-checkable p
 | G05 results | PASS | `docs/pilot.md`, `docs/protocol.md` (FROZEN, tag `protocol-v1`, sha256 `1e9a5be8...5385`), `docs/confirmatory.md` (190 of 190 valid, 0 failed), `runs/manifest.csv`, `analysis/discrepancy-log.md` (2 entries), `analysis/reproduction.md` (fresh clone, offline sandbox, 8 of 8 files byte-identical, e5b1e7b); engine result recorded on `r24-protocol-v1` |
 | G06 manuscript and standards | PARTIAL: owner review pending | `reports/paper.md` (PDF not built: no offline tool), `reports/limitations.md`, `reports/claim-ledger.csv` (16 claims, all `supported` in the engine after A, B and C), `docs/standards-mapping.md` (re-verified 2026-12-14) |
 | G07 GitHub package | PARTIAL: license and repo topics are owner items | `README.md`, `docs/01` to `docs/06`, `diagrams/`, `detections/` (`bash detections/check.sh` PASS), `checklists/`, `examples/`, `CITATION.cff`, `scripts/make_images.py`; relative links 0 broken; gitleaks clean |
-| G08 blog | PARTIAL: owner approval, canonical URL and disclosure window pending | `blog.md` = engine render v1 of release `r24-post-restart-id-aliasing` (manifest sha256 `5a58cb4603a77842284b82ea47208c370db1047ba834cfcc48feb8841e71522e`); `assets/og-image.png` 1200x630 |
-| G09 distribution | PARTIAL: owner approval pending | `linkedin/launch-post.md` (render v1, DRAFT header), `assets/linkedin-image.png` 1200x627, `reports/talk-abstract.md`, `reports/talk-outline.md`; engine channels `ch-r24-post-restart-id-aliasing-1` (blog, efijeremiah.com research section) and `-2` (LinkedIn), both status draft |
+| G08 blog | PARTIAL: owner approval, canonical URL and disclosure window pending | `blog.md` = engine render v2 of release `r24-post-restart-id-aliasing` (manifest sha256 `d9fc862159daa5a13e93861c68ee763730e867d3c2e6e8f6aa560fa049e398c2`); `assets/og-image.png` 1200x630 |
+| G09 distribution | PARTIAL: owner approval pending | `linkedin/launch-post.md` (render v2, DRAFT header), `assets/linkedin-image.png` 1200x627, `reports/talk-abstract.md`, `reports/talk-outline.md`; engine channels `ch-r24-post-restart-id-aliasing-1` (blog, efijeremiah.com research section) and `-2` (LinkedIn), both status draft |
 | G10 release | BLOCKED (owner only) | list below |
 
 ## Agent checks at R10 (2026-12-14)
@@ -49,7 +49,7 @@ Updated at R10 (2026-12-14, branch r10-rel). PARTIAL means the agent-checkable p
 1. Confirm the public number (research-24) and the byline.
 2. Run the independent human challenge for G02.
 3. Fix GitHub Actions billing or accept local test evidence for G04.
-4. Read the paper and the rendered release; approve with `engine approve r24-post-restart-id-aliasing --editor human:efij --sha 5a58cb4603a77842284b82ea47208c370db1047ba834cfcc48feb8841e71522e` (render again first if any claim changes).
+4. Read the paper and the rendered release; approve with `engine approve r24-post-restart-id-aliasing --editor human:efij --sha d9fc862159daa5a13e93861c68ee763730e867d3c2e6e8f6aa560fa049e398c2` (render again first if any claim changes).
 5. Send the private report in `docs/disclosure.md` through agentgateway's private vulnerability form, then wait for acknowledgement or 90 days before any post.
 6. Choose a license, set repo topics, switch the git author email to the noreply address, make the repo public, tag a public release.
 7. Post the blog to the efijeremiah.com research section and the LinkedIn post, replacing `{{BLOG_URL}}`; submit the talk.
