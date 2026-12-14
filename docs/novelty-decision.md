@@ -89,3 +89,13 @@ Next search pass is due after R2 adversarial review and again before writing.
 Pass 5 (2026-12-14, before writing): done, nothing found that closes the gap for C-loss or C-alias (`docs/search-log.md` rows P5-1 to P5-7). The concept definition in the table above is the R1 wording; protocol section 1 (R2-1) replaces it, and the paper uses the R2-1 definition.
 
 antislop: PASS | docs/prior-art.csv, docs/search-log.md, docs/related-work.md, docs/novelty-decision.md | fixed: prior-art.csv "the first async audit queue" -> "the initial async audit queue", search-log.md "its first attempt" -> "its initial attempt" | kept: novelty-decision.md "novel", "first" inside the wording rule that bans them; "first" inside the quoted bifrost #9693 text ("every request after the first") | unsourced numbers 0
+
+## Addendum 2026-12-14: agentgateway docs change (check C of R24-C16)
+
+The persona check above records the docs at website 8d21a74, read 2026-12-10, and stays as written. On the same day, website commits 3160e47 and 5fb0070 (2026-12-10) documented `connection.id` and `request.id` as keys for matching spans to log lines, the count restarting at 1 when the proxy restarts, and uniqueness only within one proxy process (`docs/related-work.md`, addendum 2026-12-14; `docs/evidence/`).
+
+Effect on the decision:
+
+- The stop rule needs a report that also measures the wrong join. The docs change states the mechanism and measures nothing, so the stop rule is not met and the measurement gap for C-alias holds.
+- The project now states the restart behavior in the domain itself. Our contribution narrows to the measured conditions of the wrong binding (global debug, a killed in-flight call, enough post-restart traffic), the counts and which checks catch it. Copy no longer says the docs do not mention the restart.
+- Open for the owner: whether a vendor docs statement of per-process uniqueness, dated the day of R1, counts as a prior application of the parent in the domain for the engine's `prior_application_in_domain: false` on the concept record. This pass did not change the engine topics record.

@@ -6,7 +6,7 @@ For an incident where you match what MCP tool servers did against a gateway log,
 
 - [ ] Copy the gateway log for the whole window, including the lines of every process before and after each restart. From docker, `docker logs` without `--timestamps`.
 - [ ] Keep the startup lines (agentgateway `version: ...`, Docker MCP Gateway `- Reading configuration...`, ContextForge `Starting ContextForge services`). They are the incarnation boundaries D3 and J4a need [R24-C06, R24-C12].
-- [ ] Get the upstream MCP servers' own records of what executed. The gateway log alone cannot show a lost call [R24-C08].
+- [ ] Get the upstream MCP servers' own records of what executed. The gateway log alone cannot show a call that has no line [R24-C08].
 - [ ] Note the gateway version and its log level at the time. agentgateway prints `request.id` only when the `request` target is at DEBUG [R24-C02]; ContextForge at its default level writes no per-call line [R24-C11].
 - [ ] If several replicas wrote into one stream, split it per replica before joining (the agentgateway counter is per process; [limitations](../reports/limitations.md) item 6).
 
@@ -18,10 +18,10 @@ For an incident where you match what MCP tool servers did against a gateway log,
 
 ## Before you cite a line as the record of a call
 
-- [ ] Session: the call's own `mcp-session-id` (from its debug events or the client side) equals the line's `mcp.session.id` (D1 exposed 31 of 31 wrong bindings at global debug) [R24-C06].
-- [ ] Start time: the line's time minus its `duration` is before the restart line, if the call was in the old process (D2 exposed 31 of 31 at global debug) [R24-C06].
-- [ ] Restart line: no startup line lies between the call's events and the line (D3 exposed 31 of 31 at global debug) [R24-C06].
-- [ ] Do not accept "the line is later than the call started" as confirmation. Timestamp order alone exposed 0 of 31 at global debug [R24-C07].
+- [ ] Session: the call's own `mcp-session-id` (from its debug events or the client side) equals the line's `mcp.session.id` (D1 contradicted 31 of 31 wrong bindings at global debug) [R24-C06].
+- [ ] Start time: the line's time minus its `duration` is before the restart line, if the call was in the old process (D2 contradicted 31 of 31 at global debug) [R24-C06].
+- [ ] Restart line: no startup line lies between the call's events and the line (D3 contradicted 31 of 31 at global debug) [R24-C06].
+- [ ] Do not accept "the line is later than the call started" as confirmation. Timestamp order alone contradicted 0 of 31 at global debug [R24-C07].
 
 ## Write it up
 

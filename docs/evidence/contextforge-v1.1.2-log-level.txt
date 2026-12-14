@@ -1,0 +1,14 @@
+IBM/mcp-context-forge tag v1.1.2 (commit 8c596ccb817c34160990c073b99725abfa5b0954), fetched 2026-12-14 with gh api repos/IBM/mcp-context-forge/contents/<path>?ref=v1.1.2
+Lines matching LOG_LEVEL, file:line: text
+docs/docs/manage/securing.md:942: LOG_LEVEL=INFO               # Avoid DEBUG in production
+docs/docs/manage/scale.md:1285: | `LOG_LEVEL=DEBUG` | Very High | Development only |
+docs/docs/manage/scale.md:1286: | `LOG_LEVEL=INFO` | High | Light load, debugging |
+docs/docs/manage/scale.md:1287: | `LOG_LEVEL=ERROR` | Low | Production (recommended) |
+docs/docs/manage/scale.md:2532:   - [ ] Set log level: `LOG_LEVEL=ERROR` (production)
+docs/docs/manage/logging.md:47: | `LOG_LEVEL`             | Minimum log level                  | `INFO`            | `DEBUG`, `INFO`, `WARNING`  |
+docs/docs/manage/configuration.md:1114: | `LOG_LEVEL`             | Minimum log level                  | `INFO`            | `DEBUG`...`CRITICAL`       |
+charts/mcp-stack/values.yaml:482:     LOG_LEVEL: INFO                  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+.env.example:2207: # LOG_LEVEL=ERROR
+mcpgateway/config_sections.py:91:     log_level: LogLevel = Field(default="ERROR", description="Log verbosity selected by LOG_LEVEL.")
+mcpgateway/config.py:86:     log_level_str = os.getenv("LOG_LEVEL", "INFO").upper()   (early logging, used only when no handler exists yet)
+Reading: the settings default is ERROR, while logging.md:47 and configuration.md:1114 list INFO as the default. securing.md:942 and the Helm chart (values.yaml:482) set INFO; scale.md:1287 and :2532 recommend ERROR for production. The docs do not agree on one production level.
