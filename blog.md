@@ -40,7 +40,7 @@ claims:
 
 # After an MCP gateway restart, a killed call's id can point to another session
 
-On agentgateway v1.8.1, a tool call killed in flight left no access line, and at global debug an id lookup of that call returned another session's line. Under SIGKILL it had no access line for 69 of 69, 72 of 72 and 14 of 14 in-flight calls that the stub server recorded, across three log configurations. Its request ids are per-process counters that start at 1. A reused id of a completed call finds two access lines, which an investigator sees; the killed call has no line of its own, so its reused id finds one line, the wrong one. At info,request=debug no line carried the killed call's id in any draw, so the lookup found no wrong line in 30 of 30 draws. At global debug, the lookup returned another session's line exactly where a rule computed from each draw predicted, in 30 of 30 draws, an outcome that is deterministic given the code, not a rate. Docker MCP Gateway and ContextForge at our LOG_LEVEL=INFO test setting write a start line before forwarding and had one for every in-flight call; ContextForge at its default level writes no per-call line at all.
+On agentgateway v1.8.1, a tool call killed in flight left no access line, and at global debug an id lookup of that call returned another session's line. Under SIGKILL agentgateway had no access line for 69 of 69, 72 of 72 and 14 of 14 in-flight calls that the stub server recorded, across three log configurations. agentgateway's request ids are per-process counters that start at 1. A reused id of a completed call finds two access lines, which an investigator sees; the killed call has no line of its own, so its reused id finds one line, the wrong one. At info,request=debug no line carried the killed call's id in any draw, so the lookup found no wrong line in 30 of 30 draws. At global debug, the lookup returned another session's line exactly where a rule computed from each draw predicted, in 30 of 30 draws, an outcome that is deterministic given the code, not a rate. Docker MCP Gateway and ContextForge at our LOG_LEVEL=INFO test setting write a start line before forwarding and had one for every in-flight call; ContextForge at its default level writes no per-call line at all.
 
 > **Orphaned-call id rebinding:** An investigator who takes a killed call's id from its debug lines and looks it up in the access log finds exactly one line, and it belongs to another session: the gateway died before writing the call's own access line, and after the restart its counter gave the same id to a new request. It extends [the orphaned effect of arXiv 2611.23353](https://arxiv.org/abs/2611.23353) and [CWE-694](https://cwe.mitre.org/data/definitions/694.html).
 
@@ -73,7 +73,7 @@ agentgateway writes the access line when a call ends, so a call killed in flight
 
 ## What do agentgateway's docs say about these ids?
 
-When we checked the docs for this study they did not mention the access-log request.id, and the default info level does not print it, so the claim was narrowed to the field itself. The same day, the project documented both ids, said the count restarts at 1 when the proxy restarts, and said each id is unique only within one proxy process. Our measurement is consistent with that text. MCPJam inspector PR #3633, merged 2026-08-02, had already given MCP RPC log event ids a per-process nonce so they never repeat across a restart. Id reuse across a restart and a fix were stated before this study; what it adds is the interaction with the orphaned effect, when a lookup binds the wrong session, and which joins and checks catch it. At global debug, a whole-stream search for the id also returns the killed call's own debug events.
+When we checked the docs for this study they did not mention the access-log request.id, and the default info level does not print it, so the claim was narrowed to the field itself. The same day, the project documented both ids, said the count restarts at 1 when the proxy restarts, and said each id is unique only within one proxy process. Our measurement is consistent with that text. MCPJam inspector PR #3633, merged 2026-08-02, had already given MCP RPC log event ids a per-process nonce so they never repeat across a restart. Id reuse across a restart and a fix were stated before this study; what it adds is the interaction with the orphaned effect, when a lookup binds the wrong session, and counts of how well the session-plus-id join from arXiv 2612.04590 and a restart-aware join prevent it. At global debug, a whole-stream search for the id also returns the killed call's own debug events.
 
 ## Which checks catch the wrong binding?
 
@@ -123,7 +123,7 @@ We measured one version of each gateway on one host with synthetic traffic and g
 
 ### Is id reuse after a restart a new idea?
 
-No. CWE-694 names it, agentgateway's docs state that these ids are unique only within one proxy process, and MCPJam inspector PR #3633 already prevents restart reuse of MCP log event ids. This study adds the interaction with the orphaned effect, the conditions under which it binds the wrong session, and the joins that prevent it.
+No. CWE-694 names it, agentgateway's docs state that these ids are unique only within one proxy process, and MCPJam inspector PR #3633 already prevents restart reuse of MCP log event ids. This study adds the interaction with the orphaned effect and the conditions under which it binds the wrong session, and counts how well the session-plus-id join from arXiv 2612.04590 and a restart-aware join prevent it.
 
 ### What is orphaned-call id rebinding?
 
@@ -219,7 +219,7 @@ By Efi Jeremiah / AgentDFIR Labs.
           "name": "Is id reuse after a restart a new idea?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. CWE-694 names it, agentgateway's docs state that these ids are unique only within one proxy process, and MCPJam inspector PR #3633 already prevents restart reuse of MCP log event ids. This study adds the interaction with the orphaned effect, the conditions under which it binds the wrong session, and the joins that prevent it."
+            "text": "No. CWE-694 names it, agentgateway's docs state that these ids are unique only within one proxy process, and MCPJam inspector PR #3633 already prevents restart reuse of MCP log event ids. This study adds the interaction with the orphaned effect and the conditions under which it binds the wrong session, and counts how well the session-plus-id join from arXiv 2612.04590 and a restart-aware join prevent it."
           }
         },
         {
