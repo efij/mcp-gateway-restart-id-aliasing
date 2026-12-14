@@ -2,7 +2,7 @@
 
 Status: private draft, disclosure pending. The agentgateway notice in [docs/disclosure.md](docs/disclosure.md) is drafted and not sent; nothing here has been published or reported. Research id `research-24`, repository efij/mcp-gateway-restart-id-aliasing.
 
-agentgateway v1.8.1 numbers its access lines with a per-process counter that starts at 1 again after a restart: at `info,request=debug` an id-only lookup of a call killed in flight returned no wrong binding in 30 of 30 draws, and at global debug it returned exactly one access line from another session, matching a prediction from the draw alone in 30 of 30 draws [R24-C02, R24-C03, R24-C04]. A session-plus-id join, a restart-aware join, or a session, duration or restart-line check prevents that wrong binding, timestamp order alone does not, and the gateway that writes its line at completion lost every in-flight call under SIGKILL, a replication of the orphaned effect of arXiv 2611.23353 [R24-C06, R24-C07, R24-C08, R24-C12].
+agentgateway v1.8.1 numbers its access lines with a per-process counter that starts at 1 again after a restart: at `info,request=debug` an id-only lookup of a call killed in flight returned no wrong binding in 30 of 30 draws, and at global debug it returned exactly one access line from another session, matching a prediction from the draw alone in 30 of 30 draws [R24-C02, R24-C03, R24-C04]. A session-plus-id join, a restart-aware join, or a session, duration or restart-line check prevents that wrong binding, timestamp order alone does not, and the gateway that writes its line at completion had no access line for any in-flight call under SIGKILL, a replication of the orphaned effect of arXiv 2611.23353 [R24-C06, R24-C07, R24-C08, R24-C12].
 
 Claim ids in square brackets are rows in [reports/claim-ledger.csv](reports/claim-ledger.csv), each with its evidence file, line and run ids.
 
@@ -11,27 +11,27 @@ Claim ids in square brackets are rows in [reports/claim-ledger.csv](reports/clai
 | Term | Meaning here |
 |---|---|
 | Post-restart id aliasing | After a gateway restart, a lookup of the in-flight call's id over access lines returns exactly one access line, and it belongs to a different session. It extends CWE-694 (https://cwe.mitre.org/data/definitions/694.html) and identifier reuse in arXiv 2610.35151, applied to MCP gateway access logs. |
-| `request.id`, `connection.id` | agentgateway's per-process counters, printed only when the `request` target logs at DEBUG [R24-C02]. The docs never mention the access-log `request.id`, so the claim is about the field, not about documented practice [R24-C16]. |
+| `request.id`, `connection.id` | agentgateway's per-process counters, printed only when the `request` target logs at DEBUG [R24-C02]. The docs at website 8d21a74, read 2026-12-10, did not mention the access-log `request.id`, so the claim is about the field, not about documented practice. Website commits of the same day (3160e47, 5fb0070) now document that both ids restart at 1 and are unique only within one proxy process [R24-C16]. |
 | In-flight call | A `tools/call` the upstream stub had recorded before the signal and the client had no answer for. |
 | Incarnation | One gateway process lifetime, bounded by its startup line (`version: 1.8.1`). |
 | J1 to J4b | Ways to join a log line to an executed call: id only (J1, J2), session plus id (J3), incarnation by restart line (J4a) or by start time (J4b). Definitions: [docs/02-taxonomy.md](docs/02-taxonomy.md). |
-| D1 to D4 | Checks that can expose a wrong J2 binding: session header, duration arithmetic, restart line, timestamp order. |
+| D1 to D4 | Checks that can contradict a wrong J2 binding: session header, duration arithmetic, restart line, timestamp order. |
 | Loss | An executed call with no per-call line in the gateway's own log; the orphaned effect of arXiv 2611.23353, measured here on three third-party gateways. |
 
 ## Which join or check prevents the wrong binding
 
-J2 and the D checks: global debug, docker logs, 31 J2 bindings. J3, J4a and J4b: every agentgateway cell, 95 draws [R24-C06, R24-C07, R24-C12]:
+J2 and the D checks: global debug, docker logs, 31 J2 bindings. J3, J4a and J4b: the 18 draws where the id-only lookup gave a wrong binding (40 bindings, global debug SIGKILL and SIGTERM) [R24-C06, R24-C07, R24-C12]:
 
-| Join or check | What it reads | Wrong bindings or exposure | Use it? |
+| Join or check | What it reads | Wrong bindings, or bindings contradicted | Use it? |
 |---|---|---|---|
 | J2, id only over access lines | `request.id` | 31 wrong bindings, all at global debug | No |
-| J3, session plus id | `mcp.session.id`, `request.id` | 0 wrong bindings in 95 agentgateway draws | Yes |
-| J4a, incarnation by restart line | startup line, `request.id` | 0 wrong bindings | Yes |
+| J3, session plus id | `mcp.session.id`, `request.id` | 0 wrong bindings in the 18 draws with id-only wrong bindings | Yes |
+| J4a, incarnation by restart line | startup line, `request.id` | 0 wrong bindings (zero by construction once the startup line is kept) | Yes |
 | J4b, incarnation by start time | `time` minus `duration` | 0 wrong bindings | Yes |
-| D1, session check | session header in the call's debug events | exposes 31 of 31 at global debug | Yes |
-| D2, duration arithmetic | access line start against the restart line | exposes 31 of 31 at global debug | Yes |
-| D3, restart line between the events | startup line | exposes 31 of 31 at global debug | Yes |
-| D4, timestamp order alone | `time` | exposes 0 of 31 at global debug | No, a late line fits a long call |
+| D1, session check | session header in the call's debug events | contradicts 31 of 31 at global debug | Yes |
+| D2, duration arithmetic | access line start against the restart line | contradicts 31 of 31 at global debug | Yes |
+| D3, restart line between the events | startup line | contradicts 31 of 31 at global debug | Yes |
+| D4, timestamp order alone | `time` | contradicts 0 of 31 at global debug | No, a late line fits a long call |
 
 Controls per role: [docs/04-controls.md](docs/04-controls.md). What a given record supports: [docs/05-decision-matrix.md](docs/05-decision-matrix.md).
 
@@ -43,7 +43,7 @@ Three gateways pinned by digest (agentgateway v1.8.1, Docker MCP Gateway v0.44.3
 - Global debug, SIGKILL: observed J2 ids equalled the draw-only prediction in 30 of 30 draws (mismatch 0 of 30, Wilson 95% upper bound 11.4%) [R24-C04]. At global debug, 31 J2 ids over 69 in-flight calls in 15 of 30 draws, a count set by the draw distribution and not a rate [R24-C05].
 - At global debug the bound line was the i-th post-restart request for 31 of 31 bindings, 1.9 to 4.0 s after the restart line (median 2.5 s) at the harness request rate [R24-C14].
 - Loss, agentgateway: no access line for 69 of 69 (global debug), 72 of 72 (`info,request=debug`) and 14 of 14 (default `info`) in-flight calls under SIGKILL, and for 25 of 25 held calls under SIGTERM [R24-C08, R24-C09].
-- Loss, Docker MCP Gateway and ContextForge at `LOG_LEVEL=INFO`: 0 executed calls lost under SIGKILL; only completion lines were missing (54 of 54, 84 of 84) [R24-C10]. ContextForge at its default level writes no per-call line at all (232 calls), a configuration fact [R24-C11].
+- Loss, Docker MCP Gateway and ContextForge at `LOG_LEVEL=INFO`: a start line for every call the stub recorded under SIGKILL; only completion lines were missing (54 of 54, 84 of 84) [R24-C10]. ContextForge at its default level writes no per-call line at all (232 calls), a configuration fact [R24-C11].
 - agentgateway sent no id header upstream or in responses in 95 of 95 draws [R24-C13].
 - Null and limits: no prevalence is claimed; the agentgateway file sink was not measured; at global debug a whole-stream id search also returns the killed call's own debug events ([reports/limitations.md](reports/limitations.md)).
 

@@ -16,5 +16,5 @@ The stream must keep the startup line (`version: 1.8.1`), the `time` and `durati
 
 - Docker MCP Gateway `--log-calls` lines carry no id and no timestamp ([results.md](../analysis/results/results.md) "H-sinks"), so there is nothing to alias; the signal there is a "Calling tool" line with no "took" line (missing completion, 54 of 54 in-flight calls under SIGKILL [R24-C10]).
 - ContextForge generates uuid correlation ids, which do not repeat after a restart; its client-supplied `X-Correlation-ID` was not run ([../docs/standards-mapping.md](../docs/standards-mapping.md) S4).
-- Lost calls (the orphaned effect of arXiv 2611.23353, replicated here): no log query can show a call with no line. Compare against the upstream server's own record [R24-C08].
+- Calls with no line (the orphaned effect of arXiv 2611.23353, replicated here): no log query can show a call with no line. Compare against the upstream server's own record [R24-C08].
 - Multi-replica streams: Q1 fires with no restart because the counter is per process (limitation 6 in [../reports/limitations.md](../reports/limitations.md)). Split by replica before running the queries.

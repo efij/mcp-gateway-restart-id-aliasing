@@ -43,7 +43,7 @@
         "D1_session_differs": {"type": ["boolean", "null"]},
         "D2_started_after_restart": {"type": ["boolean", "null"]},
         "D3_restart_between": {"type": ["boolean", "null"]},
-        "D4_line_before_call": {"type": ["boolean", "null"], "description": "Timestamp order alone; exposed 0 of 31 wrong bindings in the study"}
+        "D4_line_before_call": {"type": ["boolean", "null"], "description": "Timestamp order alone; contradicted 0 of 31 wrong bindings in the study"}
       }
     },
     "verdict": {

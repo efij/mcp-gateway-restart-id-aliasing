@@ -49,6 +49,8 @@ Post-restart id aliasing extends CWE-694 (https://cwe.mitre.org/data/definitions
 | RFC9293 | RFC 9293: Transmission Control Protocol (TCP) | W. Eddy (ed.) | 2022-08 | https://www.rfc-editor.org/rfc/rfc9293.html | 2026-12-10 |
 | agentgateway-docs:access-logs-view | View and customize logs (agentgateway docs, latest = 1.8) | agentgateway project | n/a | https://agentgateway.dev/docs/standalone/latest/observability/access-logs/view/ | 2026-12-10 |
 | agentgateway-docs:mcp-observability | MCP observability (agentgateway docs, latest = 1.8) | agentgateway project | n/a | https://agentgateway.dev/docs/standalone/latest/mcp/mcp-observability/ | 2026-12-10 |
+| GH:agentgateway/website@5fb0070 | Trace attribute reference: `connection.id` and `request.id` restart at 1 and are unique only within one proxy process (commits 3160e47 and 5fb0070) | agentgateway project | 2026-12-10 | https://github.com/agentgateway/website/commit/5fb0070dacaa0f54f8ee116d2e0bc0d362c95886 | 2026-12-14 |
+| GH:IBM/mcp-context-forge@v1.1.2-docs | ContextForge v1.1.2 docs on `LOG_LEVEL` (securing.md, scale.md, logging.md, charts/mcp-stack/values.yaml) | IBM | n/a | https://github.com/IBM/mcp-context-forge/tree/v1.1.2/docs/docs/manage | 2026-12-14 |
 | agentgateway-src:v1.8.1 | agentgateway v1.8.1 source (crates/core/src/telemetry.rs, crates/agentgateway/src/telemetry/log.rs, crates/agentgateway/src/config.rs) | agentgateway project | 2026-12-01 | https://github.com/agentgateway/agentgateway/tree/b22a72a024a29699b559ea8df2deb32c7bcb4ccf | 2026-12-10 |
 
 ## Catalogue entries (from standards-mapping.md)

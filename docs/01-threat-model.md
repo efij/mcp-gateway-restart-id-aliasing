@@ -39,7 +39,7 @@ An MCP client opens a session with a gateway and sends `tools/call` requests. Th
 - **The fault (not an attacker).** A process kill (SIGKILL), a termination followed by restart (SIGTERM), or a planned restart. The study injects these itself; no technique to force a crash is studied or written (charter "Out of scope").
 - **An attacker who can crash the gateway gains no further capability.** Killing the gateway already needs host access or a denial-of-service bug. The weakness is forensic integrity (CWE-694 pattern, probe RESULT.md "Security relevance"): it degrades what the log can prove afterwards, it grants no access, data or execution. The study makes no claim about such an attacker beyond that sentence.
 - **The investigator.** Joins gateway log lines to executed effects after an incident. Two personas, kept apart (RV4, novelty-decision.md "Investigator persona check"):
-  - Docs-following: correlates by time, session or trace id, which is what agentgateway's docs show (view.md:260, mcp-observability.md:82, examples/microsoft-intune/README.md:312). The docs never mention `request.id` (search-log D-2, D-5). This persona does not make the id-only join; R1 recorded this as the charter falsifier's documentation clause being met.
+  - Docs-following: correlates by time, session or trace id, which is what agentgateway's docs show (view.md:260, mcp-observability.md:82, examples/microsoft-intune/README.md:312). At website 8d21a74, read in R1 on 2026-12-10, the docs did not mention `request.id` (search-log D-2, D-5); website commits 3160e47 and 5fb0070 of the same day now document both ids as per-process counters that restart at 1 [R24-C16]. This persona does not make the id-only join; R1 recorded this as the charter falsifier's documentation clause being met.
   - Field-reading: has turned on debug output (debug.md:84 shows how), sees `request.id` on access lines and treats it as a per-request key. Nothing in the docs says it restarts at 1. This is the persona the aliasing half studies.
 - **The operator.** Chooses the log level and sink, and restarts the gateway. The log configuration decides whether `request.id` appears at all (default `info`: it does not, log.rs:1945).
 
@@ -63,7 +63,7 @@ From `exploration/probe-2026-12-10/runs/debug-rep1/gw-all.log` (exploratory, nev
 - :178, 00:38:00.946742Z: `version: 1.8.1`, the restart line.
 - :357, 00:38:03.602878Z: access line, `request.id` 11, `connection.id` 11, `http.status` 200, `mcp.method.name` tools/call, session B, `duration` 49ms.
 
-A lookup over access lines for id 11 returns that one line, from session B. An id search over the whole stream also returns 7 pre-crash and 9 post-restart lines with id 11 (AR-01), so the duplicate is visible outside the access lines; the protocol counts which checks expose it (D1 to D4). Same outcome in 5 of 5 debug crash runs, 0 of 5 at `info,request=debug`, 0 of 2 no-kill controls (RESULT.md table).
+A lookup over access lines for id 11 returns that one line, from session B. An id search over the whole stream also returns 7 pre-crash and 9 post-restart lines with id 11 (AR-01), so the duplicate is visible outside the access lines; the protocol counts which checks contradict it (D1 to D4). Same outcome in 5 of 5 debug crash runs, 0 of 5 at `info,request=debug`, 0 of 2 no-kill controls (RESULT.md table).
 
 ## 7. Out of scope
 

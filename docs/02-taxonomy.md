@@ -53,9 +53,9 @@ Every join is scored for `request.id` and, separately, for `connection.id`.
 |---|---|---|---|
 | J1 (id only, ambiguous) | id | Post access lines whose id also sits on a pre line; J1-access is the subset whose id sits on a pre access line (a lookup returns two access lines) | 437 J1-access lines at `info,request=debug`, min(N, M) + 2 in 30 of 30 draws [R24-C03] |
 | J2 (id only, unique but wrong) | id | In-flight ids for which a lookup over access lines returns exactly one line, from another session | 0 in 30 of 30 draws at `info,request=debug` [R24-C03]; at global debug, 31 ids over 69 in-flight calls in 15 of 30 draws, concordant with the draw-only rule in 30 of 30 [R24-C04, R24-C05] |
-| J3 (session plus id) | `mcp.session.id`, id | Wrong bindings by (session, id) | 0 in every agentgateway cell [R24-C12] |
-| J4a (incarnation by restart line) | restart-line count, id | Wrong bindings by (incarnation, id) | 0 in every agentgateway cell [R24-C12] |
-| J4b (incarnation by time) | access line start time (time minus `duration`) within τ = 1 s of the call's first pre line | Wrong bindings | 0 in every agentgateway cell [R24-C12] |
+| J3 (session plus id) | `mcp.session.id`, id | Wrong bindings by (session, id) | 0 in the 18 draws with id-only wrong bindings [R24-C12] |
+| J4a (incarnation by restart line) | restart-line count, id | Wrong bindings by (incarnation, id) | 0 in the 18 draws with id-only wrong bindings [R24-C12] |
+| J4b (incarnation by time) | access line start time (time minus `duration`) within τ = 1 s of the call's first pre line | Wrong bindings | 0 in the 18 draws with id-only wrong bindings [R24-C12] |
 
 J3 and J4a give no wrong binding by construction (random session UUID, startup line); they are source facts that were counted, not tested defences ([../reports/limitations.md](../reports/limitations.md) item 13). Scoped joins are prior work, credited to arXiv 2612.04590; the per-start field pattern is credited to systemd `_SYSTEMD_INVOCATION_ID` ([06-references.md](06-references.md)).
 
@@ -63,9 +63,9 @@ Draw-only rule: in-flight ids are N + 3 to N + 2 + k, the post-restart request c
 
 ## Checks against a J2 binding
 
-**Available** means the sink holds the fields the check reads; **exposes** means it is available and contradicts the binding. Results: docker logs at global debug, 31 J2 bindings [R24-C06, R24-C07].
+**Available** means the sink holds the fields the check reads; **contradicts** means it is available and shows the bound line belongs to another call (the protocol and scorer call this `exposes`). Results: docker logs at global debug, 31 J2 bindings [R24-C06, R24-C07].
 
-| Check | Reads | Exposes the binding when | Available at global debug | Exposes at global debug |
+| Check | Reads | Contradicts the binding when | Available at global debug | Contradicts at global debug |
 |---|---|---|---|---|
 | D1 session | `mcp-session-id` header in the in-flight call's debug events | It differs from the bound line's `mcp.session.id` | 31 of 31 | 31 of 31 |
 | D2 duration arithmetic | Bound line time minus `duration` | The start is later than the call's first event plus τ, or later than the restart line | 31 of 31 | 31 of 31 |
@@ -86,4 +86,4 @@ D4 fails because agentgateway writes the access line at completion, so a later t
 | Missing completion | A start line with no completion line (Docker MCP Gateway "took", ContextForge "completed"). Not loss. |
 | No line by configuration | ContextForge at default `LOG_LEVEL` (ERROR) writes no per-call line; scored apart from crash loss [R24-C11]. |
 
-Results per term: agentgateway lost 69 of 69, 72 of 72 and 14 of 14 in-flight calls under SIGKILL, all never-written, written-but-lost 0, extra 0 [R24-C08]; Docker MCP Gateway and ContextForge at `LOG_LEVEL=INFO` lost 0 with completion lines missing for 54 of 54 and 84 of 84 [R24-C10].
+Results per term: agentgateway had no access line for 69 of 69, 72 of 72 and 14 of 14 in-flight calls under SIGKILL, all never-written, written-but-lost 0, extra 0 [R24-C08]; Docker MCP Gateway and ContextForge at `LOG_LEVEL=INFO` had a start line for every call the stub recorded, with completion lines missing for 54 of 54 and 84 of 84 [R24-C10].

@@ -4,7 +4,7 @@ For teams running an MCP gateway whose logs may become incident evidence. Result
 
 ## Log configuration
 
-- [ ] Decide which per-call line you need and confirm your level writes it. agentgateway default `info` prints no `request.id` [R24-C02]; ContextForge default `LOG_LEVEL` (ERROR) wrote no per-call line for 232 executed calls [R24-C11].
+- [ ] Decide which per-call line you need and confirm your level writes it. agentgateway default `info` prints no `request.id` [R24-C02]; ContextForge default `LOG_LEVEL` (ERROR) wrote no per-call line for 232 calls the stub recorded [R24-C11]. We ran ContextForge at INFO as a test setting; its v1.1.2 docs disagree on a production level ([limitations](../reports/limitations.md) item 17).
 - [ ] If you turn on agentgateway ids, prefer `info,request=debug` to global debug: it gave J2 = 0 in 30 of 30 draws [R24-C03], and global debug also logs full request headers and bodies ([limitations](../reports/limitations.md) item 4).
 - [ ] Keep `mcp.session.id`, `time` and `duration` on access lines; the joins and checks that prevented every wrong binding read them [R24-C06, R24-C12].
 
@@ -20,7 +20,7 @@ The loss results below are a replication of the orphaned effect of arXiv 2611.23
 
 - [ ] Record each restart (time, reason, replica) outside the gateway log, so investigators can find the boundary even if a sink drops lines.
 - [ ] Expect agentgateway to leave no access line for calls in flight at a SIGKILL (69 of 69 at global debug, 72 of 72 at `info,request=debug`, 14 of 14 at default `info`) or held through a SIGTERM restart (25 of 25) [R24-C08, R24-C09].
-- [ ] Keep the upstream MCP servers' own call records: they were the only place the lost calls showed up [R24-C08].
+- [ ] Keep the upstream MCP servers' own call records: they were the only place the calls with no gateway line showed up [R24-C08].
 
 ## Monitoring
 
