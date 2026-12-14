@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6b9decf2-5606-49bf-993c-73b8ec1641b8",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/efij/projects/researches/research-24/diagrams/src/orphaned-call-rebinding-sequence.json",
+  "output": "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.html",
+  "specification": {
+    "sha256": "865a40bf6656a25b4c581e057ce10c1434df729209b0c32421137997a7ac3dc2",
+    "bytes": 4649
+  },
+  "artifact": {
+    "sha256": "b7c71467422600315032895703a079782dda4c1233cafbf73be5455e02ec1817",
+    "bytes": 930480
+  }
+}

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "Post-restart id aliasing in agentgateway v1.8.1 (global debug)",
-    "output": "diagrams/rendered/aliasing-sequence.html",
+    "title": "Orphaned-call id rebinding in agentgateway v1.8.1 (global debug)",
+    "output": "diagrams/rendered/orphaned-call-rebinding-sequence.html",
     "quality_profile": "showcase",
     "locale": "en",
     "legend": {
@@ -177,7 +177,7 @@
       "y": 640,
       "label": "one line: session B, 200, 49ms",
       "variant": "return",
-      "note": "D1 session, D2 duration, D3 restart line each expose it"
+      "note": "D1 session, D2 duration, D3 restart line each contradict it, by construction once logged"
     }
   ],
   "cards": [

@@ -123,3 +123,5 @@ Gates that need a human (the owner), never done by an agent:
 | 2026-12-10 | G01 number | BLOCKED (owner) | research-24 used internally |
 | 2026-12-10 | G02 part 2 human challenge | BLOCKED (owner) | not started |
 | 2026-12-10 | R3 protocol and threat model | draft | `docs/protocol.md` (DRAFT until pilot freeze), `docs/threat-model.md`, diagrams in `diagrams/`; load gate set to 10 (AR-17) |
+
+> Name note (2026-12-14, R11 round 3): this is a dated record and keeps the earlier name "post-restart id aliasing". The concept is now orphaned-call id rebinding, which extends the orphaned effect (arXiv 2611.23353) and CWE-694; see `novelty-decision.md`, round-2 addendum.

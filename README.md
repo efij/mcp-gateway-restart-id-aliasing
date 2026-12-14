@@ -31,8 +31,8 @@ The D checks: global debug SIGKILL, docker logs, 31 J2 bindings. J2, J3, J4a and
 | J4a, incarnation by restart line | startup line, `request.id` | 0 wrong bindings (zero by construction once the startup line is kept) | Yes |
 | J4b, incarnation by start time | `time` minus `duration` | 0 wrong bindings | Yes |
 | D1, session check | session header in the call's debug events | contradicts 31 of 31 at global debug (by construction: a wrong binding is one to another session, so the measured part is that the header was there) | Yes |
-| D2, duration arithmetic | access line start against the restart line | contradicts 31 of 31 at global debug | Yes |
-| D3, restart line between the events | startup line | contradicts 31 of 31 at global debug | Yes |
+| D2, duration arithmetic | access line start against the restart line | contradicts 31 of 31 at global debug (by construction whenever the bound line's `duration` is shorter than the time since the restart, as it was here; the measured part is that the times and `duration` were logged) | Yes |
+| D3, restart line between the events | startup line | contradicts 31 of 31 at global debug (by construction: the bound line is a post-restart line, so the startup line lies between once it is in the sink; the measured part is that it was) | Yes |
 | D4, timestamp order alone | `time` | contradicts 0 of 31 at global debug (by construction: the bound line is a post-restart line, always later) | No, a late line fits a long call |
 
 Controls per role: [docs/04-controls.md](docs/04-controls.md). What a given record supports: [docs/05-decision-matrix.md](docs/05-decision-matrix.md).
@@ -90,7 +90,7 @@ Working records: [charter](docs/charter.md), [protocol](docs/protocol.md) (froze
 | [detections/](detections/) | [signals.md](detections/signals.md), [queries.md](detections/queries.md) and jq queries that flag ids seen in two incarnations and in-flight ids bound across a restart |
 | [checklists/](checklists/) | [Investigator](checklists/investigator.md) and [gateway operator](checklists/gateway-operator.md) checklists |
 | [examples/](examples/) | Inert redacted log excerpts and a join record schema ([examples/README.md](examples/README.md)) |
-| [diagrams/rendered/](diagrams/rendered/) | [Threat model](diagrams/rendered/threat-model.svg) and [aliasing sequence](diagrams/rendered/aliasing-sequence.svg), with interactive HTML; sources in [diagrams/src/](diagrams/src/) |
+| [diagrams/rendered/](diagrams/rendered/) | [Threat model](diagrams/rendered/threat-model.svg) and [orphaned-call rebinding sequence](diagrams/rendered/orphaned-call-rebinding-sequence.svg), with interactive HTML; sources in [diagrams/src/](diagrams/src/) |
 | [reports/](reports/) | [Paper](reports/paper.md), [claim ledger](reports/claim-ledger.csv), [limitations](reports/limitations.md), [talk abstract](reports/talk-abstract.md), [talk outline](reports/talk-outline.md) |
 | [assets/](assets/) | Social images from measured data: [og-image.png](assets/og-image.png), [linkedin-image.png](assets/linkedin-image.png) |
 | [exploration/probe-2026-12-10/](exploration/probe-2026-12-10/) | Exploratory probe that shaped the design; never counted as data |

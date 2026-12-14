@@ -72,7 +72,7 @@ Draw-only rule: in-flight ids are N + 3 to N + 2 + k, the post-restart request c
 | D3 restart line | Startup line | One lies between the call's last event and the bound line | 31 of 31 | 31 of 31 |
 | D4 timestamp order | `time` | The bound line precedes the call's first event | 31 of 31 | 0 of 31 |
 
-D4 fails because agentgateway writes the access line at completion, so a later timestamp is consistent with a long call.
+D1 to D3 contradict by construction once their fields are logged: a wrong binding is one to another session (D1); the bound line is post-restart, so a startup line lies between (D3); its start falls after the restart line while its `duration` is shorter than the time since the restart (D2). The 31 of 31 shows the fields were in the sink, not a detection rate. D4 fails because agentgateway writes the access line at completion, so a later timestamp is consistent with a long call.
 
 ## Loss terms
 

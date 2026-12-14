@@ -59,3 +59,5 @@ A crash-consistency measurement of three third-party MCP gateways' own logs agai
 G02 part 1 (R1 decision): done, NARROW. G02 part 2 (human challenge): BLOCKED (owner).
 
 antislop: PASS | docs/adversarial-review.md | fixed: none | kept: none | unsourced numbers 0
+
+> Name note (2026-12-14, R11 round 3): this is a dated record and keeps the earlier name "post-restart id aliasing". The concept is now orphaned-call id rebinding, which extends the orphaned effect (arXiv 2611.23353) and CWE-694; see `novelty-decision.md`, round-2 addendum.

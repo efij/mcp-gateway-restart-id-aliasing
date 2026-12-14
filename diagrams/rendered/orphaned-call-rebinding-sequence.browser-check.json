@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "f740219c-4867-4ab1-9bb8-8297e12b5002",
+  "deliveryReceiptId": "6b9decf2-5606-49bf-993c-73b8ec1641b8",
   "artifact": {
-    "path": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/aliasing-sequence.html",
-    "sha256": "78b6da2cddf5ae27c88826f5358715f508e599c90811d2a60d6360cf0adb88b1",
-    "bytes": 930409
+    "path": "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.html",
+    "sha256": "b7c71467422600315032895703a079782dda4c1233cafbf73be5455e02ec1817",
+    "bytes": 930480
   },
   "state": {
     "detail": "read",
@@ -18,7 +18,7 @@
   },
   "chrome": {
     "status": "available",
-    "executable": "/Users/efij/Library/Caches/ms-playwright/chromium-1255/chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
+    "executable": "/Users/efij/Library/Caches/ms-playwright/chromium-1259/chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
   },
   "diagnostics": [],
   "containment": {
@@ -84,7 +84,7 @@
         "innerWidth": 1600,
         "innerHeight": 1000,
         "scrollWidth": 1600,
-        "scrollHeight": 1051,
+        "scrollHeight": 1032,
         "overflowX": false,
         "overflowY": true,
         "verticalScrollAccepted": true,
@@ -93,13 +93,13 @@
         "readerOverflow": "authored",
         "readerFit": "width-first",
         "ok": true,
-        "readerWidth": 971,
-        "diagramWidth": 941,
+        "readerWidth": 960,
+        "diagramWidth": 920,
         "pageComposition": {
           "bodyPaddingPx": 64,
           "headerPx": 76,
           "diagramChromePx": 84,
-          "svgPx": 826,
+          "svgPx": 808,
           "cardsPx": 0,
           "viewBoxHeight": 808
         },
@@ -345,7 +345,7 @@
         "innerWidth": 1600,
         "innerHeight": 1000,
         "scrollWidth": 1600,
-        "scrollHeight": 1051,
+        "scrollHeight": 1032,
         "overflowX": false,
         "overflowY": true,
         "verticalScrollAccepted": true,
@@ -354,13 +354,13 @@
         "readerOverflow": "authored",
         "readerFit": "width-first",
         "ok": true,
-        "readerWidth": 971,
-        "diagramWidth": 941,
+        "readerWidth": 960,
+        "diagramWidth": 920,
         "pageComposition": {
           "bodyPaddingPx": 64,
           "headerPx": 76,
           "diagramChromePx": 84,
-          "svgPx": 826,
+          "svgPx": 808,
           "cardsPx": 0,
           "viewBoxHeight": 808
         },
@@ -558,7 +558,7 @@
         "innerWidth": 1600,
         "innerHeight": 1000,
         "scrollWidth": 1600,
-        "scrollHeight": 1051,
+        "scrollHeight": 1032,
         "overflowX": false,
         "overflowY": true,
         "verticalScrollAccepted": true,
@@ -567,13 +567,13 @@
         "readerOverflow": "authored",
         "readerFit": "width-first",
         "ok": true,
-        "readerWidth": 971,
-        "diagramWidth": 941,
+        "readerWidth": 960,
+        "diagramWidth": 920,
         "pageComposition": {
           "bodyPaddingPx": 64,
           "headerPx": 76,
           "diagramChromePx": 84,
-          "svgPx": 826,
+          "svgPx": 808,
           "cardsPx": 0,
           "viewBoxHeight": 808
         },
@@ -715,8 +715,7 @@
     "contactSheet": null
   },
   "sidecars": {
-    "directory": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/review-2",
-    "receipt": "aliasing-sequence.browser-check.json",
+    "receipt": "orphaned-call-rebinding-sequence.browser-check.json",
     "files": []
   }
 }

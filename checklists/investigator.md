@@ -19,8 +19,8 @@ For an incident where you match what MCP tool servers did against a gateway log,
 ## Before you cite a line as the record of a call
 
 - [ ] Session: the call's own `mcp-session-id` (from its debug events or the client side) equals the line's `mcp.session.id` (D1 contradicted 31 of 31 wrong bindings at global debug) [R24-C06].
-- [ ] Start time: the line's time minus its `duration` is before the restart line, if the call was in the old process (D2 contradicted 31 of 31 at global debug) [R24-C06].
-- [ ] Restart line: no startup line lies between the call's events and the line (D3 contradicted 31 of 31 at global debug) [R24-C06].
+- [ ] Start time: the line's time minus its `duration` is before the restart line, if the call was in the old process (D2 contradicted 31 of 31 at global debug, by construction while the line's duration is shorter than the time since the restart) [R24-C06].
+- [ ] Restart line: no startup line lies between the call's events and the line (D3 contradicted 31 of 31 at global debug, by construction once the startup line is kept) [R24-C06].
 - [ ] Do not accept "the line is later than the call started" as confirmation. Timestamp order alone contradicted 0 of 31 at global debug [R24-C07].
 
 ## Write it up

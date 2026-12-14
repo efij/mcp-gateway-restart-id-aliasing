@@ -8,8 +8,8 @@ Orphaned-call id rebinding extends the orphaned effect of arXiv 2611.23353 and C
 
 | ID | Title | Role here |
 |---|---|---|
-| arXiv 2610.35151 | SoK: Timestamps Are Not a Time Model: Rethinking Temporal Reasoning in Host-Based Intrusion Detection (Heinzl, Nissl) | Parent of the aliasing half: identifier reuse as an identity assumption under audit conclusions, stated for host audit data |
-| CWE-694 | Use of Multiple Resources with Duplicate Identifier | Parent weakness of the aliasing half |
+| arXiv 2610.35151 | SoK: Timestamps Are Not a Time Model: Rethinking Temporal Reasoning in Host-Based Intrusion Detection (Heinzl, Nissl) | Identifier reuse prior art (parent of the earlier concept name, see `novelty-decision.md`): identifier reuse as an identity assumption under audit conclusions, stated for host audit data |
+| CWE-694 | Use of Multiple Resources with Duplicate Identifier | Parent weakness of the rebinding half |
 | arXiv 2611.23353 | Idempotency Is Not Recovery: A Fault-Injection Study of Language-Model Agent Tool Actions (Song Xu) | Parent of the loss half: the orphaned effect and the target-side oracle; this study replicates it on three gateways |
 | CWE-778 | Insufficient Logging | Known topic for the loss half |
 

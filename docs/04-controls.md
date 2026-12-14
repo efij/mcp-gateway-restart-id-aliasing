@@ -11,8 +11,8 @@ Orphaned-call id rebinding extends the orphaned effect of arXiv 2611.23353 and C
 | Never join gateway lines to effects by `request.id` or `connection.id` alone across a restart | At `info,request=debug` J2 was 0 in 30 of 30 draws, but at global debug the id-only lookup bound 31 in-flight ids to another session's line | [R24-C03, R24-C05] |
 | Join by session plus id (J3) | 0 wrong bindings in the 18 draws where the id-only lookup gave one (40 bindings at global debug) | [R24-C12] |
 | Split the stream into incarnations at each startup line and join within one (J4a) | 0 wrong bindings in the same 18 draws; zero by construction once the startup line is kept (AR-12) | [R24-C12] |
-| Compute each access line's start (time minus `duration`) and drop lines that started after the restart (J4b, D2) | J4b 0 wrong bindings; D2 contradicted 31 of 31 at global debug | [R24-C06, R24-C12] |
-| Compare the session header in the call's own debug events with the bound line's session (D1) | Contradicted 31 of 31 at global debug | [R24-C06] |
+| Compute each access line's start (time minus `duration`) and drop lines that started after the restart (J4b, D2) | J4b 0 wrong bindings; D2 contradicted 31 of 31 at global debug (by construction while the line's duration is shorter than the time since the restart) | [R24-C06, R24-C12] |
+| Compare the session header in the call's own debug events with the bound line's session (D1) | Contradicted 31 of 31 at global debug (by construction once the header is logged) | [R24-C06] |
 | Do not treat "the line came after the call started" as confirmation (D4) | Timestamp order contradicted 0 of 31 at global debug | [R24-C07] |
 | Treat a missing agentgateway access line as "outcome unknown", not "did not run" | Every in-flight call under SIGKILL had no access line, at all three log configurations; 25 of 25 held calls under SIGTERM | [R24-C08, R24-C09] |
 | Get an independent record of what ran (the upstream server's own log) before concluding anything from the gateway log | The loss counts above were only visible against the stub's own record | [R24-C08, R24-C10] |

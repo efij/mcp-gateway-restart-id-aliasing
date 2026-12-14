@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/efij/projects/researches/research-24/diagrams/src/orphaned-call-rebinding-sequence.json",
+    "sha256": "865a40bf6656a25b4c581e057ce10c1434df729209b0c32421137997a7ac3dc2",
+    "bytes": 4649
+  },
+  "artifact": {
+    "path": "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.html",
+    "sha256": "b7c71467422600315032895703a079782dda4c1233cafbf73be5455e02ec1817",
+    "bytes": 930480
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.finalize.json",
+    "summaryReceipt": "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.finalize-summary.json",
+    "browserCheckReceipt": "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.0",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-13T15:21:24.868Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.0 → 3.3.5. A previous check at 2026-12-13T15:21:24.868Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 15678,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

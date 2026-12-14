@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "sequence",
   "quality": "showcase",
-  "startedAt": "2026-12-10T01:58:26.382Z",
+  "startedAt": "2026-12-14T06:02:05.765Z",
   "specification": {
-    "path": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/src/aliasing-sequence.json",
-    "sha256": "8f9c65f553015dec776f606409e707e016a992d9afb7a863e5a57185ab829988",
-    "bytes": 4349
+    "path": "/Users/efij/projects/researches/research-24/diagrams/src/orphaned-call-rebinding-sequence.json",
+    "sha256": "865a40bf6656a25b4c581e057ce10c1434df729209b0c32421137997a7ac3dc2",
+    "bytes": 4649
   },
   "artifact": {
-    "path": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/aliasing-sequence.html",
-    "sha256": "97952f19e5d0cf0564bac18af8a83d36b935e895ef0378baf91cf987d18d5b8b",
-    "bytes": 930402
+    "path": "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.html",
+    "sha256": "b7c71467422600315032895703a079782dda4c1233cafbf73be5455e02ec1817",
+    "bytes": 930480
   },
   "stages": {
     "validate": {
@@ -27,8 +27,8 @@
         "/Users/efij/.claude/skills/archify/bin/archify.mjs",
         "deliver",
         "sequence",
-        "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/src/aliasing-sequence.json",
-        "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/aliasing-sequence.html",
+        "/Users/efij/projects/researches/research-24/diagrams/src/orphaned-call-rebinding-sequence.json",
+        "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.html",
         "--quality",
         "showcase",
         "--json"
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "8f9c65f553015dec776f606409e707e016a992d9afb7a863e5a57185ab829988",
-          "bytes": 4349
+          "sha256": "865a40bf6656a25b4c581e057ce10c1434df729209b0c32421137997a7ac3dc2",
+          "bytes": 4649
         },
         "validation": {
           "checksPassed": 9,
@@ -54,33 +54,33 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 752,
+      "durationMs": 2334,
       "command": [
         "/Users/efij/.local/node/node-v26.13.1-darwin-x64/bin/node",
         "/Users/efij/.claude/skills/archify/bin/archify.mjs",
         "deliver",
         "sequence",
-        "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/src/aliasing-sequence.json",
-        "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/aliasing-sequence.html",
+        "/Users/efij/projects/researches/research-24/diagrams/src/orphaned-call-rebinding-sequence.json",
+        "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.html",
         "--quality",
         "showcase",
         "--json"
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "ee696cff-69bc-4df3-bcca-af4636795717",
+        "receiptId": "6b9decf2-5606-49bf-993c-73b8ec1641b8",
         "ok": true,
         "command": "deliver",
         "type": "sequence",
-        "input": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/src/aliasing-sequence.json",
-        "output": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/aliasing-sequence.html",
+        "input": "/Users/efij/projects/researches/research-24/diagrams/src/orphaned-call-rebinding-sequence.json",
+        "output": "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.html",
         "specification": {
-          "sha256": "8f9c65f553015dec776f606409e707e016a992d9afb7a863e5a57185ab829988",
-          "bytes": 4349
+          "sha256": "865a40bf6656a25b4c581e057ce10c1434df729209b0c32421137997a7ac3dc2",
+          "bytes": 4649
         },
         "artifact": {
-          "sha256": "97952f19e5d0cf0564bac18af8a83d36b935e895ef0378baf91cf987d18d5b8b",
-          "bytes": 930402
+          "sha256": "b7c71467422600315032895703a079782dda4c1233cafbf73be5455e02ec1817",
+          "bytes": 930480
         },
         "validation": {
           "checksPassed": 9,
@@ -106,20 +106,20 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 326,
+      "durationMs": 575,
       "command": [
         "/Users/efij/.local/node/node-v26.13.1-darwin-x64/bin/node",
         "/Users/efij/.claude/skills/archify/bin/archify.mjs",
         "check",
-        "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/aliasing-sequence.html",
+        "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.html",
         "--require-provenance"
       ],
       "receipt": {
         "ok": true,
-        "file": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/aliasing-sequence.html",
+        "file": "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.html",
         "artifact": {
-          "sha256": "97952f19e5d0cf0564bac18af8a83d36b935e895ef0378baf91cf987d18d5b8b",
-          "bytes": 930402
+          "sha256": "b7c71467422600315032895703a079782dda4c1233cafbf73be5455e02ec1817",
+          "bytes": 930480
         },
         "checks": [
           {
@@ -250,18 +250,18 @@
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "ee696cff-69bc-4df3-bcca-af4636795717"
+        "deliveryReceiptId": "6b9decf2-5606-49bf-993c-73b8ec1641b8"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 4727,
+      "durationMs": 11422,
       "command": [
         "/Users/efij/.local/node/node-v26.13.1-darwin-x64/bin/node",
         "/Users/efij/.claude/skills/archify/bin/archify.mjs",
         "browser-check",
-        "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/aliasing-sequence.html",
+        "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.html",
         "--json",
         "--require-provenance"
       ],
@@ -274,11 +274,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "ee696cff-69bc-4df3-bcca-af4636795717",
+        "deliveryReceiptId": "6b9decf2-5606-49bf-993c-73b8ec1641b8",
         "artifact": {
-          "path": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/aliasing-sequence.html",
-          "sha256": "97952f19e5d0cf0564bac18af8a83d36b935e895ef0378baf91cf987d18d5b8b",
-          "bytes": 930402
+          "path": "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.html",
+          "sha256": "b7c71467422600315032895703a079782dda4c1233cafbf73be5455e02ec1817",
+          "bytes": 930480
         },
         "state": {
           "detail": "read",
@@ -286,7 +286,7 @@
         },
         "chrome": {
           "status": "available",
-          "executable": "/Users/efij/Library/Caches/ms-playwright/chromium-1255/chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
+          "executable": "/Users/efij/Library/Caches/ms-playwright/chromium-1259/chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
         },
         "diagnostics": [],
         "containment": {
@@ -983,7 +983,7 @@
           "contactSheet": null
         },
         "sidecars": {
-          "receipt": "aliasing-sequence.browser-check.json",
+          "receipt": "orphaned-call-rebinding-sequence.browser-check.json",
           "files": []
         }
       }
@@ -995,13 +995,13 @@
   },
   "diagnostics": [],
   "evidence": {
-    "receipt": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/aliasing-sequence.finalize.json",
-    "summaryReceipt": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/aliasing-sequence.finalize-summary.json",
-    "browserCheckReceipt": "/Users/efij/projects/researches/research-24-wt-r3-protocol/diagrams/rendered/aliasing-sequence.browser-check.json"
+    "receipt": "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.finalize.json",
+    "summaryReceipt": "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.finalize-summary.json",
+    "browserCheckReceipt": "/Users/efij/projects/researches/research-24/diagrams/rendered/orphaned-call-rebinding-sequence.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-10T01:58:32.711Z",
-  "durationMs": 6329,
+  "finishedAt": "2026-12-14T06:02:21.443Z",
+  "durationMs": 15678,
   "update": {
     "status": "update_available",
     "installedVersion": "3.3.0",
@@ -1009,10 +1009,10 @@
     "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
     "severity": "normal",
     "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
-    "checkedAt": "2026-12-10T01:57:56.433Z",
+    "checkedAt": "2026-12-13T15:21:24.868Z",
     "source": "cache",
     "noticeRequired": true,
-    "noticeText": "Archify update: 3.3.0 → 3.3.5. A previous check at 2026-12-10T01:57:56.433Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "noticeText": "Archify update: 3.3.0 → 3.3.5. A previous check at 2026-12-13T15:21:24.868Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
     "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   }
 }

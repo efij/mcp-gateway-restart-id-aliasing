@@ -1,4 +1,4 @@
-# Social images for research-24 from claim-ledger numbers (R24-C03, C04, C08, C12).
+# Social images for research-24 from claim-ledger numbers (R24-C03, C04, C08, C12), with their by-construction labels.
 # Usage: uv run --with pillow python scripts/make_images.py assets   (macOS system fonts)
 import sys
 from PIL import Image, ImageDraw, ImageFont
@@ -35,18 +35,24 @@ def render(w, h, out):
     top = y + 30
     y = top - 26
     y = text((L, y + 26), "At info,request=debug: no wrong binding in 30 of 30 draws.", demi, INK, colw)
+    y = text((L, y + 4), "By construction: no line at that level carries the killed call's id", font("Avenir Next.ttc", 17, 2), MUTED, colw)
     d.line((L, y + 20, L + colw, y + 20), fill=RULE, width=2)
-    stats = [("30 / 30", "draws where the wrong bindings matched", "the draw-only prediction, at global debug"),
-             ("69 / 69", "in-flight calls with no access line,", "at global debug, SIGKILL"),
-             ("0 / 40", "wrong bindings left with session-plus-id", "or restart-line joins, at global debug")]
-    sy = y + 36
+    # third item: the label a reader needs next to the headline number (None when the count is measured)
+    stats = [("30 / 30", "draws where the wrong bindings matched", "the draw-only prediction, at global debug",
+              "Deterministic: confirms the code path, not a rate"),
+             ("69 / 69", "in-flight calls with no access line,", "at global debug, SIGKILL", None),
+             ("0 / 40", "wrong bindings left with session-plus-id", "or restart-line joins, at global debug",
+              "By construction: neither join crosses a session or restart")]
+    sy = y + 30
     din = font("Supplemental/DIN Alternate Bold.ttf", 46)
     body = font("Avenir Next.ttc", 19, 5)
-    for n, a, b in stats:
+    label = font("Avenir Next.ttc", 17, 2)
+    for n, a, b, lab in stats:
         text((L, sy), n, din, RUST, 170)
         ay = text((L + 190, sy + 2), a, body, INK, colw - 190)
         by = text((L + 190, ay + 4), b, body, INK, colw - 190)
-        sy = by + 30
+        if lab: by = text((L + 190, by + 6), lab, label, MUTED, colw - 190)
+        sy = by + 22
     assert sy <= h - 90, sy
     # identity motif: the same id on both sides of the restart line
     px = L + colw + 48; pw = R - px
