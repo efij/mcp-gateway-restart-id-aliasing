@@ -1,0 +1,212 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "After a crash, an MCP gateway log can name the wrong session",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "assets/linkedin-architecture/orphaned-call-rebinding.html",
+    "feedback_links": false,
+    "legend": {
+      "mode": "all",
+      "entries": {
+        "frontend": {
+          "label": "Client session"
+        },
+        "backend": {
+          "label": "Gateway or fix"
+        },
+        "security": {
+          "label": "Where it breaks"
+        },
+        "external": {
+          "label": "Investigator"
+        }
+      }
+    },
+    "repository": {
+      "url": "https://github.com/efij/mcp-gateway-restart-id-aliasing",
+      "provider": "github",
+      "revision": "ac7c53227971c86c4d9b00765d35d17717322f5c"
+    }
+  },
+  "lanes": [
+    {
+      "id": "call",
+      "label": "Before the crash"
+    },
+    {
+      "id": "kill",
+      "label": "Crash",
+      "variant": "exception"
+    },
+    {
+      "id": "boot",
+      "label": "Restart"
+    },
+    {
+      "id": "after",
+      "label": "After the restart"
+    },
+    {
+      "id": "probe",
+      "label": "Investigation"
+    },
+    {
+      "id": "verdict",
+      "label": "Conclusion"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a_call",
+      "lane": "call",
+      "col": 0,
+      "type": "frontend",
+      "label": "Session A calls a tool",
+      "sublabel": "gets request.id 7 (example)",
+      "sources": [
+        {
+          "path": "reports/claim-ledger.csv",
+          "line": 3,
+          "label": "R24-C02 counters"
+        }
+      ],
+      "width": 240
+    },
+    {
+      "id": "crash",
+      "lane": "kill",
+      "col": 0,
+      "type": "security",
+      "label": "Gateway killed mid-call",
+      "sublabel": "access line is written at call end, so none",
+      "tag": "69 of 69 lines missing",
+      "sources": [
+        {
+          "path": "reports/claim-ledger.csv",
+          "line": 9,
+          "label": "R24-C08 no access line"
+        }
+      ],
+      "width": 240
+    },
+    {
+      "id": "restart",
+      "lane": "boot",
+      "col": 0,
+      "type": "backend",
+      "label": "Restart: id counter back to 1",
+      "sublabel": "ids are unique per process only",
+      "sources": [
+        {
+          "path": "reports/claim-ledger.csv",
+          "line": 3,
+          "label": "R24-C02 counters"
+        }
+      ],
+      "width": 240
+    },
+    {
+      "id": "b_call",
+      "lane": "after",
+      "col": 0,
+      "type": "frontend",
+      "label": "The 7th request after restart",
+      "sublabel": "from session B, also gets request.id 7",
+      "width": 240
+    },
+    {
+      "id": "lookup",
+      "lane": "probe",
+      "col": 0,
+      "type": "external",
+      "label": "You search access lines for id 7",
+      "sublabel": "id only, to trace A's call",
+      "width": 240
+    },
+    {
+      "id": "wrong",
+      "lane": "verdict",
+      "col": 0,
+      "type": "security",
+      "emphasis": true,
+      "label": "One line found: session B's",
+      "sublabel": "A's call is pinned on B",
+      "tag": "31 of 69 killed calls, as predicted",
+      "sources": [
+        {
+          "path": "reports/claim-ledger.csv",
+          "line": 5,
+          "label": "R24-C04 wrong binding"
+        }
+      ],
+      "width": 240
+    },
+    {
+      "id": "join",
+      "lane": "probe",
+      "col": 1,
+      "type": "backend",
+      "label": "Join on session plus id",
+      "sublabel": "or split the log at restart lines",
+      "tag": "restart-aware",
+      "width": 240
+    },
+    {
+      "id": "right",
+      "lane": "verdict",
+      "col": 1,
+      "type": "backend",
+      "emphasis": true,
+      "label": "0 wrong, by design",
+      "sublabel": "cannot cross sessions or restarts",
+      "sources": [
+        {
+          "path": "reports/claim-ledger.csv",
+          "line": 13,
+          "label": "R24-C12 fixed joins"
+        }
+      ],
+      "width": 240
+    }
+  ],
+  "edges": [
+    {
+      "from": "a_call",
+      "to": "crash",
+      "label": "in flight"
+    },
+    {
+      "from": "crash",
+      "to": "restart"
+    },
+    {
+      "from": "restart",
+      "to": "b_call",
+      "label": "new requests"
+    },
+    {
+      "from": "b_call",
+      "to": "lookup"
+    },
+    {
+      "from": "lookup",
+      "to": "wrong",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "lookup",
+      "to": "join",
+      "label": "do this instead",
+      "variant": "emphasis",
+      "role": "branch"
+    },
+    {
+      "from": "join",
+      "to": "right",
+      "variant": "emphasis"
+    }
+  ]
+}

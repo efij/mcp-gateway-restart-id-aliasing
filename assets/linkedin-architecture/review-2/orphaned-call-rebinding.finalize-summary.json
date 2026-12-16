@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/efij/projects/researches/research-24/assets/linkedin-architecture/candidate.json",
+    "sha256": "8d309e5322ec35966dfcea0022ec664efba8d084b8449c757cea8ae10aa16f37",
+    "bytes": 4606
+  },
+  "artifact": {
+    "path": "/Users/efij/projects/researches/research-24/assets/linkedin-architecture/orphaned-call-rebinding.html",
+    "sha256": "adc7824faaed1b3ffc64bfe85558b7faab98cf46b67fe29fd57d610d0fd19d2c",
+    "bytes": 929835
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/efij/projects/researches/research-24/assets/linkedin-architecture/review-2/orphaned-call-rebinding.finalize.json",
+    "summaryReceipt": "/Users/efij/projects/researches/research-24/assets/linkedin-architecture/review-2/orphaned-call-rebinding.finalize-summary.json",
+    "browserCheckReceipt": "/Users/efij/projects/researches/research-24/assets/linkedin-architecture/review-2/orphaned-call-rebinding.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "ac7c53227971c86c4d9b00765d35d17717322f5c",
+    "count": 5
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.0",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-16T18:12:35.984Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.0 → 3.3.5. A previous check at 2026-12-16T18:12:35.984Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 8434,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

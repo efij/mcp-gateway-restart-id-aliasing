@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "abe02bb7-82f0-417f-a52c-d14afcc1b5d2",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/efij/projects/researches/research-24/assets/linkedin-architecture/candidate.json",
+  "output": "/Users/efij/projects/researches/research-24/assets/linkedin-architecture/orphaned-call-rebinding.html",
+  "specification": {
+    "sha256": "8d309e5322ec35966dfcea0022ec664efba8d084b8449c757cea8ae10aa16f37",
+    "bytes": 4606
+  },
+  "artifact": {
+    "sha256": "adc7824faaed1b3ffc64bfe85558b7faab98cf46b67fe29fd57d610d0fd19d2c",
+    "bytes": 929835
+  }
+}
