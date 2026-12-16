@@ -2,7 +2,7 @@
 title: "After an MCP gateway restart, a killed call's id can point to another session"
 description: "A killed agentgateway call gets no access line; after the restart its id goes to a new request, so at global debug an id lookup returns another session's line."
 slug: mcp-gateway-orphaned-call-id-rebinding
-date: 2026-12-28
+date: 2026-12-16
 author: "Efi Jeremiah"
 byline: "Efi Jeremiah / AgentDFIR Labs"
 tags:
@@ -111,7 +111,7 @@ We reran the same scoring code on the same committed input bundle, offline from 
 
 ### Is this a vulnerability in agentgateway?
 
-We report it as a logging hazard, not an attacker capability. We sent a private report to the agentgateway maintainers on 2026-12-14 and told them we planned to publish on 2026-12-28.
+We report it as a logging hazard, not an attacker capability. We sent a private report to the agentgateway maintainers on 2026-12-14 and said we planned to publish on 2026-12-28. They closed it the same day as not a vulnerability, and we published on 2026-12-16.
 
 ### What should a gateway operator do?
 
@@ -142,8 +142,8 @@ By Efi Jeremiah / AgentDFIR Labs.
       ],
       "headline": "After an MCP gateway restart, a killed call's id can point to another session",
       "description": "A killed agentgateway call gets no access line; after the restart its id goes to a new request, so at global debug an id lookup returns another session's line.",
-      "datePublished": "2026-12-28",
-      "dateModified": "2026-12-28",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
       "url": "{{BLOG_URL}}",
       "author": {
         "@type": "Person",
@@ -195,7 +195,7 @@ By Efi Jeremiah / AgentDFIR Labs.
           "name": "Is this a vulnerability in agentgateway?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We report it as a logging hazard, not an attacker capability. We sent a private report to the agentgateway maintainers on 2026-12-14 and told them we planned to publish on 2026-12-28."
+            "text": "We report it as a logging hazard, not an attacker capability. We sent a private report to the agentgateway maintainers on 2026-12-14 and said we planned to publish on 2026-12-28. They closed it the same day as not a vulnerability, and we published on 2026-12-16."
           }
         },
         {
